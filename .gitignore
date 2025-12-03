@@ -1,0 +1,51 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Build directories
+/build
+/dist
+/out
+metrics/out/
+
+# WordPress specific
+/wp-content/uploads
+/wp-content/upgrade
+/wp-content/backup-db
+/wp-content/cache
+/wp-content/backups
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+# .vscode/*
+# .vscode/extensions.json
+# .vscode/settings.json
+# .vscode/tasks.json
+# .vscode/launch.json
+# *.sublime-project
+# *.sublime-workspace
+
+# System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+.eslintcache
+.phpcs-cache
+
+# Testing and coverage
+/coverage
+/.nyc_output
+
+# Misc
+*.zip
+*.tar.gz
+*.tgz
