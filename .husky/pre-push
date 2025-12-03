@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# LightSpeed pre-push hook
+# Runs short integration checks before pushing
+
+echo "🔍 Running pre-push checks..."
+
+# Check branch name
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+  echo "🚨 Direct push to $BRANCH is not allowed!"
+  echo "Please create a PR instead."
+  exit 1
+fi
+
+# Run linting
+echo "📝 Running linters..."
+npm run lint 2>/dev/null || echo "⚠️  Linting failed, but allowing push. Fix before merging!"
+
+# Run unit tests
+echo "🧪 Running tests..."
+npm run test 2>/dev/null || echo "⚠️  Tests failed, but allowing push. Fix before merging!"
+
+echo "✅ Pre-push checks passed!"

@@ -1,0 +1,293 @@
+---
+name: Linting & Testing Suite
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+    paths-ignore:
+      - '**/vendor/**'
+      - '**/dist/**'
+      - '**/build/**'
+      - '**/node_modules/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: linting-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Matrix job for different linters
+  lint-matrix:
+    name: Lint (${{ matrix.linter }})
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.allow-failure }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Markdown linting
+          - linter: markdown
+            command: npx markdownlint '**/*.md' --ignore node_modules --ignore vendor --config markdownlint.config.js
+            cache: npm
+            allow-failure: false
+
+          # YAML linting
+          - linter: yaml
+            command: yamllint . -c yamllint.config.js
+            setup: sudo apt-get update && sudo apt-get install -y yamllint
+            allow-failure: false
+
+          # Spectral (OpenAPI/JSON linting)
+          - linter: spectral
+            command: npx @stoplight/spectral-cli lint '**/*.{json,yaml,yml}' --ignore-unknown-format --ruleset spectral.config.js
+            cache: npm
+            allow-failure: false
+
+          # ESLint (JavaScript/TypeScript)
+          - linter: eslint
+            command: npx eslint . --ext .js,.json,.jsx,.ts,.tsx --max-warnings 0
+            cache: npm
+            allow-failure: false
+
+          # Prettier (code formatting)
+          - linter: prettier
+            command: npx prettier --check . --ignore-path .prettierignore
+            cache: npm
+            allow-failure: false
+
+          # ShellCheck (bash scripts)
+          - linter: shellcheck
+            command: find . -type f -name "*.sh" ! -path "*/node_modules/*" ! -path "*/vendor/*" -exec shellcheck -S warning {} +
+            setup: sudo apt-get update && sudo apt-get install -y shellcheck
+            allow-failure: false
+
+          # Stylelint (CSS/SCSS)
+          - linter: stylelint
+            command: npx stylelint '**/*.{css,scss,sass}' --allow-empty-input
+            cache: npm
+            allow-failure: true
+
+          # npm-package-json-lint
+          - linter: npm-package-json
+            command: npx npm-package-json-lint package.json
+            cache: npm
+            allow-failure: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        if: ${{ matrix.cache == 'npm' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install system dependencies
+        if: ${{ matrix.setup }}
+        run: ${{ matrix.setup }}
+
+      - name: Install npm dependencies
+        if: ${{ matrix.cache == 'npm' }}
+        run: npm ci --prefer-offline --no-audit || npm install
+
+      - name: Run ${{ matrix.linter }}
+        id: lint
+        run: |
+          echo "::group::${{ matrix.linter }} output"
+          ${{ matrix.command }}
+          echo "::endgroup::"
+
+      - name: Annotate PR with findings
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const linter = '${{ matrix.linter }}';
+            const message = `## ❌ ${linter} failed
+
+            The \`${linter}\` linter found issues in this PR.
+
+            **Action Required:** Fix the issues reported above and push your changes.
+
+            See the workflow logs for details.`;
+
+            // Check if comment already exists
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number
+            });
+
+            const existingComment = comments.find(comment =>
+              comment.body && comment.body.includes(`❌ ${linter} failed`)
+            );
+
+            if (!existingComment) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body: message
+              });
+            }
+
+  # Unit tests (Jest)
+  unit-tests-jest:
+    name: Unit Tests (Jest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Run Jest tests
+        run: npm run test -- --coverage --ci --maxWorkers=2
+        env:
+          CI: true
+
+      - name: Upload coverage to artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-coverage
+          path: coverage/
+          retention-days: 30
+
+      - name: Comment coverage on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            let coverageSummary = 'Coverage report not available';
+
+            try {
+              const coverage = JSON.parse(fs.readFileSync('coverage/coverage-summary.json', 'utf8'));
+              const total = coverage.total;
+
+              coverageSummary = `
+              | Metric | Coverage |
+              |--------|----------|
+              | Lines | ${total.lines.pct}% |
+              | Statements | ${total.statements.pct}% |
+              | Functions | ${total.functions.pct}% |
+              | Branches | ${total.branches.pct}% |
+              `;
+            } catch (error) {
+              core.warning('Could not read coverage summary');
+            }
+
+            const message = `## 📊 Test Coverage Report
+
+            ${coverageSummary}
+
+            *Coverage report generated by Jest*`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number
+            });
+
+            const existingComment = comments.find(comment =>
+              comment.user.login === 'github-actions[bot]' &&
+              comment.body && comment.body.includes('Test Coverage Report')
+            );
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existingComment.id,
+                body: message
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body: message
+              });
+            }
+
+  # Shell script tests (Bats)
+  unit-tests-bats:
+    name: Unit Tests (Bats)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Bats
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bats
+
+      - name: Run Bats tests
+        run: |
+          if [ -d "tests/bash" ] || [ -d "tests/bats" ]; then
+            bats tests/**/*.bats --formatter pretty --timing
+          else
+            echo "No Bats tests found, skipping..."
+            exit 0
+          fi
+
+      - name: Upload Bats results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bats-results
+          path: |
+            tests/**/*.tap
+            tests/**/*.xml
+          retention-days: 30
+
+  # Summary job that depends on all linting and testing jobs
+  lint-test-summary:
+    name: Linting & Testing Summary
+    runs-on: ubuntu-latest
+    needs: [lint-matrix, unit-tests-jest, unit-tests-bats]
+    if: always()
+
+    steps:
+      - name: Check job results
+        run: |
+          echo "### Linting & Testing Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # Check if any job failed
+          if [[ "${{ needs.lint-matrix.result }}" == "failure" ]] || \
+             [[ "${{ needs.unit-tests-jest.result }}" == "failure" ]] || \
+             [[ "${{ needs.unit-tests-bats.result }}" == "failure" ]]; then
+            echo "❌ Some checks failed. Please review the logs above." >> $GITHUB_STEP_SUMMARY
+            exit 1
+          else
+            echo "✅ All linting and testing checks passed!" >> $GITHUB_STEP_SUMMARY
+          fi
+
+# TODO: Add integration with SonarQube or similar code quality tools
+# TODO: Add performance benchmarking tests
+# TODO: Add security scanning (npm audit, Snyk, etc.)

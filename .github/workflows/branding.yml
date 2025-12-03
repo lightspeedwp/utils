@@ -1,0 +1,217 @@
+---
+name: Branding & Documentation Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Scope of branding update (all, badges, headers, indices)'
+        required: false
+        type: choice
+        options:
+          - all
+          - badges
+          - headers
+          - indices
+        default: 'all'
+      dry_run:
+        description: 'Dry run (preview changes without committing)'
+        required: false
+        type: boolean
+        default: true
+  schedule:
+    # Run weekly on Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: branding-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BRANDING_AGENT: .github/agents/branding.agent.js
+  BADGES_AGENT: .github/agents/badges.agent.js
+  HEADER_FOOTER_AGENT: .github/agents/header-footer.agent.js
+
+jobs:
+  branding-update:
+    name: Update Branding (${{ inputs.scope || 'scheduled' }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: develop
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Determine scope
+        id: scope
+        run: |
+          SCOPE="${{ inputs.scope || 'all' }}"
+          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
+          echo "Branding scope: $SCOPE"
+
+      - name: Run branding agent (all or badges)
+        if: ${{ steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'badges' }}
+        run: |
+          if [ -f "${{ env.BADGES_AGENT }}" ]; then
+            node "${{ env.BADGES_AGENT }}"
+          else
+            echo "⚠️  Badges agent not found, skipping..."
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+
+      - name: Run header/footer updates (all or headers)
+        if: ${{ steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'headers' }}
+        run: |
+          if [ -f "${{ env.HEADER_FOOTER_AGENT }}" ]; then
+            node "${{ env.HEADER_FOOTER_AGENT }}"
+          else
+            echo "⚠️  Header/footer agent not found, skipping..."
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+
+      - name: Refresh documentation indices (all or indices)
+        if: ${{ steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'indices' }}
+        run: |
+          # Update docs/README.md with navigation
+          cat > docs/README.md << 'EOF'
+# Documentation Index
+
+Welcome to the LightSpeed `.github` repository documentation.
+
+## Quick Links
+
+- [Workflows](./WORKFLOWS.md) - GitHub Actions workflows
+- [Labels](./labels.md) - Canonical label definitions
+- [Agents](../AGENTS.md) - AI agent specifications
+- [Project Boards](./ls-projects/) - Project management
+- [Discussions](./DISCUSSIONS.md) - Community discussions
+
+## Documentation Sections
+
+### Configuration & Setup
+- [Architecture](./ARCHITECTURE.md)
+- [Coding Style](./CODING-STYLE.md)
+- [Development](../DEVELOPMENT.md)
+- [Versioning](./VERSIONING.md)
+
+### Workflows & Automation
+- [Workflows Overview](./WORKFLOWS.md)
+- [Labeling Strategy](./LABEL_STRATEGY.md)
+- [Labeling Agent Usage](./LABELING_AGENT_USAGE.md)
+- [Release Process](./RELEASE-PROCESS.md)
+
+### Testing & Quality
+- [Testing Guide](./TESTING.md)
+- [Linting](./LINTING.md)
+- [Jest Test Audit](./JEST-TEST-AUDIT.md)
+
+### AI & Prompts
+- [AI Documentation](./ai/)
+- [Chatmode Frontmatter](./CHATMODE-FRONTMATTER.md)
+- [Copilot Usage](./COPILOT-USAGE.md)
+
+### Contributing
+- [Contributing Guide](../CONTRIBUTING.md)
+- [Issue Creation Guide](./ISSUE_CREATION_GUIDE.md)
+- [PR Creation Process](./PR_CREATION_PROCESS.md)
+- [Contributing Templates](./CONTRIBUTING-TEMPLATES.md)
+
+### Organization
+- [Organization Guide](./ORGANIZATION.md)
+- [Decisions](./DECISIONS.md)
+- [Roadmap](./ROADMAP.md)
+
+### Security & Governance
+- [Security Policy](../SECURITY.md)
+- [Code of Conduct](../CODE_OF_CONDUCT.md)
+- [Governance](../GOVERNANCE.md)
+- [Security & Licensing](./SECURITY-AND-LICENSING.md)
+
+## Additional Resources
+
+- [Override Policy](./override-policy.md) - Downstream repo customization
+- [Downstream Adoption Guide](./downstream/tour-operator-adoption.md)
+- [Badges Guide](./BADGES.md)
+- [Header/Footer Guidelines](./HEADER-FOOTER.md)
+
+---
+
+*Last updated: $(date +%Y-%m-%d) by Branding Automation*
+EOF
+          echo "✅ Documentation index updated"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️  No branding changes detected"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            echo "✅ Branding changes detected"
+            git diff --stat
+          fi
+
+      - name: Preview changes (dry run)
+        if: ${{ inputs.dry_run && steps.changes.outputs.has_changes == 'true' }}
+        run: |
+          echo "### 📄 Branding Changes Preview" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo '```diff' >> $GITHUB_STEP_SUMMARY
+          git diff | head -100 >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Scope:** ${{ steps.scope.outputs.scope }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Dry Run:** true" >> $GITHUB_STEP_SUMMARY
+
+      - name: Commit and push changes
+        if: ${{ !inputs.dry_run && steps.changes.outputs.has_changes == 'true' }}
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+          SCOPE="${{ steps.scope.outputs.scope }}"
+          git add .
+          git commit -m "chore(branding): refresh $SCOPE documentation [skip ci]"
+          git push origin develop
+
+      - name: Create summary
+        if: always()
+        run: |
+          echo "### Branding Update Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Scope:** ${{ steps.scope.outputs.scope }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Dry Run:** ${{ inputs.dry_run || 'false' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Changes:** ${{ steps.changes.outputs.has_changes }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.changes.outputs.has_changes }}" = "true" ]; then
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              echo "✅ Preview generated. Run with dry_run=false to apply changes."
+            else
+              echo "✅ Branding updates committed and pushed to develop."
+            fi
+          else
+            echo "ℹ️  No changes needed."
+          fi
+
+# TODO: Add automated PR creation for branding changes
+# TODO: Add notification to Slack/Discord when branding updates are applied

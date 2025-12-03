@@ -1,0 +1,334 @@
+---
+name: Release Automation (Command-Gated)
+
+# 🚀 COMMAND-GATED: Only runs when explicitly invoked
+# Never runs automatically on push to prevent accidental releases
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., v0.2.0)'
+        required: true
+        type: string
+      notes_from:
+        description: 'Generate notes from (branch/tag, default: develop)'
+        required: false
+        type: string
+        default: 'develop'
+      dry_run:
+        description: 'Dry run (preview without creating release)'
+        required: false
+        type: boolean
+        default: false
+      rollback_to:
+        description: 'Rollback to specific tag (leave empty for normal release)'
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      notes_from:
+        required: false
+        type: string
+        default: 'develop'
+      dry_run:
+        required: false
+        type: boolean
+        default: false
+      rollback_to:
+        required: false
+        type: string
+
+# Least-privileged permissions
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VERSION_FILE: VERSION
+  CHANGELOG_FILE: CHANGELOG.md
+  RELEASE_NOTES_FILE: release-notes.md
+
+jobs:
+  validate:
+    name: Validate Release Parameters
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
+      is_rollback: ${{ steps.validate.outputs.is_rollback }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate version and inputs
+        id: validate
+        run: |
+          VERSION="${{ inputs.version }}"
+          ROLLBACK_TO="${{ inputs.rollback_to }}"
+
+          # Validate version format
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]; then
+            echo "❌ Invalid version format: $VERSION"
+            echo "Expected format: v1.2.3 or v1.2.3-beta.1"
+            exit 1
+          fi
+
+          # Check if this is a rollback
+          IS_ROLLBACK="false"
+          if [ -n "$ROLLBACK_TO" ]; then
+            IS_ROLLBACK="true"
+            if ! git rev-parse "$ROLLBACK_TO" >/dev/null 2>&1; then
+              echo "❌ Rollback target not found: $ROLLBACK_TO"
+              exit 1
+            fi
+          fi
+
+          # Check if tag already exists (unless rollback)
+          if [ "$IS_ROLLBACK" = "false" ] && git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "❌ Tag already exists: $VERSION"
+            echo "Use a different version or perform a rollback."
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "is_rollback=$IS_ROLLBACK" >> "$GITHUB_OUTPUT"
+
+          echo "✅ Version validation passed: $VERSION"
+          [ "$IS_ROLLBACK" = "true" ] && echo "⚠️  This is a ROLLBACK operation"
+
+  prepare-changelog:
+    name: Prepare Changelog and Release Notes
+    runs-on: ubuntu-latest
+    needs: validate
+    if: ${{ needs.validate.outputs.is_rollback == 'false' }}
+
+    outputs:
+      changelog_updated: ${{ steps.changelog.outputs.updated }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.notes_from }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm install -g auto-changelog
+          sudo apt-get update && sudo apt-get install -y jq yq
+
+      - name: Assemble changelog from PRs and commits
+        id: changelog
+        run: |
+          VERSION="${{ needs.validate.outputs.version }}"
+          VERSION_NO_V="${VERSION#v}"
+          NOTES_FROM="${{ inputs.notes_from }}"
+          DATE=$(date +%Y-%m-%d)
+
+          echo "📝 Generating changelog for $VERSION from $NOTES_FROM..."
+
+          # Get merged PRs since last release
+          LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+
+          if [ -n "$LAST_TAG" ]; then
+            echo "Last release: $LAST_TAG"
+            # Get commits since last tag
+            COMMITS=$(git log --oneline "$LAST_TAG..HEAD" --pretty=format:"- %s (%h)" | head -100)
+          else
+            echo "No previous releases found, using all commits"
+            COMMITS=$(git log --oneline --pretty=format:"- %s (%h)" | head -100)
+          fi
+
+          # Create changelog entry
+          cat > "${{ env.CHANGELOG_FILE }}.new" << EOF
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [$VERSION_NO_V] - $DATE
+
+### Added
+- TODO: List new features from PRs
+
+### Changed
+- TODO: List changes from PRs
+
+### Fixed
+- TODO: List bug fixes from PRs
+
+### Security
+- TODO: List security updates
+
+---
+
+## Recent Commits
+
+$COMMITS
+
+EOF
+
+          # Append existing changelog if it exists
+          if [ -f "${{ env.CHANGELOG_FILE }}" ]; then
+            echo "" >> "${{ env.CHANGELOG_FILE }}.new"
+            tail -n +2 "${{ env.CHANGELOG_FILE }}" >> "${{ env.CHANGELOG_FILE }}.new"
+          fi
+
+          mv "${{ env.CHANGELOG_FILE }}.new" "${{ env.CHANGELOG_FILE }}"
+
+          # Extract release notes (just the current version section)
+          sed -n "/## \[$VERSION_NO_V\]/,/^## \[/p" "${{ env.CHANGELOG_FILE }}" | sed '$d' > "${{ env.RELEASE_NOTES_FILE }}"
+
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+          echo "✅ Changelog prepared"
+
+      - name: Preview changelog (dry run)
+        if: ${{ inputs.dry_run }}
+        run: |
+          echo "📄 Changelog preview:"
+          cat "${{ env.CHANGELOG_FILE }}" | head -50
+          echo ""
+          echo "📝 Release notes preview:"
+          cat "${{ env.RELEASE_NOTES_FILE }}"
+
+      - name: Upload changelog artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: changelog-artifacts
+          path: |
+            ${{ env.CHANGELOG_FILE }}
+            ${{ env.RELEASE_NOTES_FILE }}
+          retention-days: 7
+
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    needs: [validate, prepare-changelog]
+    if: ${{ !inputs.dry_run }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Set up Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Download changelog artifacts
+        if: ${{ needs.validate.outputs.is_rollback == 'false' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: changelog-artifacts
+
+      - name: Update version files
+        run: |
+          VERSION="${{ needs.validate.outputs.version }}"
+          VERSION_NO_V="${VERSION#v}"
+
+          # Update package.json if it exists
+          if [ -f "package.json" ]; then
+            jq --arg version "$VERSION_NO_V" '.version = $version' package.json > tmp.json && mv tmp.json package.json
+            echo "✅ Updated package.json to $VERSION_NO_V"
+          fi
+
+          # Update VERSION file
+          echo "$VERSION_NO_V" > "${{ env.VERSION_FILE }}"
+          echo "✅ Updated VERSION file to $VERSION_NO_V"
+
+      - name: Commit release changes
+        run: |
+          VERSION="${{ needs.validate.outputs.version }}"
+
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(release): $VERSION [skip ci]"
+            echo "✅ Committed release changes"
+          else
+            echo "ℹ️  No changes to commit"
+          fi
+
+      - name: Create and push tag
+        run: |
+          VERSION="${{ needs.validate.outputs.version }}"
+          IS_ROLLBACK="${{ needs.validate.outputs.is_rollback }}"
+
+          if [ "$IS_ROLLBACK" = "true" ]; then
+            ROLLBACK_TO="${{ inputs.rollback_to }}"
+            echo "⚠️  Creating rollback tag $VERSION pointing to $ROLLBACK_TO"
+            git tag -a "$VERSION" -m "Rollback release $VERSION to $ROLLBACK_TO" "$ROLLBACK_TO"
+          else
+            git tag -a "$VERSION" -m "Release $VERSION"
+          fi
+
+          git push origin main --tags
+          echo "✅ Created and pushed tag: $VERSION"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.validate.outputs.version }}
+          name: ${{ needs.validate.outputs.version }}
+          body_path: ${{ env.RELEASE_NOTES_FILE }}
+          draft: false
+          prerelease: ${{ contains(needs.validate.outputs.version, '-') }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  dry-run-summary:
+    name: Dry Run Summary
+    runs-on: ubuntu-latest
+    needs: [validate, prepare-changelog]
+    if: ${{ inputs.dry_run }}
+
+    steps:
+      - name: Display dry run summary
+        run: |
+          cat << 'EOF'
+          ╔════════════════════════════════════════╗
+          ║       DRY RUN - No Release Created     ║
+          ╚════════════════════════════════════════╝
+
+          Version: ${{ needs.validate.outputs.version }}
+          Notes from: ${{ inputs.notes_from }}
+          Is rollback: ${{ needs.validate.outputs.is_rollback }}
+
+          ✅ All validations passed
+          ✅ Changelog prepared (see artifacts)
+
+          To create the release, run this workflow again with dry_run=false
+          EOF
+
+      - name: Download and display changelog
+        uses: actions/download-artifact@v4
+        with:
+          name: changelog-artifacts
+
+      - name: Show release notes
+        run: |
+          echo "📝 Release Notes Preview:"
+          cat "${{ env.RELEASE_NOTES_FILE }}"
+
+# TODO: Add rollback verification step
+# TODO: Add post-release notifications (Slack, Discord, etc.)
+# TODO: Add automated deployment triggers if needed

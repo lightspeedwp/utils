@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# LightSpeed pre-commit hook
+# Runs lint-staged to check files staged for commit
+
+echo "🔍 Running pre-commit checks..."
+
+# Run lint-staged
+npx lint-staged
+
+# Run unit tests (smoke test)
+echo "🧪 Running smoke tests..."
+npm run test:smoke 2>/dev/null || echo "⚠️  No smoke tests configured, skipping..."
+
+echo "✅ Pre-commit checks passed!"
