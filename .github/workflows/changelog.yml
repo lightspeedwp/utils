@@ -1,0 +1,20 @@
+name: changelog-validate
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+    paths:
+      - 'CHANGELOG.md'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate changelog schema
+        run: |
+          node .github/agents/includes/changelogUtils.cjs --validate CHANGELOG.md
