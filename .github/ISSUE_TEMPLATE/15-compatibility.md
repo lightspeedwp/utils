@@ -2,7 +2,7 @@
 name: "🧩 Compatibility"
 about: "Track browser/device/WordPress/plugin compatibility issues."
 title: "[Compatibility] <Brief summary>"
-labels: [type:compat, area:compatibility, status:needs-testing]
+labels: [type:compatibility, area:compatibility, status:needs-testing]
 assignees: []
 projects: []
 milestone: ""

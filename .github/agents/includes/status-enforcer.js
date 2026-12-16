@@ -10,24 +10,24 @@
  * ============================================================================
  */
 
-import * as core from "@actions/core";
+import * as core from '@actions/core';
 
 // Preferred ordering for retaining a single status label when multiples exist.
 const STATUS_PRIORITY_ORDER = [
-  "status:blocked",
-  "status:needs-review",
-  "status:in-progress",
-  "status:needs-qa",
-  "status:ready",
-  "status:needs-triage",
-  "status:done",
+    'status:blocked',
+    'status:needs-review',
+    'status:in-progress',
+    'status:needs-qa',
+    'status:ready',
+    'status:needs-triage',
+    'status:done',
 ];
 
 function _pickPrimaryStatus(statusLabels) {
-  for (const candidate of STATUS_PRIORITY_ORDER) {
-    if (statusLabels.includes(candidate)) return candidate;
-  }
-  return statusLabels[0]; // fallback deterministic
+    for (const candidate of STATUS_PRIORITY_ORDER) {
+        if (statusLabels.includes(candidate)) return candidate;
+    }
+    return statusLabels[0]; // fallback deterministic
 }
 
 /**
@@ -44,73 +44,75 @@ function _pickPrimaryStatus(statusLabels) {
  * @returns {Promise<void>}
  */
 async function enforceOneHotLabels({
-  github,
-  owner,
-  repo,
-  number,
-  currentLabels,
-  dryRun = false,
+    github,
+    owner,
+    repo,
+    number,
+    currentLabels,
+    dryRun = false,
 }) {
-  try {
-    const categories = {
-      "status:": [],
-      "priority:": [],
-      "type:": [],
-    };
+    try {
+        const categories = {
+            'status:': [],
+            'priority:': [],
+            'type:': [],
+        };
 
-    // Group labels by category
-    for (const label of currentLabels) {
-      for (const prefix of Object.keys(categories)) {
-        if (label.startsWith(prefix)) {
-          categories[prefix].push(label);
-          break;
-        }
-      }
-    }
-
-    // Enforce one-hot: keep first, remove rest
-    for (const [prefix, labels] of Object.entries(categories)) {
-      if (labels.length > 1) {
-        const [keep, ...remove] = labels;
-        core.info(
-          `[label-enforcer] Multiple ${prefix}* labels found on #${number}: ${labels.join(", ")}`,
-        );
-        core.info(
-          `[label-enforcer] Keeping: ${keep}, removing: ${remove.join(", ")}`,
-        );
-
-        for (const label of remove) {
-          if (!dryRun) {
-            try {
-              await github.rest.issues.removeLabel({
-                owner,
-                repo,
-                issue_number: number,
-                name: label,
-              });
-              core.info(
-                `[label-enforcer] Removed extra label: ${label} from #${number}`,
-              );
-            } catch (error) {
-              // Label might already be removed or not exist
-              if (error.status !== 404) {
-                core.warning(
-                  `[label-enforcer] Failed to remove label ${label}: ${error.message}`,
-                );
-              }
+        // Group labels by category
+        for (const label of currentLabels) {
+            for (const prefix of Object.keys(categories)) {
+                if (label.startsWith(prefix)) {
+                    categories[prefix].push(label);
+                    break;
+                }
             }
-          } else {
-            core.info(`[label-enforcer] [DRY RUN] Would remove: ${label}`);
-          }
         }
-      }
+
+        // Enforce one-hot: keep first, remove rest
+        for (const [prefix, labels] of Object.entries(categories)) {
+            if (labels.length > 1) {
+                const [keep, ...remove] = labels;
+                core.info(
+                    `[label-enforcer] Multiple ${prefix}* labels found on #${number}: ${labels.join(', ')}`
+                );
+                core.info(
+                    `[label-enforcer] Keeping: ${keep}, removing: ${remove.join(', ')}`
+                );
+
+                for (const label of remove) {
+                    if (!dryRun) {
+                        try {
+                            await github.rest.issues.removeLabel({
+                                owner,
+                                repo,
+                                issue_number: number,
+                                name: label,
+                            });
+                            core.info(
+                                `[label-enforcer] Removed extra label: ${label} from #${number}`
+                            );
+                        } catch (error) {
+                            // Label might already be removed or not exist
+                            if (error.status !== 404) {
+                                core.warning(
+                                    `[label-enforcer] Failed to remove label ${label}: ${error.message}`
+                                );
+                            }
+                        }
+                    } else {
+                        core.info(
+                            `[label-enforcer] [DRY RUN] Would remove: ${label}`
+                        );
+                    }
+                }
+            }
+        }
+    } catch (error) {
+        core.error(
+            `[label-enforcer] Error enforcing one-hot labels: ${error.message}`
+        );
+        throw error;
     }
-  } catch (error) {
-    core.error(
-      `[label-enforcer] Error enforcing one-hot labels: ${error.message}`,
-    );
-    throw error;
-  }
 }
 
 // Keep backward compatibility alias
@@ -132,55 +134,57 @@ const enforceOneHotStatus = enforceOneHotLabels;
  * @returns {Promise<void>}
  */
 async function applyDefaultStatus({
-  github,
-  owner,
-  repo,
-  number,
-  currentLabels,
-  dryRun = false,
-  isPR = false,
+    github,
+    owner,
+    repo,
+    number,
+    currentLabels,
+    dryRun = false,
+    isPR = false,
 }) {
-  try {
-    // Check if any status:* label exists
-    const hasStatus = currentLabels.some((label) =>
-      label.startsWith("status:"),
-    );
+    try {
+        // Check if any status:* label exists
+        const hasStatus = currentLabels.some((label) =>
+            label.startsWith('status:')
+        );
 
-    if (!hasStatus) {
-      const defaultStatus = isPR
-        ? "status:needs-review"
-        : "status:needs-triage";
+        if (!hasStatus) {
+            const defaultStatus = isPR
+                ? 'status:needs-review'
+                : 'status:needs-triage';
 
-      core.info(
-        `[label-enforcer] No status label found on #${number}, applying default: ${defaultStatus}`,
-      );
+            core.info(
+                `[label-enforcer] No status label found on #${number}, applying default: ${defaultStatus}`
+            );
 
-      if (!dryRun) {
-        try {
-          await github.rest.issues.addLabels({
-            owner,
-            repo,
-            issue_number: number,
-            labels: [defaultStatus],
-          });
-          core.info(
-            `[label-enforcer] Applied default status: ${defaultStatus} to #${number}`,
-          );
-        } catch (error) {
-          core.warning(
-            `[label-enforcer] Failed to add default status label: ${error.message}`,
-          );
+            if (!dryRun) {
+                try {
+                    await github.rest.issues.addLabels({
+                        owner,
+                        repo,
+                        issue_number: number,
+                        labels: [defaultStatus],
+                    });
+                    core.info(
+                        `[label-enforcer] Applied default status: ${defaultStatus} to #${number}`
+                    );
+                } catch (error) {
+                    core.warning(
+                        `[label-enforcer] Failed to add default status label: ${error.message}`
+                    );
+                }
+            } else {
+                core.info(
+                    `[label-enforcer] [DRY RUN] Would add: ${defaultStatus}`
+                );
+            }
         }
-      } else {
-        core.info(`[label-enforcer] [DRY RUN] Would add: ${defaultStatus}`);
-      }
+    } catch (error) {
+        core.error(
+            `[label-enforcer] Error applying default status: ${error.message}`
+        );
+        throw error;
     }
-  } catch (error) {
-    core.error(
-      `[label-enforcer] Error applying default status: ${error.message}`,
-    );
-    throw error;
-  }
 }
 
 /**
@@ -197,52 +201,54 @@ async function applyDefaultStatus({
  * @returns {Promise<void>}
  */
 async function applyDefaultPriority({
-  github,
-  owner,
-  repo,
-  number,
-  currentLabels,
-  dryRun = false,
+    github,
+    owner,
+    repo,
+    number,
+    currentLabels,
+    dryRun = false,
 }) {
-  try {
-    // Check if any priority:* label exists
-    const hasPriority = currentLabels.some((label) =>
-      label.startsWith("priority:"),
-    );
+    try {
+        // Check if any priority:* label exists
+        const hasPriority = currentLabels.some((label) =>
+            label.startsWith('priority:')
+        );
 
-    if (!hasPriority) {
-      const defaultPriority = "priority:normal";
+        if (!hasPriority) {
+            const defaultPriority = 'priority:normal';
 
-      core.info(
-        `[label-enforcer] No priority label found on #${number}, applying default: ${defaultPriority}`,
-      );
+            core.info(
+                `[label-enforcer] No priority label found on #${number}, applying default: ${defaultPriority}`
+            );
 
-      if (!dryRun) {
-        try {
-          await github.rest.issues.addLabels({
-            owner,
-            repo,
-            issue_number: number,
-            labels: [defaultPriority],
-          });
-          core.info(
-            `[label-enforcer] Applied default priority: ${defaultPriority} to #${number}`,
-          );
-        } catch (error) {
-          core.warning(
-            `[label-enforcer] Failed to add default priority label: ${error.message}`,
-          );
+            if (!dryRun) {
+                try {
+                    await github.rest.issues.addLabels({
+                        owner,
+                        repo,
+                        issue_number: number,
+                        labels: [defaultPriority],
+                    });
+                    core.info(
+                        `[label-enforcer] Applied default priority: ${defaultPriority} to #${number}`
+                    );
+                } catch (error) {
+                    core.warning(
+                        `[label-enforcer] Failed to add default priority label: ${error.message}`
+                    );
+                }
+            } else {
+                core.info(
+                    `[label-enforcer] [DRY RUN] Would add: ${defaultPriority}`
+                );
+            }
         }
-      } else {
-        core.info(`[label-enforcer] [DRY RUN] Would add: ${defaultPriority}`);
-      }
+    } catch (error) {
+        core.error(
+            `[label-enforcer] Error applying default priority: ${error.message}`
+        );
+        throw error;
     }
-  } catch (error) {
-    core.error(
-      `[label-enforcer] Error applying default priority: ${error.message}`,
-    );
-    throw error;
-  }
 }
 
 /**
@@ -260,60 +266,64 @@ async function applyDefaultPriority({
  * @returns {Promise<void>}
  */
 async function applyDefaultType({
-  github,
-  owner,
-  repo,
-  number,
-  currentLabels,
-  dryRun = false,
-  isPR = false,
+    github,
+    owner,
+    repo,
+    number,
+    currentLabels,
+    dryRun = false,
+    isPR = false,
 }) {
-  try {
-    // Check if any type:* label exists
-    const hasType = currentLabels.some((label) => label.startsWith("type:"));
+    try {
+        // Check if any type:* label exists
+        const hasType = currentLabels.some((label) =>
+            label.startsWith('type:')
+        );
 
-    if (!hasType) {
-      // Default type based on item type
-      // For PRs, type should be determined by branch prefix (handled by labeler)
-      // So we only apply fallback if still missing after labeler runs
-      const defaultType = isPR ? "type:chore" : "type:task";
+        if (!hasType) {
+            // Default type based on item type
+            // For PRs, type should be determined by branch prefix (handled by labeler)
+            // So we only apply fallback if still missing after labeler runs
+            const defaultType = isPR ? 'type:chore' : 'type:task';
 
-      core.info(
-        `[label-enforcer] No type label found on #${number}, applying default: ${defaultType}`,
-      );
+            core.info(
+                `[label-enforcer] No type label found on #${number}, applying default: ${defaultType}`
+            );
 
-      if (!dryRun) {
-        try {
-          await github.rest.issues.addLabels({
-            owner,
-            repo,
-            issue_number: number,
-            labels: [defaultType],
-          });
-          core.info(
-            `[label-enforcer] Applied default type: ${defaultType} to #${number}`,
-          );
-        } catch (error) {
-          core.warning(
-            `[label-enforcer] Failed to add default type label: ${error.message}`,
-          );
+            if (!dryRun) {
+                try {
+                    await github.rest.issues.addLabels({
+                        owner,
+                        repo,
+                        issue_number: number,
+                        labels: [defaultType],
+                    });
+                    core.info(
+                        `[label-enforcer] Applied default type: ${defaultType} to #${number}`
+                    );
+                } catch (error) {
+                    core.warning(
+                        `[label-enforcer] Failed to add default type label: ${error.message}`
+                    );
+                }
+            } else {
+                core.info(
+                    `[label-enforcer] [DRY RUN] Would add: ${defaultType}`
+                );
+            }
         }
-      } else {
-        core.info(`[label-enforcer] [DRY RUN] Would add: ${defaultType}`);
-      }
+    } catch (error) {
+        core.error(
+            `[label-enforcer] Error applying default type: ${error.message}`
+        );
+        throw error;
     }
-  } catch (error) {
-    core.error(
-      `[label-enforcer] Error applying default type: ${error.message}`,
-    );
-    throw error;
-  }
 }
 
 export {
-  enforceOneHotLabels,
-  enforceOneHotStatus,
-  applyDefaultStatus,
-  applyDefaultPriority,
-  applyDefaultType,
+    enforceOneHotLabels,
+    enforceOneHotStatus,
+    applyDefaultStatus,
+    applyDefaultPriority,
+    applyDefaultType,
 };

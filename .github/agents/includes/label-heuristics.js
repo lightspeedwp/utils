@@ -17,43 +17,43 @@
  * @returns {string[]} Array of suggested canonical label strings
  */
 function suggestLabelsFromContent(item, aliasMap) {
-  const heuristics = {
-    "type:bug": [
-      /\b(bug|error|issue|broken|fail|crash|exception|not working|fix)/i,
-    ],
-    "type:feature": [
-      /\b(feature|enhancement|improvement|add|new|request|proposal|suggestion|create|implement|build|develop)/i,
-    ],
-    "type:documentation": [
-      /\b(documentation|docs|readme|guide|tutorial|document|explain|clarify|describe)/i,
-    ],
-    "type:refactor": [
-      /\b(refactor|restructure|reorganize|cleanup|optimize|improve|simplify|modernize)/i,
-    ],
-    "priority:high": [
-      /\b(urgent|critical|high priority|asap|blocking|production|live|customer|client)/i,
-    ],
-    "priority:low": [/\b(low priority|nice to have|minor|cosmetic|polish)/i],
-    "area:security": [
-      /\b(security|vulnerability|exploit|attack|auth|authentication|permission|access|credential|token|password)/i,
-    ],
-    "area:performance": [
-      /\b(performance|speed|slow|optimization|bottleneck|memory|cpu|latency|load time)/i,
-    ],
-  };
-  const labels = new Set();
-  const content = `${item.title || ""} ${item.body || ""}`.toLowerCase();
-  for (const [label, patterns] of Object.entries(heuristics)) {
-    for (const pattern of patterns) {
-      if (pattern.test(content) && aliasMap[label]) {
-        labels.add(aliasMap[label]);
-        break;
-      }
+    const heuristics = {
+        'type:bug': [
+            /\b(bug|error|issue|broken|fail|crash|exception|not working|fix)/i,
+        ],
+        'type:feature': [
+            /\b(feature|enhancement|improvement|add|new|request|proposal|suggestion|create|implement|build|develop)/i,
+        ],
+        'type:documentation': [
+            /\b(documentation|docs|readme|guide|tutorial|document|explain|clarify|describe)/i,
+        ],
+        'type:refactor': [
+            /\b(refactor|restructure|reorganize|cleanup|optimize|improve|simplify|modernize)/i,
+        ],
+        'priority:high': [
+            /\b(urgent|critical|high priority|asap|blocking|production|live|customer|client)/i,
+        ],
+        'priority:low': [
+            /\b(low priority|nice to have|minor|cosmetic|polish)/i,
+        ],
+        'area:security': [
+            /\b(security|vulnerability|exploit|attack|auth|authentication|permission|access|credential|token|password)/i,
+        ],
+        'area:performance': [
+            /\b(performance|speed|slow|optimization|bottleneck|memory|cpu|latency|load time)/i,
+        ],
+    };
+    const labels = new Set();
+    const content = `${item.title || ''} ${item.body || ''}`.toLowerCase();
+    for (const [label, patterns] of Object.entries(heuristics)) {
+        for (const pattern of patterns) {
+            if (pattern.test(content) && aliasMap[label]) {
+                labels.add(aliasMap[label]);
+                break;
+            }
+        }
     }
-  }
-  return Array.from(labels);
+    return Array.from(labels);
 }
 
-module.exports = {
-  suggestLabelsFromContent,
-};
+export { suggestLabelsFromContent };

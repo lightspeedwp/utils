@@ -41,7 +41,6 @@ module.exports = {
      * Previous config: 120/140/160 chars for content/headings/code blocks.
      */
     MD013: false,
-    MD024: false,
     MD025: false,
     MD036: false,
     MD033: {

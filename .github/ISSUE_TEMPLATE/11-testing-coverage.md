@@ -2,7 +2,7 @@
 name: "🧪 Test Coverage"
 about: "Propose, add, or expand tests (unit, integration, E2E)."
 title: "[Test Coverage] <Short summary>"
-labels: [type:test, status:needs-triage, priority:normal, area:testing]
+labels: [type:test, status:needs-triage, priority:normal, area:tests]
 assignees: []
 projects: []
 milestone: ""

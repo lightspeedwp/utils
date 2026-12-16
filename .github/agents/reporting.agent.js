@@ -10,9 +10,9 @@
  * @license GPL-3.0
  */
 
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,13 +21,13 @@ const __dirname = path.dirname(__filename);
  * Report categories and their paths
  */
 const CATEGORIES = {
-  agents: ".github/reports/agents",
-  linting: ".github/reports/linting",
-  labeling: ".github/reports/labeling",
-  frontmatter: ".github/reports/frontmatter",
-  coverage: ".github/reports/coverage",
-  branding: ".github/reports/branding",
-  "issue-metrics": ".github/reports/issue-metrics",
+    agents: '.github/reports/agents',
+    linting: '.github/reports/linting',
+    labeling: '.github/reports/labeling',
+    frontmatter: '.github/reports/frontmatter',
+    coverage: '.github/reports/coverage',
+    branding: '.github/reports/branding',
+    'issue-metrics': '.github/reports/issue-metrics',
 };
 
 /**
@@ -42,17 +42,17 @@ const CATEGORIES = {
  * @returns {string} YAML frontmatter string
  */
 function generateFrontmatter(options) {
-  const {
-    title,
-    description,
-    category,
-    author = "automation",
-    tags = [],
-  } = options;
+    const {
+        title,
+        description,
+        category,
+        author = 'automation',
+        tags = [],
+    } = options;
 
-  const date = new Date().toISOString().split("T")[0];
+    const date = new Date().toISOString().split('T')[0];
 
-  return `---
+    return `---
 file_type: "report"
 title: "${title}"
 description: "${description}"
@@ -77,51 +77,51 @@ tags: ${JSON.stringify(tags)}
  * @returns {string} Complete report markdown
  */
 function generateReport(options) {
-  const {
-    title,
-    description,
-    category,
-    summary,
-    metrics = [],
-    details = "",
-    recommendations = [],
-    references = [],
-    author,
-    tags,
-  } = options;
+    const {
+        title,
+        description,
+        category,
+        summary,
+        metrics = [],
+        details = '',
+        recommendations = [],
+        references = [],
+        author,
+        tags,
+    } = options;
 
-  const frontmatter = generateFrontmatter({
-    title,
-    description,
-    category,
-    author,
-    tags,
-  });
+    const frontmatter = generateFrontmatter({
+        title,
+        description,
+        category,
+        author,
+        tags,
+    });
 
-  const metricsTable =
-    metrics.length > 0
-      ? `## Key Metrics
+    const metricsTable =
+        metrics.length > 0
+            ? `## Key Metrics
 
 | Metric | Value | Status |
 |--------|-------|--------|
-${metrics.map((m) => `| ${m.metric} | ${m.value} | ${m.status} |`).join("\n")}`
-      : "";
+${metrics.map((m) => `| ${m.metric} | ${m.value} | ${m.status} |`).join('\n')}`
+            : '';
 
-  const recommendationsList =
-    recommendations.length > 0
-      ? `## Recommendations
+    const recommendationsList =
+        recommendations.length > 0
+            ? `## Recommendations
 
-${recommendations.map((r) => `- ${r}`).join("\n")}`
-      : "";
+${recommendations.map((r) => `- ${r}`).join('\n')}`
+            : '';
 
-  const referencesList =
-    references.length > 0
-      ? `## References
+    const referencesList =
+        references.length > 0
+            ? `## References
 
-${references.map((r) => `- [${r.name}](${r.path})`).join("\n")}`
-      : "";
+${references.map((r) => `- [${r.name}](${r.path})`).join('\n')}`
+            : '';
 
-  return `${frontmatter}
+    return `${frontmatter}
 
 # ${title}
 
@@ -155,37 +155,37 @@ ${referencesList}
  * @returns {string} Complete spec markdown
  */
 function generateSpecFile(options) {
-  const {
-    jsonFile,
-    purpose,
-    generation,
-    schema = [],
-    usage,
-    example,
-    category,
-    relatedFiles = [],
-  } = options;
+    const {
+        jsonFile,
+        purpose,
+        generation,
+        schema = [],
+        usage,
+        example,
+        category,
+        relatedFiles = [],
+    } = options;
 
-  const date = new Date().toISOString().split("T")[0];
-  const title = jsonFile.replace(".json", "");
+    const date = new Date().toISOString().split('T')[0];
+    const title = jsonFile.replace('.json', '');
 
-  const schemaTable =
-    schema.length > 0
-      ? `### Top-Level Fields
+    const schemaTable =
+        schema.length > 0
+            ? `### Top-Level Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-${schema.map((f) => `| ${f.field} | ${f.type} | ${f.required ? "yes" : "no"} | ${f.description} |`).join("\n")}`
-      : "";
+${schema.map((f) => `| ${f.field} | ${f.type} | ${f.required ? 'yes' : 'no'} | ${f.description} |`).join('\n')}`
+            : '';
 
-  const relatedList =
-    relatedFiles.length > 0
-      ? `## Related Files
+    const relatedList =
+        relatedFiles.length > 0
+            ? `## Related Files
 
-${relatedFiles.map((r) => `- [${r.name}](${r.path}) - ${r.description}`).join("\n")}`
-      : "";
+${relatedFiles.map((r) => `- [${r.name}](${r.path}) - ${r.description}`).join('\n')}`
+            : '';
 
-  return `---
+    return `---
 file_type: "specification"
 title: "${title} Specification"
 description: "Schema and usage documentation for ${jsonFile}"
@@ -230,52 +230,52 @@ ${JSON.stringify(example, null, 2)}
  * @returns {string} Category name
  */
 function determineCategory(content) {
-  const contentLower = content.toLowerCase();
+    const contentLower = content.toLowerCase();
 
-  if (
-    contentLower.includes("eslint") ||
-    contentLower.includes("lint") ||
-    contentLower.includes("code quality")
-  ) {
-    return "linting";
-  }
-  if (
-    contentLower.includes("agent") ||
-    contentLower.includes("automation bot")
-  ) {
-    return "agents";
-  }
-  if (contentLower.includes("label") || contentLower.includes("labeling")) {
-    return "labeling";
-  }
-  if (
-    contentLower.includes("frontmatter") ||
-    contentLower.includes("schema validation")
-  ) {
-    return "frontmatter";
-  }
-  if (
-    contentLower.includes("coverage") ||
-    contentLower.includes("test coverage")
-  ) {
-    return "coverage";
-  }
-  if (
-    contentLower.includes("branding") ||
-    contentLower.includes("header") ||
-    contentLower.includes("footer")
-  ) {
-    return "branding";
-  }
-  if (
-    contentLower.includes("issue") ||
-    contentLower.includes("pr") ||
-    contentLower.includes("metrics")
-  ) {
-    return "issue-metrics";
-  }
+    if (
+        contentLower.includes('eslint') ||
+        contentLower.includes('lint') ||
+        contentLower.includes('code quality')
+    ) {
+        return 'linting';
+    }
+    if (
+        contentLower.includes('agent') ||
+        contentLower.includes('automation bot')
+    ) {
+        return 'agents';
+    }
+    if (contentLower.includes('label') || contentLower.includes('labeling')) {
+        return 'labeling';
+    }
+    if (
+        contentLower.includes('frontmatter') ||
+        contentLower.includes('schema validation')
+    ) {
+        return 'frontmatter';
+    }
+    if (
+        contentLower.includes('coverage') ||
+        contentLower.includes('test coverage')
+    ) {
+        return 'coverage';
+    }
+    if (
+        contentLower.includes('branding') ||
+        contentLower.includes('header') ||
+        contentLower.includes('footer')
+    ) {
+        return 'branding';
+    }
+    if (
+        contentLower.includes('issue') ||
+        contentLower.includes('pr') ||
+        contentLower.includes('metrics')
+    ) {
+        return 'issue-metrics';
+    }
 
-  return "agents"; // Default fallback
+    return 'agents'; // Default fallback
 }
 
 /**
@@ -286,8 +286,8 @@ function determineCategory(content) {
  * @returns {string} Full path to the report
  */
 function getReportPath(category, filename) {
-  const categoryPath = CATEGORIES[category] || CATEGORIES.agents;
-  return path.join(process.cwd(), categoryPath, filename);
+    const categoryPath = CATEGORIES[category] || CATEGORIES.agents;
+    return path.join(process.cwd(), categoryPath, filename);
 }
 
 /**
@@ -297,11 +297,11 @@ function getReportPath(category, filename) {
  * @returns {string} Sanitised filename
  */
 function sanitiseFilename(filename) {
-  return filename
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9\-.]/g, "")
-    .replace(/--+/g, "-");
+    return filename
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9\-.]/g, '')
+        .replace(/--+/g, '-');
 }
 
 /**
@@ -313,21 +313,21 @@ function sanitiseFilename(filename) {
  * @returns {object} Result with path and success status
  */
 function saveReport(content, filename, category) {
-  const sanitisedFilename = sanitiseFilename(filename);
-  const reportPath = getReportPath(category, sanitisedFilename);
+    const sanitisedFilename = sanitiseFilename(filename);
+    const reportPath = getReportPath(category, sanitisedFilename);
 
-  // Ensure directory exists
-  const dir = path.dirname(reportPath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+    // Ensure directory exists
+    const dir = path.dirname(reportPath);
+    if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+    }
 
-  try {
-    fs.writeFileSync(reportPath, content, "utf-8");
-    return { success: true, path: reportPath };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
+    try {
+        fs.writeFileSync(reportPath, content, 'utf-8');
+        return { success: true, path: reportPath };
+    } catch (error) {
+        return { success: false, error: error.message };
+    }
 }
 
 /**
@@ -337,43 +337,43 @@ function saveReport(content, filename, category) {
  * @returns {object} Validation result
  */
 function validateReport(content) {
-  const errors = [];
-  const warnings = [];
+    const errors = [];
+    const warnings = [];
 
-  // Check for frontmatter
-  if (!content.startsWith("---")) {
-    errors.push("Missing YAML frontmatter");
-  } else {
-    const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
-    if (frontmatterMatch) {
-      const frontmatter = frontmatterMatch[1];
+    // Check for frontmatter
+    if (!content.startsWith('---')) {
+        errors.push('Missing YAML frontmatter');
+    } else {
+        const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
+        if (frontmatterMatch) {
+            const frontmatter = frontmatterMatch[1];
 
-      // Check required fields
-      const requiredFields = [
-        "file_type",
-        "title",
-        "description",
-        "category",
-        "created_date",
-      ];
-      requiredFields.forEach((field) => {
-        if (!frontmatter.includes(`${field}:`)) {
-          errors.push(`Missing required field: ${field}`);
+            // Check required fields
+            const requiredFields = [
+                'file_type',
+                'title',
+                'description',
+                'category',
+                'created_date',
+            ];
+            requiredFields.forEach((field) => {
+                if (!frontmatter.includes(`${field}:`)) {
+                    errors.push(`Missing required field: ${field}`);
+                }
+            });
+
+            // Check for last_updated
+            if (!frontmatter.includes('last_updated:')) {
+                warnings.push('Missing last_updated field');
+            }
         }
-      });
-
-      // Check for last_updated
-      if (!frontmatter.includes("last_updated:")) {
-        warnings.push("Missing last_updated field");
-      }
     }
-  }
 
-  return {
-    valid: errors.length === 0,
-    errors,
-    warnings,
-  };
+    return {
+        valid: errors.length === 0,
+        errors,
+        warnings,
+    };
 }
 
 /**
@@ -383,35 +383,35 @@ function validateReport(content) {
  * @returns {object} Result with new path and success status
  */
 function archiveReport(reportPath) {
-  const dir = path.dirname(reportPath);
-  const filename = path.basename(reportPath);
-  const archiveDir = path.join(dir, "archive");
-  const archivePath = path.join(archiveDir, filename);
+    const dir = path.dirname(reportPath);
+    const filename = path.basename(reportPath);
+    const archiveDir = path.join(dir, 'archive');
+    const archivePath = path.join(archiveDir, filename);
 
-  // Ensure archive directory exists
-  if (!fs.existsSync(archiveDir)) {
-    fs.mkdirSync(archiveDir, { recursive: true });
-  }
-
-  try {
-    // Read content and add archived flag
-    let content = fs.readFileSync(reportPath, "utf-8");
-    if (content.includes("---")) {
-      content = content.replace(
-        /^(---\n)/,
-        '$1archived: true\narchived_date: "' +
-          new Date().toISOString().split("T")[0] +
-          '"\n',
-      );
+    // Ensure archive directory exists
+    if (!fs.existsSync(archiveDir)) {
+        fs.mkdirSync(archiveDir, { recursive: true });
     }
 
-    fs.writeFileSync(archivePath, content, "utf-8");
-    fs.unlinkSync(reportPath);
+    try {
+        // Read content and add archived flag
+        let content = fs.readFileSync(reportPath, 'utf-8');
+        if (content.includes('---')) {
+            content = content.replace(
+                /^(---\n)/,
+                '$1archived: true\narchived_date: "' +
+                    new Date().toISOString().split('T')[0] +
+                    '"\n'
+            );
+        }
 
-    return { success: true, newPath: archivePath };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
+        fs.writeFileSync(archivePath, content, 'utf-8');
+        fs.unlinkSync(reportPath);
+
+        return { success: true, newPath: archivePath };
+    } catch (error) {
+        return { success: false, error: error.message };
+    }
 }
 
 /**
@@ -421,56 +421,61 @@ function archiveReport(reportPath) {
  * @returns {object} Execution result
  */
 function runAgent(context = {}) {
-  const { action, options = {} } = context;
+    const { action, options = {} } = context;
 
-  switch (action) {
-    case "generate":
-      return {
-        ok: true,
-        report: generateReport(options),
-        category: options.category || determineCategory(options.title || ""),
-      };
+    switch (action) {
+        case 'generate':
+            return {
+                ok: true,
+                report: generateReport(options),
+                category:
+                    options.category || determineCategory(options.title || ''),
+            };
 
-    case "spec":
-      return {
-        ok: true,
-        spec: generateSpecFile(options),
-      };
+        case 'spec':
+            return {
+                ok: true,
+                spec: generateSpecFile(options),
+            };
 
-    case "validate":
-      return {
-        ok: true,
-        validation: validateReport(options.content || ""),
-      };
+        case 'validate':
+            return {
+                ok: true,
+                validation: validateReport(options.content || ''),
+            };
 
-    case "archive":
-      return archiveReport(options.path);
+        case 'archive':
+            return archiveReport(options.path);
 
-    case "save":
-      return saveReport(options.content, options.filename, options.category);
+        case 'save':
+            return saveReport(
+                options.content,
+                options.filename,
+                options.category
+            );
 
-    default:
-      return {
-        ok: true,
-        timestamp: new Date().toISOString(),
-        categories: Object.keys(CATEGORIES),
-        message: "Reporting Agent ready",
-      };
-  }
+        default:
+            return {
+                ok: true,
+                timestamp: new Date().toISOString(),
+                categories: Object.keys(CATEGORIES),
+                message: 'Reporting Agent ready',
+            };
+    }
 }
 
 export {
-  runAgent,
-  generateReport,
-  generateSpecFile,
-  generateFrontmatter,
-  determineCategory,
-  getReportPath,
-  sanitiseFilename,
-  saveReport,
-  validateReport,
-  archiveReport,
-  CATEGORIES,
+    runAgent,
+    generateReport,
+    generateSpecFile,
+    generateFrontmatter,
+    determineCategory,
+    getReportPath,
+    sanitiseFilename,
+    saveReport,
+    validateReport,
+    archiveReport,
+    CATEGORIES,
 };
 
 export default { runAgent };

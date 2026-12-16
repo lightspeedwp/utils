@@ -4,6 +4,6 @@
  * Kept separate from reviewer.agent.js so the agent module stays importable
  * from Jest without an `import.meta` main check.
  */
-import { run } from "./reviewer.agent.js";
+import { run } from './reviewer.agent.js';
 
 run();

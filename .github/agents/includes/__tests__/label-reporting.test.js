@@ -1,15 +1,44 @@
-const { buildLabelingReport } = require("../build-labeling-report");
+const {
+    buildLabelingReport,
+    buildStandardizationReport,
+} = require('../label-reporting');
 
-// TODO: This test suite may fail due to polluted global state from label-sync.test.js
-// Fix label-sync global mock cleanup first (see TODO in label-sync.test.js), then re-validate
-// Error manifests as: "Failed to standardize labels: Critical system error"
-describe("buildLabelingReport", () => {
-  it("generates a markdown report for labels", () => {
-    const report = buildLabelingReport(
-      ["status:needs-review", "type:feature"],
-      ["status:needs-review", "type:feature"],
-    );
-    expect(report).toMatch(/Label Audit Report/);
-    expect(report).toMatch(/status:needs-review/);
-  });
+describe('buildLabelingReport', () => {
+    it('generates a markdown summary for label actions', () => {
+        const report = buildLabelingReport({
+            added: ['status:needs-review', 'type:feature'],
+            removed: ['priority:low'],
+            migrated: [{ from: 'bug', to: 'type:bug' }],
+        });
+
+        expect(report).toMatch(/Label Actions Report/);
+        expect(report).toMatch(/status:needs-review/);
+        expect(report).toMatch(/priority:low/);
+        expect(report).toMatch(/bug → type:bug/);
+    });
+
+    it('reports when nothing changed', () => {
+        const report = buildLabelingReport({});
+
+        expect(report).toMatch(/_No changes._/);
+    });
+});
+
+describe('buildStandardizationReport', () => {
+    it('lists non-standard and migrated labels', () => {
+        const report = buildStandardizationReport({
+            nonStandardLabels: ['old-bug'],
+            migratedLabels: [{ from: 'old-bug', to: 'type:bug' }],
+        });
+
+        expect(report).toMatch(/Label Standardization Report/);
+        expect(report).toMatch(/old-bug/);
+        expect(report).toMatch(/old-bug.*→.*type:bug/);
+    });
+
+    it('handles an empty result', () => {
+        const report = buildStandardizationReport({});
+
+        expect(report).toMatch(/No non-standard labels found/);
+    });
 });
