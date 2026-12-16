@@ -149,10 +149,14 @@ describe("retry-helper.js", () => {
         operationName: "test-op",
       });
 
+      // Attach the rejection assertion before advancing timers so the
+      // rejection is never unhandled while timers run.
+      const rejection = expect(promise).rejects.toEqual(error);
+
       // Run all pending timers
       await jest.runAllTimersAsync();
 
-      await expect(promise).rejects.toEqual(error);
+      await rejection;
       expect(fn).toHaveBeenCalledTimes(3); // Initial + 2 retries
       expect(core.error).toHaveBeenCalledWith(
         expect.stringContaining("failed after 3 attempts"),

@@ -1,6 +1,6 @@
 name: Weekly Metrics
 on:
-  schedule: [ { cron: "0 7 * * 1" } ]
+  schedule: [{ cron: "0 7 * * 1" }]
   workflow_dispatch:
 
 jobs:
@@ -9,7 +9,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Aggregate metrics
         run: |
           # Parse prior runs and build weekly-health.md (seed implementation)

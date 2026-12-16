@@ -124,7 +124,15 @@
                   "uniqueItems": true,
                   "items": {
                     "type": "string",
-                    "enum": ["null", "boolean", "object", "array", "string", "integer", "number"]
+                    "enum": [
+                      "null",
+                      "boolean",
+                      "object",
+                      "array",
+                      "string",
+                      "integer",
+                      "number"
+                    ]
                   }
                 }
               ]
@@ -133,13 +141,25 @@
               "description": "An attribute can be defined as one of a fixed set of values. This is specified by an enum, which contains an array of allowed values:",
               "type": "array",
               "items": {
-                "oneOf": [{ "type": "boolean" }, { "type": "number" }, { "type": "string" }]
+                "oneOf": [
+                  { "type": "boolean" },
+                  { "type": "number" },
+                  { "type": "string" }
+                ]
               }
             },
             "source": {
               "description": "Attribute sources are used to define how the attribute values are extracted from saved post content. They provide a mechanism to map from the saved markup to a JavaScript representation of a block.",
               "type": "string",
-              "enum": ["attribute", "text", "rich-text", "html", "raw", "query", "meta"]
+              "enum": [
+                "attribute",
+                "text",
+                "rich-text",
+                "html",
+                "raw",
+                "query",
+                "meta"
+              ]
             },
             "selector": {
               "description": "The selector can be an HTML tag, or anything queryable with querySelector, such as a class or id attribute. Examples are given below.\n\nFor example, a selector of img will match an img element, and img.class will match an img element that has a class of class.",
@@ -358,7 +378,13 @@
                     "justifyContent": {
                       "description": "Content justification value.",
                       "type": "string",
-                      "enum": ["right", "center", "space-between", "left", "stretch"]
+                      "enum": [
+                        "right",
+                        "center",
+                        "space-between",
+                        "left",
+                        "stretch"
+                      ]
                     },
                     "orientation": {
                       "description": "The orientation of the layout.",
@@ -373,7 +399,13 @@
                     "verticalAlignment": {
                       "description": "The vertical alignment value.",
                       "type": "string",
-                      "enum": ["top", "center", "bottom", "space-between", "stretch"]
+                      "enum": [
+                        "top",
+                        "center",
+                        "bottom",
+                        "space-between",
+                        "stretch"
+                      ]
                     },
                     "minimumColumnWidth": {
                       "description": "The minimum column width value.",
@@ -863,7 +895,14 @@
                   },
                   {
                     "type": "string",
-                    "enum": ["text", "media", "design", "widgets", "theme", "embed"]
+                    "enum": [
+                      "text",
+                      "media",
+                      "design",
+                      "widgets",
+                      "theme",
+                      "embed"
+                    ]
                   }
                 ]
               },

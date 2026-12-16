@@ -1,7 +1,7 @@
 name: Quality Gates
 on:
   pull_request:
-    branches: [ develop ]
+    branches: [develop]
   workflow_dispatch:
 
 jobs:
@@ -10,10 +10,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v4
-        with: { node-version: '20' }
+        uses: actions/setup-node@v7
+        with: { node-version: "26" }
 
       - name: Install tools
         run: |
@@ -24,13 +24,13 @@ jobs:
 
       - name: Changed files
         id: changed
-        uses: tj-actions/changed-files@v45
+        uses: tj-actions/changed-files@v47
 
       - name: Changed Markdown files
         id: changed_md
-        uses: tj-actions/changed-files@v45
+        uses: tj-actions/changed-files@v47
         with:
-          files: '**/*.md'
+          files: "**/*.md"
 
       - name: yamllint
         if: contains(steps.changed.outputs.all_modified_files, '.yml') || contains(steps.changed.outputs.all_modified_files, '.yaml')

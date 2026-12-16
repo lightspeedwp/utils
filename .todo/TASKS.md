@@ -55,7 +55,7 @@ gantt
 
 ## Task List
 
-#### Task 1: Update agents folder documentation
+### Task 1: Update agents folder documentation
 
 - **Status**: ⏳ Pending
 - **Description**: Create comprehensive README for agents folder with links to agents.instructions.md, workflows, and agent trigger documentation. Include mermaid diagrams for agent ecosystem visualization.
@@ -359,7 +359,7 @@ Community health files like CONTRIBUTING.md, CODE_OF_CONDUCT.md
 
 ## Task List
 
-#### Task 1: Update agents folder documentation
+### Task 1: Update agents folder documentation
 
 - **Status**: ✅ Completed
 - **Description**: Create comprehensive README for agents folder with links to agents.instructions.md, workflows, and agent trigger documentation. Include mermaid diagrams for agent ecosystem visualization.

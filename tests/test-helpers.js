@@ -4,23 +4,58 @@
  * - Shared assertions and setup/teardown functions.
  */
 
+// Monotonic counter so each generated payload is distinct within a run.
+let payloadCounter = 0;
+
 function mockOctokit(overrides = {}) {
+  const { shouldThrow = false, errorStatus = 500 } = overrides;
+
+  const failIfRequested = () => {
+    if (shouldThrow) {
+      const error = new Error(`Mock GitHub API error (status ${errorStatus})`);
+      error.status = errorStatus;
+      throw error;
+    }
+  };
+
+  const respond = (data = {}) =>
+    jest.fn(async () => {
+      failIfRequested();
+      return { data };
+    });
+
+  let commentId = 0;
+
   return {
     rest: {
       issues: {
-        addLabels: jest.fn(),
-        createComment: jest.fn(),
-        listLabelsOnIssue: jest.fn(),
-        removeLabel: jest.fn(),
+        addLabels: respond(),
+        createComment: jest.fn(async (params = {}) => {
+          failIfRequested();
+          commentId += 1;
+          return {
+            data: {
+              id: commentId,
+              body: params.body,
+              user: { login: "test-user" },
+            },
+          };
+        }),
+        listLabelsOnIssue: respond([]),
+        removeLabel: respond(),
+        update: respond(),
         ...((overrides.rest || {}).issues || {}),
       },
       pulls: {
-        listFiles: jest.fn(),
+        listFiles: respond([]),
+        createReview: respond(),
+        requestReviewers: respond(),
         ...((overrides.rest || {}).pulls || {}),
       },
       repos: {
-        getContent: jest.fn(),
-        getCombinedStatusForRef: jest.fn(),
+        getContent: respond(),
+        getCombinedStatusForRef: respond(),
+        createOrUpdateFileContents: respond(),
         ...((overrides.rest || {}).repos || {}),
       },
       ...overrides.rest,
@@ -33,16 +68,22 @@ function mockContext(overrides = {}) {
     repo: { owner: "lightspeedwp", repo: "repo" },
     payload: {},
     eventName: "pull_request",
+    sha: "abc123",
   };
 
-  // Properly merge payload if provided
-  if (overrides.payload) {
-    return Object.assign(defaultContext, overrides, {
-      payload: Object.assign({}, defaultContext.payload, overrides.payload),
-    });
-  }
+  const { payload, ...rest } = overrides;
+  // Callers often pass an event payload directly (e.g. mockPrPayload()):
+  // treat it as the context payload instead of a context override.
+  const isEventPayload =
+    overrides.pull_request !== undefined || overrides.issue !== undefined;
 
-  return Object.assign(defaultContext, overrides);
+  return {
+    ...defaultContext,
+    ...rest,
+    payload: isEventPayload
+      ? overrides
+      : { ...defaultContext.payload, ...(payload || {}) },
+  };
 }
 
 function setTestEnv(envVars) {
@@ -58,13 +99,20 @@ function resetTestEnv(keys) {
 }
 
 function mockPrPayload(overrides = {}) {
+  payloadCounter += 1;
   const defaultPayload = {
+    action: "opened",
     pull_request: {
-      number: 1,
+      number: payloadCounter,
       title: "Test PR",
       head: { sha: "abc123", ref: "feature/test" },
       labels: [],
       body: "This is a test PR.",
+      user: { login: "test-user" },
+    },
+    repository: {
+      name: "repo",
+      owner: { login: "lightspeedwp" },
     },
   };
 
@@ -83,12 +131,19 @@ function mockPrPayload(overrides = {}) {
 }
 
 function mockIssuePayload(overrides = {}) {
+  payloadCounter += 1;
   const defaultPayload = {
+    action: "opened",
     issue: {
-      number: 1,
+      number: payloadCounter,
       title: "Test Issue",
       labels: [],
       body: "This is a test issue.",
+      user: { login: "test-user" },
+    },
+    repository: {
+      name: "repo",
+      owner: { login: "lightspeedwp" },
     },
   };
 
@@ -120,6 +175,24 @@ function expectCommentPosted(createCommentMock, expectedContent) {
   );
 }
 
+/**
+ * Runs fn with DRY_RUN=true and restores the previous value afterwards.
+ * Resolves if the agent handles dry-run without throwing.
+ */
+async function expectDryRun(fn, context) {
+  const previous = process.env.DRY_RUN;
+  process.env.DRY_RUN = "true";
+  try {
+    await fn(context);
+  } finally {
+    if (previous === undefined) {
+      delete process.env.DRY_RUN;
+    } else {
+      process.env.DRY_RUN = previous;
+    }
+  }
+}
+
 module.exports = {
   mockOctokit,
   mockContext,
@@ -129,4 +202,5 @@ module.exports = {
   mockIssuePayload,
   mockChangedFiles,
   expectCommentPosted,
+  expectDryRun,
 };

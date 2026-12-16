@@ -6,7 +6,7 @@ This tutorial aims to get you comfortable with the Gutenberg data layer. It guid
 
 You may review the [finished app](https://github.com/WordPress/block-development-examples/tree/trunk/plugins/data-basics-59c8f8) in the block-development-examples repository.
 
-### Table of Contents
+## Table of Contents
 
 1. [Setup](/docs/how-to-guides/data-basics/1-data-basics-setup.md)
 2. [Building a basic list of pages](/docs/how-to-guides/data-basics/2-building-a-list-of-pages.md)

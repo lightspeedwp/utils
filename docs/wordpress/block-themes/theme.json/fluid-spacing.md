@@ -242,3 +242,5 @@ Here, editors get consistent margin controls via presets, while the scale can be
 - [Theme.json version 3 – Make WordPress Core](https://make.wordpress.org/core/2024/06/19/theme-json-version-3/)
 
 ---
+
+[1]: https://rich.blog/

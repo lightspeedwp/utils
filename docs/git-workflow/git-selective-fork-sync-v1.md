@@ -14,29 +14,29 @@
 
 [Quick naming convention](#quick-naming-convention)
 
-[Step‑by‑step](#step‑by‑step)
+[Step‑by‑step](#stepbystep-stepbystep)
 
-[Step 0 — (First time only) Fork & clone your fork](<#step-0-—-(first-time-only)-fork-&-clone-your-fork>)
+[Step 0 — (First time only) Fork & clone your fork](<#step-0--first-time-only-fork--clone-your-fork-step-0--first-time-only-fork--clone-your-fork>)
 
-[Step 1 — Add the main repo as upstream (one‑time setup)](<#step-1-—-add-the-main-repo-as-upstream-(one‑time-setup)>)
+[Step 1 — Add the main repo as upstream (one‑time setup)](<#step-1--add-the-main-repo-as-upstream-onetime-setup-step-1--add-the-main-repo-as-upstream-onetime-setup>)
 
-[Step 2 — Create a temporary sync branch with all upstream changes](#step-2-—-create-a-temporary-sync-branch-with-all-upstream-changes)
+[Step 2 — Create a temporary sync branch with all upstream changes](#step-2--create-a-temporary-sync-branch-with-all-upstream-changes-step-2--create-a-temporary-sync-branch-with-all-upstream-changes)
 
-[Step 3 — Create a working branch for selective file import](#step-3-—-create-a-working-branch-for-selective-file-import)
+[Step 3 — Create a working branch for selective file import](#step-3--create-a-working-branch-for-selective-file-import-step-3--create-a-working-branch-for-selective-file-import)
 
-[Step 4 — Copy only the files you want from the sync branch](#step-4-—-copy-only-the-files-you-want-from-the-sync-branch)
+[Step 4 — Copy only the files you want from the sync branch](#step-4--copy-only-the-files-you-want-from-the-sync-branch-step-4--copy-only-the-files-you-want-from-the-sync-branch)
 
-[Step 5 — Push and open a PR inside your fork](#step-5-—-push-and-open-a-pr-inside-your-fork)
+[Step 5 — Push and open a PR inside your fork](#step-5--push-and-open-a-pr-inside-your-fork-step-5--push-and-open-a-pr-inside-your-fork)
 
-[Step 6 — Clean up](#step-6-—-clean-up)
+[Step 6 — Clean up](#step-6--clean-up-step-6--clean-up)
 
-[Do‑not‑copy checklist (common personal files)](<#do‑not‑copy-checklist-(common-personal-files)>)
+[Do‑not‑copy checklist (common personal files)](<#donotcopy-checklist-common-personal-files-donotcopy-checklist-common-personal-files>)
 
 [Troubleshooting](#troubleshooting)
 
-[Reference links (GitHub Docs)](<#reference-links-(github-docs)>)
+[Reference links (GitHub Docs)](<#reference-links-github-docs-reference-links-github-docs>)
 
-[Appendix: One‑liner for a file you know you want](#appendix:-one‑liner-for-a-file-you-know-you-want)
+[Appendix: One‑liner for a file you know you want](#appendix-oneliner-for-a-file-you-know-you-want-appendix-oneliner-for-a-file-you-know-you-want)
 
 ---
 

@@ -31,6 +31,10 @@ const DEFAULT_CONFIG = {
  * @returns {boolean} True if the error is retryable
  */
 function isRetryableError(error, config = DEFAULT_CONFIG) {
+  if (!error) {
+    return false;
+  }
+
   // Check for status codes (GitHub API errors)
   if (error.status && config.retryableStatusCodes.includes(error.status)) {
     return true;

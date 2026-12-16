@@ -277,13 +277,7 @@ function generateReport(telemetry = null) {
   return report;
 }
 
-// If run directly, output the report
-if (require.main === module) {
-  const report = generateReport();
-  process.stdout.write(report);
-}
-
-module.exports = {
+export {
   generateReport,
   readTelemetryData,
   getDefaultTelemetry,

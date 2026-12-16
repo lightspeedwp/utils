@@ -5,7 +5,9 @@ applyTo: "**/*.php"
 license: "GPL-3.0"
 ---
 
-    - "inc/blocks/register-patterns.php"
+```
+- "inc/blocks/register-patterns.php"
+```
 
 tags:
 
@@ -19,7 +21,7 @@ tags:
 - documentation
 - instructions
 - guides
-  applyTo: "\*_/_.php"
+  applyTo: "\**/*.php"
 
 ---
 

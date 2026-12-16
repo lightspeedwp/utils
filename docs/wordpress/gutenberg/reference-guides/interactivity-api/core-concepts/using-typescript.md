@@ -28,7 +28,9 @@ Next, use the [`@wordpress/create-block`](https://developer.wordpress.org/block-
 Choose the folder where you want to create the plugin, execute the following command in the terminal from within that folder, and choose the `typescript` variant when asked.
 
 ```
+
 npx @wordpress/create-block@latest --template @wordpress/create-block-interactive-template
+
 ```
 
 **Important**: Do not provide a slug in the terminal. Otherwise, `create-block` will not ask you which variant you want to choose and it will select the default non-TypeScript variant by default.
@@ -50,6 +52,7 @@ When you create a store using the `store` function, TypeScript automatically inf
 Let's start with a basic example of a counter block. We will define the store in the `view.ts` file of the block, which contains the initial global state, an action and a callback.
 
 ```ts
+
 // view.ts
 const myStore = store("myCounterPlugin", {
   state: {
@@ -66,11 +69,13 @@ const myStore = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 If you inspect the types of `myStore` using TypeScript, you will see that TypeScript has been able to infer the types correctly.
 
 ```ts
+
 const myStore: {
   state: {
     counter: number;
@@ -82,11 +87,13 @@ const myStore: {
     log(): void;
   };
 };
+
 ```
 
 You can also destructure the `state`, `actions` and `callbacks` properties, and the types will still work correctly.
 
 ```ts
+
 const { state } = store("myCounterPlugin", {
   state: {
     counter: 0,
@@ -102,6 +109,7 @@ const { state } = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 In conclusion, inferring the types is useful when you have a simple store defined in a single call to the `store` function and you do not need to type any state that has been initialized on the server.
@@ -115,14 +123,17 @@ The global state that is initialized on the server with the `wp_interactivity_st
 Following our previous example, let's move our `counter` state initialization to the server.
 
 ```php
+
 wp_interactivity_state( 'myCounterPlugin', array(
  'counter' => 1,
 ));
+
 ```
 
 Now, let's define the server state types and merge it with the types inferred from the client store definition.
 
 ```ts
+
 // Types the server state.
 type ServerState = {
   state: {
@@ -149,6 +160,7 @@ type Store = ServerState & typeof storeDef;
 
 // Injects the final types when calling the `store` function.
 const { state } = store<Store>("myCounterPlugin", storeDef);
+
 ```
 
 Alternatively, if you don't mind typing the entire state including both the values defined on the server and the values defined on the client, you can cast the `state` property and let TypeScript infer the rest of the store.
@@ -156,6 +168,7 @@ Alternatively, if you don't mind typing the entire state including both the valu
 Let's imagine you have an additional property in the client global state called `product`.
 
 ```ts
+
 type State = {
   counter: number; // The server state.
   product: number; // The client state.
@@ -171,6 +184,7 @@ const { state } = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 That's it. Now, TypeScript will infer the types of the `actions` and `callbacks` properties from the store definition, but it will use the type `State` for the `state` property so it contains the correct types from both the client and server definitions.
@@ -182,6 +196,7 @@ In conclusion, this approach is useful when you have a server state that needs t
 If you prefer to define all the types of the store manually instead of letting TypeScript infer them from your client store definition, you can do that too. You simply need to pass them to the `store` function.
 
 ```ts
+
 // Defines the store types.
 interface Store {
   state: {
@@ -208,6 +223,7 @@ const { state } = store<Store>("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 That's it! In conclusion, this approach is useful when you want to control all the types of your store and you don't mind writing them by hand.
@@ -217,12 +233,15 @@ That's it! In conclusion, this approach is useful when you want to control all t
 The initial local context is defined on the server using the `data-wp-context` directive.
 
 ```html
+
 <div data-wp-context='{ "counter": 0 }'>...</div>
+
 ```
 
 For that reason, you need to define its type manually and pass it to the `getContext` function to ensure the returned properties are correctly typed.
 
 ```ts
+
 // Defines the types of your context.
 type MyContext = {
   counter: number;
@@ -238,11 +257,13 @@ store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 To avoid having to pass the context types over and over, you can also define a typed function and use that function instead of `getContext`.
 
 ```ts
+
 // Defines the types of your context.
 type MyContext = {
   counter: number;
@@ -261,6 +282,7 @@ store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 That's it! Now you can access the context properties with the correct types.
@@ -274,6 +296,7 @@ The derived state is data that is calculated based on the global state or local 
 Following our previous example, let's create a derived state that is the double of our counter.
 
 ```ts
+
 type MyContext = {
   counter: number;
 };
@@ -291,11 +314,13 @@ const myStore = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 Normally, when the derived state depends on the local context, TypeScript will be able to infer the correct types:
 
 ```ts
+
 const myStore: {
   state: {
     readonly double: number;
@@ -304,6 +329,7 @@ const myStore: {
     increment(): void;
   };
 };
+
 ```
 
 But when the return value of the derived state depends directly on some part of the global state, TypeScript will not be able to infer the types because it will claim that it has a circular reference.
@@ -311,6 +337,7 @@ But when the return value of the derived state depends directly on some part of 
 For example, in this case, TypeScript cannot infer the type of `state.double` because it depends on `state.counter`, and the type of `state` is not completed until the type of `state.double` is defined, creating a circular reference.
 
 ```ts
+
 const { state } = store("myCounterPlugin", {
   state: {
     counter: 0,
@@ -325,6 +352,7 @@ const { state } = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 In this case, depending on your TypeScript configuration, TypeScript will either warn you about a circular reference or simply add the `any` type to the `state` property.
@@ -332,6 +360,7 @@ In this case, depending on your TypeScript configuration, TypeScript will either
 However, solving this problem is easy; we simply need to manually provide TypeScript with the return type of that getter. Once we do that, the circular reference disappears, and TypeScript can once again infer all the `state` types.
 
 ```ts
+
 const { state } = store("myCounterPlugin", {
   state: {
     counter: 1,
@@ -345,11 +374,13 @@ const { state } = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 These are now the correct inferred types for the previous store.
 
 ```ts
+
 const myStore: {
   state: {
     counter: number;
@@ -359,20 +390,24 @@ const myStore: {
     increment(): void;
   };
 };
+
 ```
 
 When using `wp_interactivity_state` in the server, remember that you also need to define the initial value of your derived state, like this:
 
 ```php
+
 wp_interactivity_state( 'myCounterPlugin', array(
  'counter' => 1,
  'double'  => 2,
 ));
+
 ```
 
 But if you are inferring the types, you don't need to manually define the type of the derived state because it already exists in your client's store definition.
 
 ```ts
+
 // You don't need to type `state.double` here.
 type ServerState = {
   state: {
@@ -399,6 +434,7 @@ type Store = ServerState & typeof storeDef;
 
 // Injects the final types when calling the `store` function.
 const { state } = store<Store>("myCounterPlugin", storeDef);
+
 ```
 
 That's it! Now you can access the derived state properties with the correct types.
@@ -412,6 +448,7 @@ The reason for using generators in the Interactivity API's asynchronous actions 
 Following our previous example, let's add an asynchronous action to the store.
 
 ```ts
+
 const { state } = store("myCounterPlugin", {
   state: {
     counter: 0,
@@ -429,11 +466,13 @@ const { state } = store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 The inferred types for this store are:
 
 ```ts
+
 const myStore: {
   state: {
     counter: number;
@@ -445,20 +484,24 @@ const myStore: {
     delayedIncrement(): Promise<void>;
   };
 };
+
 ```
 
 This also means that you can use your async actions in external functions, and TypeScript will correctly use the async function types.
 
 ```ts
+
 const someAsyncFunction = async () => {
   // This works fine and it's correctly typed.
   await actions.delayedIncrement(2000);
 };
+
 ```
 
 When you are not inferring types but manually writing the types for your entire store, you can use async function types for your async actions.
 
 ```ts
+
 type Store = {
   state: {
     counter: number;
@@ -469,47 +512,60 @@ type Store = {
     delayedIncrement(): Promise<void>; // You can use async functions here.
   };
 };
+
 ```
 
 There's something to keep in mind when using asynchronous actions. Just like with the derived state, if an asynchronous action uses `state` within a `yield` expression (for example, by passing `state` to an async function that is then yielded) or if its return value depends on `state`, TypeScript might not be able to infer the types correctly due to a potential circular reference.
 
-    ```ts
-    const { state, actions } = store( 'myCounterPlugin', {
-     state: {
-      counter: 0,
-     },
-     actions: {
-      *delayedOperation() {
-       // Example: state.counter is used as part of the yielded logic.
-       yield fetchCounterData( state.counter );
+```
 
-       // And/or the final return value depends on state.
-       return state.counter + 1;
-      },
-     },
-    } );
-    ```
+```ts
+
+const { state, actions } = store( 'myCounterPlugin', {
+ state: {
+  counter: 0,
+ },
+ actions: {
+  *delayedOperation() {
+   // Example: state.counter is used as part of the yielded logic.
+   yield fetchCounterData( state.counter );
+
+   // And/or the final return value depends on state.
+   return state.counter + 1;
+  },
+ },
+} );
+
+```
+
+```
 
 In such cases, TypeScript might issue a warning about a circular reference or default to `any`. To solve this, you need to manually type the generator function. The Interactivity API provides a helper type, `AsyncAction<ReturnType>`, for this purpose.
 
-    ```ts
-    import { store, type AsyncAction } from '@wordpress/interactivity';
+```
 
-    const { state, actions } = store( 'myCounterPlugin', {
-     state: {
-      counter: 0,
-     },
-     actions: {
-      *delayedOperation(): AsyncAction< number > {
-       // Now, this doesn't cause a circular reference.
-       yield fetchCounterData( state.counter );
+```ts
 
-       // Now, this is correctly typed.
-       return state.counter + 1;
-      },
-     },
-    } );
-    ```
+import { store, type AsyncAction } from '@wordpress/interactivity';
+
+const { state, actions } = store( 'myCounterPlugin', {
+ state: {
+  counter: 0,
+ },
+ actions: {
+  *delayedOperation(): AsyncAction< number > {
+   // Now, this doesn't cause a circular reference.
+   yield fetchCounterData( state.counter );
+
+   // Now, this is correctly typed.
+   return state.counter + 1;
+  },
+ },
+} );
+
+```
+
+```
 
 That's it! The `AsyncAction<ReturnType>` helper is defined as `Generator<any, ReturnType, unknown>`. By using `any` for the type of values yielded by the generator, it helps break the circular reference, allowing TypeScript to correctly infer the types when `state` is involved in `yield` expressions or in the final return value. You only need to specify the final `ReturnType` of your asynchronous action.
 
@@ -521,32 +577,38 @@ If you need to ensure the correct type for a value that a `yield` expression res
 
 Suppose `fetchCounterData` returns a promise that resolves to an object:
 
-    ```ts
-    import { store, type AsyncAction, type TypeYield } from '@wordpress/interactivity';
+```
 
-    // Assume this function is defined elsewhere and fetches specific data.
-    const fetchCounterData = async ( counterValue: number ): Promise< { current: number, next: number } > => {
-        // internal logic...
-    };
+```ts
 
-    const { state, actions } = store( 'myCounterPlugin', {
-     state: {
-      counter: 0,
-     },
-     actions: {
-      *loadCounterData(): AsyncAction< void > {
-       // Use TypeYield to correctly type the resolved value of the yield.
-       const data = ( yield fetchCounterData( state.counter ) ) as TypeYield< typeof fetchCounterData >;
+import { store, type AsyncAction, type TypeYield } from '@wordpress/interactivity';
 
-       // Now, `data` is correctly typed as { current: number, next: number }.
-       console.log( data.current, data.next );
+// Assume this function is defined elsewhere and fetches specific data.
+const fetchCounterData = async ( counterValue: number ): Promise< { current: number, next: number } > => {
+    // internal logic...
+};
 
-       // Update state based on the fetched data.
-       state.counter = data.next;
-      },
-     },
-    } );
-    ```
+const { state, actions } = store( 'myCounterPlugin', {
+ state: {
+  counter: 0,
+ },
+ actions: {
+  *loadCounterData(): AsyncAction< void > {
+   // Use TypeYield to correctly type the resolved value of the yield.
+   const data = ( yield fetchCounterData( state.counter ) ) as TypeYield< typeof fetchCounterData >;
+
+   // Now, `data` is correctly typed as { current: number, next: number }.
+   console.log( data.current, data.next );
+
+   // Update state based on the fetched data.
+   state.counter = data.next;
+  },
+ },
+} );
+
+```
+
+```
 
 In this example, `( yield fetchCounterData( state.counter ) ) as TypeYield< typeof fetchCounterData >` ensures that the `data` constant is correctly typed as `{ current: number, next: number }`, matching the return type of `fetchCounterData`. This allows you to confidently access properties like `data.current` and `data.next` with type safety.
 
@@ -562,6 +624,7 @@ Let's look at an example of two blocks:
 First, let's initialize the global and derived state of the `todo-list` block on the server.
 
 ```php
+
 <?php
 // todo-list-block/render.php
 $todos = array( 'Buy milk', 'Walk the dog' );
@@ -573,11 +636,13 @@ wp_interactivity_state( 'myTodoPlugin', array(
 ?>
 
 <!-- HTML markup... -->
+
 ```
 
 Now, let's type the server state and add the client store definition. Remember, `filteredTodos` is derived state, so you don't need to type it manually.
 
 ```ts
+
 // todo-list-block/view.ts
 type ServerState = {
   state: {
@@ -606,6 +671,7 @@ export type TodoList = ServerState & typeof todoList;
 
 // Injects the final types when calling the `store` function.
 const { state } = store<TodoList>("myTodoPlugin", todoList);
+
 ```
 
 So far, so good. Now let's create our `add-post-to-todo` block.
@@ -613,6 +679,7 @@ So far, so good. Now let's create our `add-post-to-todo` block.
 First, let's add the current post title to the server state.
 
 ```php
+
 <?php
 // add-post-to-todo-block/render.php
 wp_interactivity_state( 'myTodoPlugin', array(
@@ -621,11 +688,13 @@ wp_interactivity_state( 'myTodoPlugin', array(
 ?>
 
 <!-- HTML markup... -->
+
 ```
 
 Now, let's type that server state and add the client store definition.
 
 ```ts
+
 // add-post-to-todo-block/view.ts
 type ServerState = {
   state: {
@@ -649,6 +718,7 @@ type Store = ServerState & typeof addPostToTodo;
 
 // Injects the final types when calling the `store` function.
 const { state, actions } = store<Store>("myTodoPlugin", addPostToTodo);
+
 ```
 
 This works fine in the browser, but TypeScript will complain that, in this block, `state` and `actions` do not include `state.todos` and `actions.addtodo`.
@@ -656,12 +726,14 @@ This works fine in the browser, but TypeScript will complain that, in this block
 To fix this, we need to import the `TodoList` type from the `todo-list` block and merge it with the other types.
 
 ```ts
+
 import type { TodoList } from "../todo-list-block/view";
 
 // ...
 
 // Merges the inferred types inferred the server state types.
 type Store = TodoList & ServerState & typeof addPostToTodo;
+
 ```
 
 That's it! Now TypeScript will know that `state.todos` and `actions.addTodo` are available in the `add-post-to-todo` block.
@@ -673,6 +745,7 @@ If you need to use the `add-post-to-todo` types in the `todo-list` block, you si
 Finally, if you prefer to define all types manually instead of inferring them, you can define them in a separate file and import that definition into each of your store parts. Here's how you could do that for our todo list example:
 
 ```ts
+
 // types.ts
 interface Store {
   state: {
@@ -688,24 +761,29 @@ interface Store {
 }
 
 export default Store;
+
 ```
 
 ```ts
+
 // todo-list-block/view.ts
 import type Store from "../types";
 
 const { state } = store<Store>("myTodoPlugin", {
   // Everything is correctly typed here
 });
+
 ```
 
 ```ts
+
 // add-post-to-todo-block/view.ts
 import type Store from "../types";
 
 const { state, actions } = store<Store>("myTodoPlugin", {
   // Everything is correctly typed here
 });
+
 ```
 
 This approach allows you to have full control over your types and ensures consistency across all parts of your store. It's particularly useful when you have a complex store structure or when you want to enforce a specific interface across multiple blocks or components.
@@ -717,6 +795,7 @@ In the Interactivity API, stores from other namespaces can be accessed using the
 Let's go back to our `todo-list` block example, but this time, let's imagine that the `add-post-to-todo` block belongs to a different plugin and therefore will use a different namespace.
 
 ```ts
+
 // Import the store of the `todo-list` block.
 const myTodoPlugin = store("myTodoPlugin");
 
@@ -730,6 +809,7 @@ store("myAddPostToTodoPlugin", {
     },
   },
 });
+
 ```
 
 This works fine in the browser, but TypeScript will complain that `myTodoPlugin.state` and `myTodoPlugin.actions` are not typed.
@@ -737,15 +817,18 @@ This works fine in the browser, but TypeScript will complain that `myTodoPlugin.
 To fix that, the `myTodoPlugin` plugin can export the result of calling the `store` function with the correct types, and make that available using a script module.
 
 ```ts
+
 // Export the already typed state and actions.
 export const { state, actions } = store<TodoList>("myTodoPlugin", {
   // ...
 });
+
 ```
 
 Now, the `add-post-to-todo` block can import the typed store from the `myTodoPlugin` script module, and it not only ensures that the store will be loaded, but that it also contains the correct types.
 
 ```ts
+
 import { store } from "@wordpress/interactivity";
 import {
   state as todoState,
@@ -762,6 +845,7 @@ store("myAddPostToTodoPlugin", {
     },
   },
 });
+
 ```
 
 Remember that you will need to declare the `my-todo-plugin-module` script module as a dependency.
@@ -769,6 +853,7 @@ Remember that you will need to declare the `my-todo-plugin-module` script module
 If the other store is optional and you don't want to load it eagerly, a dynamic import can be used instead of a static import.
 
 ```ts
+
 import { store } from "@wordpress/interactivity";
 
 store("myAddPostToTodoPlugin", {
@@ -782,6 +867,7 @@ store("myAddPostToTodoPlugin", {
     },
   },
 });
+
 ```
 
 ## Conclusion

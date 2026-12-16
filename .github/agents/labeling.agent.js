@@ -10,8 +10,8 @@
 
 import fs from "fs";
 import yaml from "js-yaml";
-import core from "@actions/core";
-import github from "@actions/github";
+import * as core from "@actions/core";
+import * as github from "@actions/github";
 import {
   buildLabelAliasMap,
   findStandardLabel,
@@ -23,13 +23,16 @@ import {
   applyDefaultType,
 } from "./includes/status-enforcer.js";
 
-// Environment configurable paths (fallback to repo defaults)
-const LABELS_CONFIG =
-  process.env.LABELS_CONFIG || ".github/automation/labels.yml";
-const ISSUE_TYPES_CONFIG =
-  process.env.ISSUE_TYPES_CONFIG || ".github/automation/issue-types.yml"; // reserved for later phases
-const LABELER_RULES =
-  process.env.LABELER_RULES || ".github/automation/labeler.yml"; // reserved for later phases
+// Environment configurable paths (fallback to repo defaults).
+// Read lazily so tests and callers can set the environment after import.
+function getConfigPaths() {
+  return {
+    labelsConfig: process.env.LABELS_CONFIG || ".github/automation/labels.yml",
+    issueTypesConfig:
+      process.env.ISSUE_TYPES_CONFIG || ".github/automation/issue-types.yml", // reserved for later phases
+    labelerRules: process.env.LABELER_RULES || ".github/automation/labeler.yml", // reserved for later phases
+  };
+}
 
 function readYamlArrayFile(path, purpose) {
   if (!fs.existsSync(path)) {
@@ -50,7 +53,10 @@ function readYamlArrayFile(path, purpose) {
  * @returns {Set<string>} Set of canonical label names.
  */
 function loadCanonicalLabels() {
-  const labelsData = readYamlArrayFile(LABELS_CONFIG, "labels config");
+  const labelsData = readYamlArrayFile(
+    getConfigPaths().labelsConfig,
+    "labels config",
+  );
   return new Set(labelsData.map((l) => (typeof l === "string" ? l : l.name)));
 }
 
@@ -59,7 +65,10 @@ function loadCanonicalLabels() {
  * @returns {Object} aliasMap - Maps alias to canonical label.
  */
 function loadAliasMap() {
-  const labelsData = readYamlArrayFile(LABELS_CONFIG, "labels config");
+  const labelsData = readYamlArrayFile(
+    getConfigPaths().labelsConfig,
+    "labels config",
+  );
   return buildLabelAliasMap(labelsData);
 }
 
@@ -208,7 +217,11 @@ async function runLabelingAgent(opts = {}) {
       "meta:needs-changelog",
       "meta:changelog",
     ];
-    if (!currentLabels.some((l) => changelogLabels.includes(l))) {
+    if (
+      !currentLabels.some(
+        (l) => changelogLabels.includes(l) || l.startsWith("changelog:"),
+      )
+    ) {
       if (!dryRun) {
         await octokit.rest.issues.addLabels({
           owner,
@@ -235,15 +248,8 @@ async function runLabelingAgent(opts = {}) {
   );
 
   core.info(
-    `[labeling.agent] Completed env-driven labeling run (LABELS_CONFIG=${LABELS_CONFIG}, DRY_RUN=${dryRun}).`,
+    `[labeling.agent] Completed env-driven labeling run (LABELS_CONFIG=${getConfigPaths().labelsConfig}, DRY_RUN=${dryRun}).`,
   );
-}
-
-// Check if this module is being run directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  runLabelingAgent().catch((e) => {
-    core.setFailed(e.message);
-  });
 }
 
 export { runLabelingAgent };

@@ -34,6 +34,7 @@ const core = require("@actions/core");
 describe("status-enforcer.js", () => {
   let mockGithub;
   let mockOctokit;
+  let baseParams;
 
   beforeEach(() => {
     // Reset mocks
@@ -50,17 +51,16 @@ describe("status-enforcer.js", () => {
     };
 
     mockGithub = mockOctokit;
-  });
-
-  describe("enforceOneHotLabels (and backward-compatible enforceOneHotStatus)", () => {
-    const baseParams = {
+    baseParams = {
       github: mockGithub,
       owner: "lightspeedwp",
       repo: "test-repo",
       number: 123,
       dryRun: false,
     };
+  });
 
+  describe("enforceOneHotLabels (and backward-compatible enforceOneHotStatus)", () => {
     test("keeps only one status label when multiple exist", async () => {
       const currentLabels = [
         "status:needs-triage",
@@ -152,8 +152,8 @@ describe("status-enforcer.js", () => {
 
       await enforceOneHotLabels({ ...baseParams, currentLabels });
 
-      // Should remove 4 labels total (2 status + 1 priority + 1 type)
-      expect(mockOctokit.rest.issues.removeLabel).toHaveBeenCalledTimes(4);
+      // Should remove 3 labels total (1 status + 1 priority + 1 type)
+      expect(mockOctokit.rest.issues.removeLabel).toHaveBeenCalledTimes(3);
     });
 
     test("does nothing when only one label per category exists", async () => {
@@ -240,14 +240,6 @@ describe("status-enforcer.js", () => {
   });
 
   describe("applyDefaultStatus", () => {
-    const baseParams = {
-      github: mockGithub,
-      owner: "lightspeedwp",
-      repo: "test-repo",
-      number: 123,
-      dryRun: false,
-    };
-
     test("applies status:needs-triage for issues without status", async () => {
       const currentLabels = ["type:bug", "priority:normal"];
 
@@ -360,14 +352,6 @@ describe("status-enforcer.js", () => {
   });
 
   describe("applyDefaultPriority", () => {
-    const baseParams = {
-      github: mockGithub,
-      owner: "lightspeedwp",
-      repo: "test-repo",
-      number: 123,
-      dryRun: false,
-    };
-
     test("applies priority:normal when no priority exists", async () => {
       const currentLabels = ["status:in-progress", "type:bug"];
 
@@ -451,14 +435,6 @@ describe("status-enforcer.js", () => {
   });
 
   describe("applyDefaultType", () => {
-    const baseParams = {
-      github: mockGithub,
-      owner: "lightspeedwp",
-      repo: "test-repo",
-      number: 123,
-      dryRun: false,
-    };
-
     test("applies type:task for issues without type", async () => {
       const currentLabels = ["status:needs-triage", "priority:normal"];
 
@@ -578,14 +554,6 @@ describe("status-enforcer.js", () => {
   });
 
   describe("integration scenarios", () => {
-    const baseParams = {
-      github: mockGithub,
-      owner: "lightspeedwp",
-      repo: "test-repo",
-      number: 123,
-      dryRun: false,
-    };
-
     test("complete workflow: enforce one-hot, then apply defaults", async () => {
       // Start with multiple status labels and no priority
       let currentLabels = [
@@ -699,14 +667,6 @@ describe("status-enforcer.js", () => {
   });
 
   describe("error handling and edge cases", () => {
-    const baseParams = {
-      github: mockGithub,
-      owner: "lightspeedwp",
-      repo: "test-repo",
-      number: 123,
-      dryRun: false,
-    };
-
     test("handles network failures during enforcement", async () => {
       const currentLabels = ["status:needs-triage", "status:in-progress"];
 

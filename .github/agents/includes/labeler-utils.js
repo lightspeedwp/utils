@@ -28,6 +28,41 @@ async function fetchLabelerRules(
 }
 
 /**
+ * Convert a minimatch-style glob into an anchored regular expression.
+ * Supports `**` (any path segments, including none), `*` (within one
+ * segment) and `?` (one character within a segment); everything else is
+ * matched literally.
+ * @param {string} glob - Glob pattern from labeler.yml.
+ * @returns {RegExp} Anchored regular expression.
+ */
+function globToRegExp(glob) {
+  let re = "";
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i];
+    if (c === "*") {
+      if (glob[i + 1] === "*") {
+        while (glob[i + 1] === "*") i++;
+        if (glob[i + 1] === "/") {
+          re += "(?:.*/)?";
+          i++;
+        } else {
+          re += ".*";
+        }
+      } else {
+        re += "[^/]*";
+      }
+    } else if (c === "?") {
+      re += "[^/]";
+    } else if ("|\\{}()[]^$+?.".includes(c)) {
+      re += "\\" + c;
+    } else {
+      re += c;
+    }
+  }
+  return new RegExp("^" + re + "$");
+}
+
+/**
  * Apply labeler rules based on file changes and branch.
  * Returns: Array of label names to apply.
  */
@@ -39,9 +74,7 @@ function applyLabelerRules(labelerRules, changedFiles, branch) {
       ruleObj["changed-files"]["any-glob-to-any-file"]
     ) {
       for (const glob of ruleObj["changed-files"]["any-glob-to-any-file"]) {
-        const regex = new RegExp(
-          glob.replace(/\*\*/g, ".*").replace(/\*/g, "[^/]*"),
-        );
+        const regex = globToRegExp(glob);
         if (changedFiles.some((path) => regex.test(path))) {
           labels.add(label);
         }

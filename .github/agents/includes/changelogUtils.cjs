@@ -228,6 +228,46 @@ function hasUnreleasedChanges(changelogData) {
 }
 
 /**
+ * Find bullet lines in the [Unreleased] section that are missing a link.
+ * A line counts as linked when it contains a markdown link or an issue/PR
+ * reference such as "(#123)".
+ * @param {string} changelogPath - Path to CHANGELOG.md file
+ * @returns {string[]} Unlinked bullet lines (empty when there is no Unreleased section)
+ */
+function validateChangelogLinks(changelogPath) {
+    if (!fs.existsSync(changelogPath)) {
+        return [];
+    }
+
+    const content = fs.readFileSync(changelogPath, 'utf8');
+    const lines = content.split(/\r?\n/);
+    const missing = [];
+
+    let inUnreleased = false;
+    let sawUnreleased = false;
+
+    for (const line of lines) {
+        const releaseMatch = line.match(/^##\s+\[([^\]]+)\]/);
+        if (releaseMatch) {
+            inUnreleased = releaseMatch[1].toLowerCase() === 'unreleased';
+            if (inUnreleased) sawUnreleased = true;
+            continue;
+        }
+        if (!inUnreleased) continue;
+
+        const bulletMatch = line.match(/^\s*-\s+(.+)$/);
+        if (!bulletMatch) continue;
+
+        const hasLink = /\(#\d+\)|\(https?:\/\/[^)]+\)|\[[^\]]+\]\([^)]+\)/.test(line);
+        if (!hasLink) {
+            missing.push(line.trim());
+        }
+    }
+
+    return sawUnreleased ? missing : [];
+}
+
+/**
  * CLI handler
  */
 function main() {
@@ -317,5 +357,6 @@ module.exports = {
     validateChangelog,
     getLatestRelease,
     getUnreleasedChanges,
-    hasUnreleasedChanges
+    hasUnreleasedChanges,
+    validateChangelogLinks
 };

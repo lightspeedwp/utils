@@ -10,13 +10,15 @@ const TEMPLATES = {
 
 Team and project-specific instructions to enhance GitHub Copilot's behavior for specific technologies and coding practices.`,
 
-  instructionsUsage: `### How to Use Custom Instructions
+  instructionsUsage: `## How to Use Custom Instructions
 
 **To Install:**
+
 - Click the **VS Code** or **VS Code Insiders** install button for the instruction you want to use
 - Download the \`*.instructions.md\` file and manually add it to your project's instruction collection
 
 **To Use/Apply:**
+
 - Copy these instructions to your \`.github/copilot-instructions.md\` file in your workspace
 - Create task-specific \`.github/.instructions.md\` files in your workspace's \`.github/instructions\` folder
 - Instructions automatically apply to Copilot behavior once installed in your workspace`,
@@ -25,13 +27,15 @@ Team and project-specific instructions to enhance GitHub Copilot's behavior for 
 
 Ready-to-use prompt templates for specific development scenarios and tasks, defining prompt text with a specific mode, model, and available set of tools.`,
 
-  promptsUsage: `### How to Use Reusable Prompts
+  promptsUsage: `## How to Use Reusable Prompts
 
 **To Install:**
+
 - Click the **VS Code** or **VS Code Insiders** install button for the prompt you want to use
 - Download the \`*.prompt.md\` file and manually add it to your prompt collection
 
 **To Run/Execute:**
+
 - Use \`/prompt-name\` in VS Code chat after installation
 - Run the \`Chat: Run Prompt\` command from the Command Palette
 - Hit the run button while you have a prompt file open in VS Code`,
@@ -40,13 +44,15 @@ Ready-to-use prompt templates for specific development scenarios and tasks, defi
 
 Custom chat modes define specific behaviors and tools for GitHub Copilot Chat, enabling enhanced context-aware assistance for particular tasks or workflows.`,
 
-  chatmodesUsage: `### How to Use Custom Chat Modes
+  chatmodesUsage: `## How to Use Custom Chat Modes
 
 **To Install:**
+
 - Click the **VS Code** or **VS Code Insiders** install button for the chat mode you want to use
 - Download the \`*.chatmode.md\` file and manually install it in VS Code using the Command Palette
 
 **To Activate/Use:**
+
 - Import the chat mode configuration into your VS Code settings
 - Access the installed chat modes through the VS Code Chat interface
 - Select the desired chat mode from the available options in VS Code Chat`,
@@ -55,14 +61,16 @@ Custom chat modes define specific behaviors and tools for GitHub Copilot Chat, e
 
 Curated collections of related prompts, instructions, and chat modes organized around specific themes, workflows, or use cases.`,
 
-  collectionsUsage: `### How to Use Collections
+  collectionsUsage: `## How to Use Collections
 
 **Browse Collections:**
+
 - Explore themed collections that group related customizations
 - Each collection includes prompts, instructions, and chat modes for specific workflows
 - Collections make it easy to adopt comprehensive toolkits for particular scenarios
 
 **Install Items:**
+
 - Click install buttons for individual items within collections
 - Or browse to the individual files to copy content manually
 - Collections help you discover related customizations you might have missed`,
@@ -671,7 +679,7 @@ function buildCategoryReadme(sectionBuilder, dirPath, headerLine, usageLine) {
     return section.replace(/^##\s/m, "# ");
   }
   // Fallback content when no entries are found
-  return `${headerLine}\n\n${usageLine}\n\n_No entries found yet._`;
+  return `${headerLine}\n\n${usageLine}\n\n*No entries found yet.*\n`;
 }
 
 // Main execution

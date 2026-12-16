@@ -5,14 +5,10 @@
 ## ***Version:*** 1.5 • ***Last updated:*** 17 Oct 2025
 
 [Quick Start for Client Delivery](#quick-start-for-client-delivery)  
-[Project Cadence](#project-cadence)  
-[Branching Strategy for Scrumban + UAT](#branching-strategy-for-scrumban-uat)  
-[PR Discipline](#pr-discipline)  
 [Project Template Overview](#project-template-overview)  
-[Field Definitions](#field-definitions)  
 [Views to Pin](#views-to-pin)  
 [Automations](#automations)  
-[Naming & Intake Hygiene](#naming--intake-hygiene)  
+[Naming & Intake Hygiene](#naming--intake-hygiene-naming--intake-hygiene)  
 [Definition of Ready](#definition-of-ready-dor)  
 [Definition of Done](#definition-of-done-dod)
 
@@ -37,7 +33,7 @@
 - **Priority:** P0, P1, P2, P3
 - **Area / Theme / Size / Dates / Milestone / Environment / Parent Issue / Sub-issues Progress / Time (hours)**
 
-**Views to pin**
+## Views to pin
 
 - Board (group Assignee, sort Priority), Backlog (Priority desc, Size asc)
 - QA Gate (Status in *In review*, *In QA*; group by Environment)

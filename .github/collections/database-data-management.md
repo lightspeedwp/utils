@@ -19,4 +19,4 @@ Database administration, SQL optimization, and data management tools for Postgre
 
 ---
 
-_This collection includes 8 curated items for **Database & Data Management**._
+*This collection includes 8 curated items for **Database & Data Management**.*

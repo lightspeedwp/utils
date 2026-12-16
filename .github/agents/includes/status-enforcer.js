@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-import core from "@actions/core";
+import * as core from "@actions/core";
 
 // Preferred ordering for retaining a single status label when multiples exist.
 const STATUS_PRIORITY_ORDER = [
@@ -310,7 +310,7 @@ async function applyDefaultType({
   }
 }
 
-module.exports = {
+export {
   enforceOneHotLabels,
   enforceOneHotStatus,
   applyDefaultStatus,

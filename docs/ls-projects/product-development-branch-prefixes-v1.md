@@ -7,15 +7,15 @@ A maximal but sane set of **branch prefixes** for product repos. Use the **share
 
 ---
 
-[Shared core (use in both templates)](<#shared-core-(use-in-both-templates)>)
+[Shared core (use in both templates)](<#shared-core-use-in-both-templates-shared-core-use-in-both-templates>)
 
-[Product‑specific (optional)](<#product‑specific-(optional)>)
+[Product‑specific (optional)](<#productspecific-optional-productspecific-optional>)
 
 [Examples](#examples)
 
 [One regex to enforce](#one-regex-to-enforce)
 
-[Mapping to Issue Types (for automations)](<#mapping-to-issue-types-(for-automations)>)
+[Mapping to Issue Types (for automations)](<#mapping-to-issue-types-for-automations-mapping-to-issue-types-for-automations>)
 
 [Tips](#tips)
 

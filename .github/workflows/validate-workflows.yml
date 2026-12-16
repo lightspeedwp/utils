@@ -4,19 +4,19 @@ on:
   pull_request:
     branches: [develop]
     paths:
-      - '.github/workflows/**/*.yml'
-      - '.github/workflows/**/*.yaml'
-      - 'scripts/validation/validate-workflows.js'
-      - 'scripts/validation/__tests__/validate-workflows.test.js'
-      - 'package.json'
+      - ".github/workflows/**/*.yml"
+      - ".github/workflows/**/*.yaml"
+      - "scripts/validation/validate-workflows.js"
+      - "scripts/validation/__tests__/validate-workflows.test.js"
+      - "package.json"
   push:
     branches: [develop]
     paths:
-      - '.github/workflows/**/*.yml'
-      - '.github/workflows/**/*.yaml'
-      - 'scripts/validation/validate-workflows.js'
-      - 'scripts/validation/__tests__/validate-workflows.test.js'
-      - 'package.json'
+      - ".github/workflows/**/*.yml"
+      - ".github/workflows/**/*.yaml"
+      - "scripts/validation/validate-workflows.js"
+      - "scripts/validation/__tests__/validate-workflows.test.js"
+      - "package.json"
   workflow_dispatch:
 
 permissions:
@@ -33,15 +33,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version: "lts/*"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -66,7 +66,7 @@ jobs:
 
       - name: Comment on PR with validation results (success)
         if: github.event_name == 'pull_request' && steps.validate.outcome == 'success'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -78,7 +78,7 @@ jobs:
 
       - name: Comment on PR with validation results (warnings)
         if: github.event_name == 'pull_request' && steps.validate.outcome == 'failure'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -97,13 +97,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version: "lts/*"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -114,7 +114,7 @@ jobs:
 
       - name: Upload coverage
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: validation-coverage
           path: coverage/
@@ -124,12 +124,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
+          node-version: "lts/*"
 
       - name: Install YAML validator
         run: npm install --no-save js-yaml
@@ -169,7 +169,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run actionlint
         run: |

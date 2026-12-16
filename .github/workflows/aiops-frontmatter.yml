@@ -11,7 +11,7 @@ jobs:
   frontmatter:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate front matter presence and minimal schema
         shell: bash
         run: |

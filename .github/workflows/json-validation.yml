@@ -6,31 +6,31 @@ on:
     branches:
       - develop
       - main
-      - 'claude/**'
+      - "claude/**"
     paths:
-      - '**.json'
-      - '!package-lock.json'
-      - 'schemas/**/*.schema.json'
-      - '.github/workflows/json-validation.yml'
-      - 'scripts/json-validation/**'
+      - "**.json"
+      - "!package-lock.json"
+      - "schemas/**/*.schema.json"
+      - ".github/workflows/json-validation.yml"
+      - "scripts/json-validation/**"
   pull_request:
     paths:
-      - '**.json'
-      - '!package-lock.json'
-      - 'schemas/**/*.schema.json'
-      - '.github/workflows/json-validation.yml'
-      - 'scripts/json-validation/**'
+      - "**.json"
+      - "!package-lock.json"
+      - "schemas/**/*.schema.json"
+      - ".github/workflows/json-validation.yml"
+      - "scripts/json-validation/**"
   workflow_dispatch:
     inputs:
       glob:
-        description: 'Glob pattern for JSON files'
+        description: "Glob pattern for JSON files"
         required: false
-        default: '**/*.json'
+        default: "**/*.json"
       schema:
-        description: 'Path to schema file (optional)'
+        description: "Path to schema file (optional)"
         required: false
       read-only:
-        description: 'Read-only mode (no file modifications)'
+        description: "Read-only mode (no file modifications)"
         required: false
         type: boolean
         default: false
@@ -46,13 +46,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -77,13 +77,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -93,7 +93,7 @@ jobs:
 
       - name: Upload syntax errors
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: syntax-errors
           path: reports/jsonlint.log
@@ -108,32 +108,32 @@ jobs:
       fail-fast: false
       matrix:
         validation:
-          - name: 'Frontmatter Schema'
-            glob: '.github/automation/schemas/frontmatter.schema.json'
-            schema: 'https://json-schema.org/draft/2020-12/schema'
-            spec: 'draft2020'
-          - name: 'CodeRabbit Overrides'
-            glob: 'schemas/coderabbit-overrides.v2.json'
-            schema: 'https://json-schema.org/draft-07/schema'
-            spec: 'draft7'
-          - name: 'Metrics Config'
-            glob: '.github/metrics/metrics.config.json'
+          - name: "Frontmatter Schema"
+            glob: ".github/automation/schemas/frontmatter.schema.json"
+            schema: "https://json-schema.org/draft/2020-12/schema"
+            spec: "draft2020"
+          - name: "CodeRabbit Overrides"
+            glob: "schemas/coderabbit-overrides.v2.json"
+            schema: "https://json-schema.org/draft-07/schema"
+            spec: "draft7"
+          - name: "Metrics Config"
+            glob: ".github/metrics/metrics.config.json"
             schema: null
-            spec: 'draft2020'
-          - name: 'WordPress Schemas'
-            glob: 'schemas/wp/*.schema.json'
-            schema: 'https://json-schema.org/draft-07/schema'
-            spec: 'draft7'
+            spec: "draft2020"
+          - name: "WordPress Schemas"
+            glob: "schemas/wp/*.schema.json"
+            schema: "https://json-schema.org/draft-07/schema"
+            spec: "draft7"
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -173,7 +173,7 @@ jobs:
 
       - name: Upload validation errors
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: schema-errors-${{ matrix.validation.name }}
           path: reports/
@@ -186,22 +186,22 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Get changed JSON files
         id: changed-files
-        uses: tj-actions/changed-files@v46
+        uses: tj-actions/changed-files@v47
         with:
           files: |
             **.json
@@ -231,7 +231,7 @@ jobs:
 
       - name: Comment on PR
         if: failure() && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -267,13 +267,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "26"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -299,7 +299,7 @@ jobs:
 
       - name: Upload validation report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: validation-report
           path: reports/

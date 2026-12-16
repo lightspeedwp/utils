@@ -77,5 +77,5 @@ This structure and convention is referenced in:
 
 ---
 
-_Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team_  
+*Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team*  
 [Org Profile](https://github.com/lightspeedwp/.github/tree/main/profile)

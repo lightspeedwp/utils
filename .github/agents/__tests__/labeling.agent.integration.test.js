@@ -59,6 +59,7 @@ describe("Labeling Agent Integration Tests", () => {
       { name: "status:needs-triage" },
       { name: "status:in-progress" },
       { name: "status:needs-review" },
+      { name: "status:blocked" },
       { name: "priority:normal" },
       { name: "priority:high" },
       { name: "type:bug" },

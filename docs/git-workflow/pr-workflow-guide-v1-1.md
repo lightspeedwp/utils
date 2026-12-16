@@ -6,11 +6,6 @@
 [2) Pick the right branching strategy](#2-pick-the-right-branching-strategy)  
 [3) Pull Requests: our standard](#3-pull-requests-our-standard)  
 [4) .gitattributes essentials](#4-gitattributes-essentials)  
-[5) Intern exercise — selective fork sync](#5-intern-exercise--selective-fork-sync)  
-[6) Quick PR review rules (interns)](#6-quick-pr-review-rules-interns)  
-[7) Handy commands & Desktop tips](#7-handy-commands--desktop-tips)  
-[8) Reading list](#8-reading-list)  
-[9) Appendix — main/develop decision tree](#9-appendix--maindevelop-decision-tree)
 
 ---
 

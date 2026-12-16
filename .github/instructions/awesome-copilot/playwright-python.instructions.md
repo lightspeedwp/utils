@@ -24,7 +24,7 @@ applyTo: "**"
 ### File Organization
 
 - **Location**: Store test files in a dedicated tests/ directory or follow the existing project structure.
-- **Naming**: Test files must follow the test\_<feature-or-page>.py naming convention to be discovered by Pytest.
+- **Naming**: Test files must follow the test\_`<feature-or-page>`.py naming convention to be discovered by Pytest.
 - **Scope**: Aim for one test file per major application feature or page.
 
 ## Assertion Best Practices

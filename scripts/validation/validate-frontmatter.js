@@ -147,7 +147,9 @@ class FrontmatterValidator {
   constructor(schemaPath, logger) {
     this.logger = logger;
     this.schema = this.loadSchema(schemaPath);
-    this.ajv = new Ajv({ allErrors: true, verbose: true });
+    // strict: false tolerates schema keywords Ajv does not implement
+    // natively (e.g. "discriminator"); the remaining keywords still validate.
+    this.ajv = new Ajv({ allErrors: true, verbose: true, strict: false });
     addFormats(this.ajv);
     this.validate = this.ajv.compile(this.schema);
     this.stats = {
@@ -245,6 +247,9 @@ class FrontmatterValidator {
   }
 
   getFileType(filePath) {
+    // Normalise so relative paths like ".github/agents/x.md" match too.
+    const normalised = `/${String(filePath).replace(/\\/g, "/")}`;
+    filePath = normalised;
     if (filePath.includes("/.github/agents/")) return "agent";
     if (filePath.includes("/.github/chatmodes/")) return "chatmode";
     if (filePath.includes("/.github/instructions/")) return "instruction";
@@ -401,6 +406,7 @@ class FileDiscovery {
         cwd: rootDir,
         ignore: excludePatterns,
         absolute: true,
+        dot: true,
       });
       allFiles.push(...files);
     });

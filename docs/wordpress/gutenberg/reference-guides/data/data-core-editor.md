@@ -1304,38 +1304,40 @@ Action that locks post saving.
 
 *Usage*
 
-    const { subscribe } = wp.data;
+```
+const { subscribe } = wp.data;
 
-    const initialPostStatus = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'status' );
+const initialPostStatus = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'status' );
 
-    // Only allow publishing posts that are set to a future date.
-    if ( 'publish' !== initialPostStatus ) {
+// Only allow publishing posts that are set to a future date.
+if ( 'publish' !== initialPostStatus ) {
 
-     // Track locking.
-     let locked = false;
+ // Track locking.
+ let locked = false;
 
-     // Watch for the publish event.
-     let unssubscribe = subscribe( () => {
-      const currentPostStatus = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'status' );
-      if ( 'publish' !== currentPostStatus ) {
+ // Watch for the publish event.
+ let unssubscribe = subscribe( () => {
+  const currentPostStatus = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'status' );
+  if ( 'publish' !== currentPostStatus ) {
 
-       // Compare the post date to the current date, lock the post if the date isn't in the future.
-       const postDate = new Date( wp.data.select( 'core/editor' ).getEditedPostAttribute( 'date' ) );
-       const currentDate = new Date();
-       if ( postDate.getTime() <= currentDate.getTime() ) {
-        if ( ! locked ) {
-         locked = true;
-         wp.data.dispatch( 'core/editor' ).lockPostSaving( 'futurelock' );
-        }
-       } else {
-        if ( locked ) {
-         locked = false;
-         wp.data.dispatch( 'core/editor' ).unlockPostSaving( 'futurelock' );
-        }
-       }
-      }
-     } );
+   // Compare the post date to the current date, lock the post if the date isn't in the future.
+   const postDate = new Date( wp.data.select( 'core/editor' ).getEditedPostAttribute( 'date' ) );
+   const currentDate = new Date();
+   if ( postDate.getTime() <= currentDate.getTime() ) {
+    if ( ! locked ) {
+     locked = true;
+     wp.data.dispatch( 'core/editor' ).lockPostSaving( 'futurelock' );
     }
+   } else {
+    if ( locked ) {
+     locked = false;
+     wp.data.dispatch( 'core/editor' ).unlockPostSaving( 'futurelock' );
+    }
+   }
+  }
+ } );
+}
+```
 
 *Parameters*
 
@@ -1677,8 +1679,10 @@ Action that unlocks post autosaving.
 
 *Usage*
 
-    // Unlock post saving with the lock key `mylock`:
-    wp.data.dispatch( 'core/editor' ).unlockPostAutosaving( 'mylock' );
+```
+// Unlock post saving with the lock key `mylock`:
+wp.data.dispatch( 'core/editor' ).unlockPostAutosaving( 'mylock' );
+```
 
 *Parameters*
 
@@ -1694,8 +1698,10 @@ Action that unlocks post saving.
 
 *Usage*
 
-    // Unlock post saving with the lock key `mylock`:
-    wp.data.dispatch( 'core/editor' ).unlockPostSaving( 'mylock' );
+```
+// Unlock post saving with the lock key `mylock`:
+wp.data.dispatch( 'core/editor' ).unlockPostSaving( 'mylock' );
+```
 
 *Parameters*
 

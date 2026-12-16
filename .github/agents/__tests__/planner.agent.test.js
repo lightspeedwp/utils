@@ -4,23 +4,51 @@ const {
   setTestEnv,
   resetTestEnv,
   mockPrPayload,
-} = require("../../tests/test-helpers");
+} = require("../../../tests/test-helpers");
+
+jest.mock("@actions/github", () => {
+  const octokit = {
+    rest: {
+      issues: {
+        createComment: jest.fn(),
+      },
+    },
+  };
+  return {
+    context: {
+      repo: { owner: "lightspeedwp", repo: "repo" },
+      payload: {},
+    },
+    getOctokit: jest.fn(() => octokit),
+    __octokit: octokit,
+  };
+});
+
+const github = require("@actions/github");
 const { run } = require("../planner.agent.js");
 
 describe("Planner Agent", () => {
   beforeAll(() => setTestEnv({ GITHUB_TOKEN: "test" }));
-  afterAll(() => resetTestEnv(["GITHUB_TOKEN"]));
+  afterAll(() => resetTestEnv(["GITHUB_TOKEN", "DRY_RUN"]));
 
   it("posts a checklist comment on PR", async () => {
-    const octokit = mockOctokit();
     const context = mockContext(mockPrPayload());
-    context.github = octokit;
-    context.core = { info: jest.fn() };
 
     await run(context);
 
-    expect(octokit.rest.issues.createComment).toHaveBeenCalled();
+    expect(github.__octokit.rest.issues.createComment).toHaveBeenCalled();
+    const [call] = github.__octokit.rest.issues.createComment.mock.calls;
+    expect(call[0].body).toContain("Planner: Task Ledger");
   });
 
-  // Add more tests for dry-run, exit criteria, etc.
+  it("does not post a comment in dry-run mode", async () => {
+    const context = mockContext(mockPrPayload());
+    github.__octokit.rest.issues.createComment.mockClear();
+    process.env.DRY_RUN = "true";
+
+    await run(context);
+
+    expect(github.__octokit.rest.issues.createComment).not.toHaveBeenCalled();
+    delete process.env.DRY_RUN;
+  });
 });

@@ -5,9 +5,9 @@
 ## ***Version:*** 1.0 • ***Last updated:*** 9 Oct 2025
 
 [Pull Request Changelog Content](#pull-request-changelog-content)  
-[Semantic Versioning & Release Labeling](#semantic-versioning-&-release-labeling)  
+[Semantic Versioning & Release Labeling](#semantic-versioning--release-labeling-semantic-versioning--release-labeling)  
 [Automated Release Workflow](#automated-release-workflow)  
-[PR Label Enforcement & Checks](#pr-label-enforcement-&-checks)  
+[PR Label Enforcement & Checks](#pr-label-enforcement--checks-pr-label-enforcement--checks)  
 [Maintaining Labels and Config for Product Repos](#maintaining-labels-and-config-for-product-repos)  
 [Differences for Product Development](#differences-for-product-development)  
 [Conclusion](#conclusion)
@@ -87,71 +87,73 @@ In product development, we often want every merge to main to result in a new rel
  `with:`  
  `ref: main`
 
-      `- name: Calculate new version`
-        `id: ver`
-        `run: |`
-          `LAST_TAG=$(git describe --tags --abbrev=0 --match "v[0-9]*" || echo "v0.0.0")`
-          `BASE_VER=${LAST_TAG#v}`
-          `IFS='.' read -r major minor patch <<< "$BASE_VER"`
-          `case "${{ github.event.pull_request.labels[*] }}" in`
-            `*"release:major"*) ((major++)); minor=0; patch=0;;`
-            `*"release:minor"*) ((minor++)); patch=0;;`
-            `*"release:patch"*) ((patch++));;`
-            `*) ((patch++));;`
-          `esac`
-          `NEW_VER="$major.$minor.$patch"`
-          `# Check for BREAKING CHANGE override`
-          `PR_BODY="${{ github.event.pull_request.body }}"`
-          `if echo "$PR_BODY" | grep -q "BREAKING CHANGE:"; then`
-            `((major++)); minor=0; patch=0`
-            `NEW_VER="$major.$minor.$patch"`
-          `fi`
-          `echo "NEW_VERSION=$NEW_VER" >> $GITHUB_OUTPUT`
+```
+  `- name: Calculate new version`
+    `id: ver`
+    `run: |`
+      `LAST_TAG=$(git describe --tags --abbrev=0 --match "v[0-9]*" || echo "v0.0.0")`
+      `BASE_VER=${LAST_TAG#v}`
+      `IFS='.' read -r major minor patch <<< "$BASE_VER"`
+      `case "${{ github.event.pull_request.labels[*] }}" in`
+        `*"release:major"*) ((major++)); minor=0; patch=0;;`
+        `*"release:minor"*) ((minor++)); patch=0;;`
+        `*"release:patch"*) ((patch++));;`
+        `*) ((patch++));;`
+      `esac`
+      `NEW_VER="$major.$minor.$patch"`
+      `# Check for BREAKING CHANGE override`
+      `PR_BODY="${{ github.event.pull_request.body }}"`
+      `if echo "$PR_BODY" | grep -q "BREAKING CHANGE:"; then`
+        `((major++)); minor=0; patch=0`
+        `NEW_VER="$major.$minor.$patch"`
+      `fi`
+      `echo "NEW_VERSION=$NEW_VER" >> $GITHUB_OUTPUT`
 
-      `- name: Gather Changelog Notes`
-        `id: notes`
-        `run: |`
-          `PR_BODY="${{ github.event.pull_request.body }}"`
-          `CHANGELOG_SECTION=$(echo "$PR_BODY" | awk '/## Changelog/{flag=1;next} /^## /{flag=0} flag')`
-          `if [ -z "$CHANGELOG_SECTION" ]; then`
-            `CHANGELOG_SECTION="*No changelog provided.*"`
-          `fi`
-          `# Optionally get linked issue info (if any)`
-          `# For example, extract first linked issue number:`
-          `ISSUE=$(echo "$PR_BODY" | grep -oiE "closes\s+#([0-9]+)" | sed -E 's/closes\s+#//i')`
-          `if [ -n "$ISSUE" ]; then`
-            `echo "Linked issue: $ISSUE"`
-            `# (Here one could use gh or curl to get issue details, not shown for brevity)`
-          `fi`
-          `# Output the notes (escape quotes for JSON safety if needed)`
-          `NOTES="${CHANGELOG_SECTION//'\"'/'\"'}"`
-          `echo "NOTES=$NOTES" >> $GITHUB_OUTPUT`
+  `- name: Gather Changelog Notes`
+    `id: notes`
+    `run: |`
+      `PR_BODY="${{ github.event.pull_request.body }}"`
+      `CHANGELOG_SECTION=$(echo "$PR_BODY" | awk '/## Changelog/{flag=1;next} /^## /{flag=0} flag')`
+      `if [ -z "$CHANGELOG_SECTION" ]; then`
+        `CHANGELOG_SECTION="*No changelog provided.*"`
+      `fi`
+      `# Optionally get linked issue info (if any)`
+      `# For example, extract first linked issue number:`
+      `ISSUE=$(echo "$PR_BODY" | grep -oiE "closes\s+#([0-9]+)" | sed -E 's/closes\s+#//i')`
+      `if [ -n "$ISSUE" ]; then`
+        `echo "Linked issue: $ISSUE"`
+        `# (Here one could use gh or curl to get issue details, not shown for brevity)`
+      `fi`
+      `# Output the notes (escape quotes for JSON safety if needed)`
+      `NOTES="${CHANGELOG_SECTION//'\"'/'\"'}"`
+      `echo "NOTES=$NOTES" >> $GITHUB_OUTPUT`
 
-      `- name: Update CHANGELOG.md`
-        `run: |`
-          `VER=${{ steps.ver.outputs.NEW_VERSION }}`
-          `DATE=$(date -u +'%Y-%m-%d')`
-          `printf '## [%s] - %s\n' "v$VER" "$DATE" > tmp_changelog.txt`
-          `echo "${{ steps.notes.outputs.NOTES }}" >> tmp_changelog.txt`
-          `echo -e "\n" >> tmp_changelog.txt`
-          `if [ -f CHANGELOG.md ]; then`
-            `cat CHANGELOG.md >> tmp_changelog.txt`
-          `fi`
-          `mv tmp_changelog.txt CHANGELOG.md`
-          `git config user.name "GitHub Actions"`
-          `git config user.email "actions@github.com"`
-          `git add CHANGELOG.md`
-          `git commit -m "docs(changelog): v$VER [skip ci]"`
+  `- name: Update CHANGELOG.md`
+    `run: |`
+      `VER=${{ steps.ver.outputs.NEW_VERSION }}`
+      `DATE=$(date -u +'%Y-%m-%d')`
+      `printf '## [%s] - %s\n' "v$VER" "$DATE" > tmp_changelog.txt`
+      `echo "${{ steps.notes.outputs.NOTES }}" >> tmp_changelog.txt`
+      `echo -e "\n" >> tmp_changelog.txt`
+      `if [ -f CHANGELOG.md ]; then`
+        `cat CHANGELOG.md >> tmp_changelog.txt`
+      `fi`
+      `mv tmp_changelog.txt CHANGELOG.md`
+      `git config user.name "GitHub Actions"`
+      `git config user.email "actions@github.com"`
+      `git add CHANGELOG.md`
+      `git commit -m "docs(changelog): v$VER [skip ci]"`
 
-      `- name: Create Tag and Release`
-        `env:`
-          `NEW_VER: ${{ steps.ver.outputs.NEW_VERSION }}`
-          `RELEASE_BODY: ${{ steps.notes.outputs.NOTES }}`
-        `run: |`
-          `git tag -a "v$NEW_VER" -m "Release v$NEW_VER"`
-          `git push origin "refs/tags/v$NEW_VER"`
-          `gh release create "v$NEW_VER" -t "v$NEW_VER" -n "$RELEASE_BODY"`
-          `# Using GitHub CLI for brevity; ensure it's installed or use an action`
+  `- name: Create Tag and Release`
+    `env:`
+      `NEW_VER: ${{ steps.ver.outputs.NEW_VERSION }}`
+      `RELEASE_BODY: ${{ steps.notes.outputs.NOTES }}`
+    `run: |`
+      `git tag -a "v$NEW_VER" -m "Release v$NEW_VER"`
+      `git push origin "refs/tags/v$NEW_VER"`
+      `gh release create "v$NEW_VER" -t "v$NEW_VER" -n "$RELEASE_BODY"`
+      `# Using GitHub CLI for brevity; ensure it's installed or use an action`
+```
 
 Most of this is analogous to the client workflow, but there are a few product-specific tweaks:
 
@@ -205,14 +207,16 @@ The **PR validation workflow** for product dev looks essentially the same as for
 
 We might also require, for example, at least one of `type: feature/bug/doc` labels if we want to ensure categorization. This can be done with another `required-labels` step (similar to how we did for status/priority earlier). For example:
 
-     `- uses: mheap/github-action-required-labels@v5`
-        `with:`
-          `mode: minimum`
-          `count: 1`
-          `labels: |`
-            `type:feature`
-            `type:bugfix`
-            `type:documentation`
+```
+ `- uses: mheap/github-action-required-labels@v5`
+    `with:`
+      `mode: minimum`
+      `count: 1`
+      `labels: |`
+        `type:feature`
+        `type:bugfix`
+        `type:documentation`
+```
 
 This would force the PR to have at least one type label. This is not strictly required for the release to function, but it can improve the clarity of release notes if you use an automated tool or even just for filtering PRs.
 

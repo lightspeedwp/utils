@@ -43,7 +43,18 @@
             "td",
             "hr",
             "code",
-            "pre"
+            "pre",
+            // Used by the imported WordPress/Gutenberg reference documentation.
+            "blockquote",
+            "em",
+            "h2",
+            "h4",
+            "h5",
+            "iframe",
+            "li",
+            "p",
+            "strong",
+            "ul"
         ]
     },
 

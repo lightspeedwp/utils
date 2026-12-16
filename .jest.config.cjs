@@ -47,5 +47,8 @@ module.exports = {
         '<rootDir>/.netlify/',
         '<rootDir>/.storybook/',
         '<rootDir>/docs/mustache-repo-templates/',
+        // Standalone node test script owned by the schemas/frontmatter package
+        // (run via `npm test` there); it calls process.exit and is not a Jest suite.
+        '<rootDir>/schemas/frontmatter/tests/',
     ],
 };

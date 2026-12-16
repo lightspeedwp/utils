@@ -2,9 +2,9 @@ name: planner
 
 on:
   push:
-    branches: [ develop ]
+    branches: [develop]
   pull_request:
-    branches: [ develop ]
+    branches: [develop]
 
 permissions:
   contents: read
@@ -15,8 +15,8 @@ jobs:
   planner:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Planner
-        run: node .github/agents/planner.agent.js
+        run: node .github/agents/planner.agent.cli.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

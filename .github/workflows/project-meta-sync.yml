@@ -2,12 +2,22 @@ name: Projects • Add & Sync meta from labels
 
 on:
   push:
-    branches: [ develop ]
+    branches: [develop]
   issues:
     types: [opened, edited, labeled, unlabeled, reopened, closed]
   pull_request:
-    branches: [ develop ]
-    types: [opened, edited, labeled, unlabeled, reopened, ready_for_review, synchronize, closed]
+    branches: [develop]
+    types:
+      [
+        opened,
+        edited,
+        labeled,
+        unlabeled,
+        reopened,
+        ready_for_review,
+        synchronize,
+        closed,
+      ]
 
 permissions:
   contents: read
@@ -23,14 +33,14 @@ jobs:
     steps:
       - name: Create GitHub App installation token
         id: app-token
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ vars.LS_APP_ID }}
           private-key: ${{ secrets.LS_APP_PRIVATE_KEY }}
 
       - name: Add item to project (new issues/PRs)
         id: addp
-        uses: actions/add-to-project@v1.0.2
+        uses: actions/add-to-project@v2
         with:
           project-url: ${{ env.PROJECT_URL }}
           github-token: ${{ steps.app-token.outputs.token }}

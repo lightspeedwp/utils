@@ -1,18 +1,18 @@
 name: Collect CI Metrics
 on:
   schedule:
-    - cron: "0 0 * * 1"  # every Monday at 00:00 UTC (weekly)
-  workflow_dispatch: {}  # allow manual triggering
+    - cron: "0 0 * * 1" # every Monday at 00:00 UTC (weekly)
+  workflow_dispatch: {} # allow manual triggering
 
 jobs:
   gather-metrics:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'  # use same Node version as project:contentReference[oaicite:26]{index=26}
+          node-version-file: ".nvmrc" # use same Node version as project:contentReference[oaicite:26]{index=26}
       - name: Install deps
         run: npm ci
       - name: Run metrics script

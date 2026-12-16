@@ -263,7 +263,7 @@ description: "A test file"
 
       const readmeFields = validator.getRequiredFieldsByType("readme");
       expect(readmeFields).toContain("file_type");
-      expect(readmeFields).toContain("name");
+      expect(readmeFields).toContain("title");
       expect(readmeFields).toContain("description");
     });
 

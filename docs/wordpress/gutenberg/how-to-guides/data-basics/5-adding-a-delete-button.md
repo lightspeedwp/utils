@@ -7,7 +7,7 @@ Here's a glimpse of what we're going to build:
 
 ![Screenshot of Delete button in PagesList table](https://raw.githubusercontent.com/WordPress/gutenberg/HEAD/docs/how-to-guides/data-basics/media/delete-button/delete-button.png)
 
-### Step 1: Add a *Delete* button
+## Step 1: Add a *Delete* button
 
 Let's start by creating the `DeletePageButton` component and updating the user interface of our `PagesList` component:
 

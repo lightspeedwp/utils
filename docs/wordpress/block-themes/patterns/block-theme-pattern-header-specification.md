@@ -202,7 +202,7 @@ Note: For translation of Title/Description or safe conditional registration, pre
 ### Naming & slugs
 
 - Use a single namespace prefix across the theme (e.g., lsx or lsx-design).
-- Slug format: namespace/<area>-<purpose>-<variant>. Keep slugs short and descriptive.
+- Slug format: namespace/`<area>`-`<purpose>`-`<variant>`. Keep slugs short and descriptive.
 - Mirror the slug in the filename: patterns/20-hero-page.php → lsx/hero-page.
 
 ### Categories & Keywords

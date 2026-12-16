@@ -649,4 +649,4 @@ class ErrorBoundary extends Component {
 
 ---
 
-_For general coding standards, see [Coding Standards Instructions](../coding-standards.instructions.md). For JSDoc requirements, see [JSDoc Standards](../inline-docs/inline-jsdoc.instructions.md)._
+*For general coding standards, see [Coding Standards Instructions](../coding-standards.instructions.md). For JSDoc requirements, see [JSDoc Standards](../inline-docs/inline-jsdoc.instructions.md).*

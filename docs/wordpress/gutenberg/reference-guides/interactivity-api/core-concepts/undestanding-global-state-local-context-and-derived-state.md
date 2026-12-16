@@ -28,73 +28,91 @@ You should use global state when:
   Typically, the initial global state values should be defined on the server using the `wp_interactivity_state` function:
 
   ```php
+
   // Populates the initial global state values.
   wp_interactivity_state( 'myPlugin', array(
     'isDarkTheme' => true,
     'show'        => false,
     'helloText'   => __( 'world' ),
   ));
+
   ```
 
   These initial global state values will be used during the rendering of the page in PHP to populate the HTML markup that is sent to the browser.
   - HTML markup written in the PHP file by the developer:
 
-        ```html
-        <div
-         data-wp-interactive="myPlugin"
-         data-wp-class--is-dark-theme="state.isDarkTheme"
-         class="my-plugin"
-        >
-         <div data-wp-bind--hidden="!state.show">
-          Hello <span data-wp-text="state.helloText"></span>
-         </div>
-         <button data-wp-on-async--click="actions.toggle">Toggle</button>
-        </div>
-        ```
+```
 
-  - HTML markup after the directives have been processed and it is ready to be sent to the browser:
+    ```html
 
-        ```html
-        <div
-         data-wp-interactive="myPlugin"
-         data-wp-class--is-dark-theme="state.isDarkTheme"
-         class="my-plugin is-dark-theme"
-        >
-         <div hidden data-wp-bind--hidden="!state.show">
-          Hello <span data-wp-text="state.helloText">world</span>
-         </div>
-         <button data-wp-on-async--click="actions.toggle">Toggle</button>
-        </div>
-        ```
+    <div
+     data-wp-interactive="myPlugin"
+     data-wp-class--is-dark-theme="state.isDarkTheme"
+     class="my-plugin"
+    >
+     <div data-wp-bind--hidden="!state.show">
+      Hello <span data-wp-text="state.helloText"></span>
+     </div>
+     <button data-wp-on-async--click="actions.toggle">Toggle</button>
+    </div>
 
-    *Please, visit [the Server-side Rendering guide](/docs/reference-guides/interactivity-api/core-concepts/server-side-rendering.md) to learn more about how directives are processed on the server.*
-
-    In cases where the global state is not used during the rendering of the page in PHP, it can also be defined directly on the client.
-
-    ```js
-    const { state } = store("myPlugin", {
-      state: {
-        isLoading: false,
-      },
-      actions: {
-        *loadSomething() {
-          state.isLoading = true;
-          // ...
-        },
-      },
-    });
     ```
 
-    *Please note that, although this works, in general it is a good practice to define all the global state on the server.*
+```
+
+- HTML markup after the directives have been processed and it is ready to be sent to the browser:
+
+```
+
+    ```html
+
+    <div
+     data-wp-interactive="myPlugin"
+     data-wp-class--is-dark-theme="state.isDarkTheme"
+     class="my-plugin is-dark-theme"
+    >
+     <div hidden data-wp-bind--hidden="!state.show">
+      Hello <span data-wp-text="state.helloText">world</span>
+     </div>
+     <button data-wp-on-async--click="actions.toggle">Toggle</button>
+    </div>
+
+    ```
+
+*Please, visit [the Server-side Rendering guide](/docs/reference-guides/interactivity-api/core-concepts/server-side-rendering.md) to learn more about how directives are processed on the server.*
+
+In cases where the global state is not used during the rendering of the page in PHP, it can also be defined directly on the client.
+
+```js
+
+const { state } = store("myPlugin", {
+  state: {
+    isLoading: false,
+  },
+  actions: {
+    *loadSomething() {
+      state.isLoading = true;
+      // ...
+    },
+  },
+});
+
+```
+
+*Please note that, although this works, in general it is a good practice to define all the global state on the server.*
+
+```
 
 - **Accessing the global state**
 
   In the HTML markup, you can access the global state values directly by referencing `state` in the directive attribute values:
 
   ```html
+
   <div data-wp-bind--hidden="!state.show">
     <span data-wp-text="state.helloText"></span>
   </div>
+
   ```
 
   In JavaScript, the `store` function from the package at `@wordpress/interactivity` works both as a setter and a getter, returning the store of the selected namespace.
@@ -102,20 +120,25 @@ You should use global state when:
   To access the global state in your actions and callbacks, you can use the `state` property of the object returned by the `store` function:
 
   ```js
+
   const myPluginStore = store("myPlugin");
 
   myPluginStore.state; // This is the state of the 'myPlugin' namespace.
+
   ```
 
   You can also destructure the object returned by `store`:
 
   ```js
+
   const { state } = store("myPlugin");
+
   ```
 
   And you can do the same even if you are defining the store at that moment, which is the most common scenario:
 
   ```js
+
   const { state } = store("myPlugin", {
     state: {
       // ...
@@ -126,17 +149,21 @@ You should use global state when:
       },
     },
   });
+
   ```
 
   The global state initialized on the server using the `wp_interactivity_state` function is also included in that object because it is automatically serialized from the server to the client:
 
   ```php
+
   wp_interactivity_state( 'myPlugin', array(
     'someValue' => 1,
   ));
+
   ```
 
   ```js
+
   const { state } = store("myPlugin", {
     state: {
       otherValue: 2,
@@ -148,11 +175,13 @@ You should use global state when:
       },
     },
   });
+
   ```
 
   Lastly, all calls to the `store` function with the same namespace are merged together:
 
   ```js
+
   store("myPlugin", { state: { someValue: 1 } });
 
   store("myPlugin", { state: { otherValue: 2 } });
@@ -169,6 +198,7 @@ You should use global state when:
       },
     },
   });
+
   ```
 
 - **Updating the global state**
@@ -176,6 +206,7 @@ You should use global state when:
   To update the global state, all you need to do is mutate the `state` object once you have obtained it from the `store` function:
 
   ```js
+
   const { state } = store("myPlugin", {
     actions: {
       updateValues() {
@@ -184,6 +215,7 @@ You should use global state when:
       },
     },
   });
+
   ```
 
   Changes to the global state will automatically trigger updates in any directives that depend on the modified values.
@@ -197,6 +229,7 @@ In this example, there are two independent interactive blocks. One displays a co
 - **Counter Block**
 
   ```php
+
   <?php
   wp_interactivity_state( 'myCounterPlugin', array(
     'counter' => 0
@@ -209,11 +242,13 @@ In this example, there are two independent interactive blocks. One displays a co
   >
     Counter: <span data-wp-text="state.counter"></span>
   </div>
+
   ```
 
 - **Increment Block**
 
   ```php
+
   <div
     data-wp-interactive="myCounterPlugin"
     <?php echo get_block_wrapper_attributes(); ?>
@@ -222,9 +257,11 @@ In this example, there are two independent interactive blocks. One displays a co
       Increment
     </button>
   </div>
+
   ```
 
   ```js
+
   const { state } = store("myCounterPlugin", {
     actions: {
       increment() {
@@ -232,6 +269,7 @@ In this example, there are two independent interactive blocks. One displays a co
       },
     },
   });
+
   ```
 
 In this example:
@@ -262,14 +300,17 @@ You should use local context when:
   The local context is initialized directly within the HTML structure using the `data-wp-context` directive. This directive accepts a JSON string that defines the initial values for that piece of context.
 
   ```html
+
   <div data-wp-context='{ "counter": 0 }'>
     <!-- Child elements will have access to `context.counter` -->
   </div>
+
   ```
 
   You can also initialize the local context on the server using the `wp_interactivity_data_wp_context` PHP helper, which ensures proper escaping and formatting of the stringified values:
 
   ```php
+
   <?php
   $context = array( 'counter' => 0 );
   ?>
@@ -277,6 +318,7 @@ You should use local context when:
   <div <?php echo wp_interactivity_data_wp_context( $context ); ?>>
     <!-- Child elements will have access to `context.counter` -->
   </div>
+
   ```
 
 - **Accessing the local context**
@@ -284,14 +326,17 @@ You should use local context when:
   In the HTML markup, you can access the local context values directly by referencing `context` in the directive values:
 
   ```html
+
   <div data-wp-bind--hidden="!context.isOpen">
     <span data-wp-text="context.counter"></span>
   </div>
+
   ```
 
   In JavaScript, you can access the local context values using the `getContext` function:
 
   ```js
+
   store("myPlugin", {
     actions: {
       sendAnalyticsEvent() {
@@ -306,6 +351,7 @@ You should use local context when:
       },
     },
   });
+
   ```
 
   The `getContext` function returns the local context of the element that triggered the action/callback execution.
@@ -315,6 +361,7 @@ You should use local context when:
   To update the local context values in JavaScript, you can modify the object returned by `getContext`:
 
   ```js
+
   store("myPlugin", {
     actions: {
       increment() {
@@ -327,6 +374,7 @@ You should use local context when:
       },
     },
   });
+
   ```
 
   Changes to the local context will automatically trigger updates in any directives that depend on the modified values.
@@ -338,6 +386,7 @@ You should use local context when:
   Local contexts can be nested, with child contexts inheriting and potentially overriding values from parent contexts:
 
   ```html
+
   <div data-wp-context='{ "theme": "light", "counter": 0 }'>
     <p>Theme: <span data-wp-text="context.theme"></span></p>
     <p>Counter: <span data-wp-text="context.counter"></span></p>
@@ -347,6 +396,7 @@ You should use local context when:
       <p>Counter: <span data-wp-text="context.counter"></span></p>
     </div>
   </div>
+
   ```
 
   In this example, the inner `div` will have a `theme` value of `"dark"`, but will inherit the `counter` value `0` from its parent context.
@@ -356,6 +406,7 @@ You should use local context when:
 In this example, there is a single interactive block that shows a counter and can increment it. By using local context, each instance of this block will have its own independent counter, even if multiple blocks are added to the page.
 
 ```php
+
 <div
   data-wp-interactive="myCounterPlugin"
   <?php echo get_block_wrapper_attributes(); ?>
@@ -364,9 +415,11 @@ In this example, there is a single interactive block that shows a counter and ca
   <p>Counter: <span data-wp-text="context.counter"></span></p>
   <button data-wp-on-async--click="actions.increment">Increment</button>
 </div>
+
 ```
 
 ```js
+
 store("myCounterPlugin", {
   actions: {
     increment() {
@@ -375,6 +428,7 @@ store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 In this example:
@@ -422,129 +476,154 @@ You should use derived state:
   Typically, the derived state should be initialized on the server using the `wp_interactivity_state` function in the exact same way as the global state.
   - When the initial value is known and static, it can be defined directly:
 
-        ```php
-        wp_interactivity_state( 'myCounterPlugin', array(
-          'counter' => 1, // This is global state.
-          'double'  => 2, // This is derived state.
-        ));
-        ```
-
-  - Or it can be defined by doing the necessary computations:
-
-        ```php
-        $counter = 1;
-        $double  = $counter * 2;
-
-        wp_interactivity_state( 'myCounterPlugin', array(
-          'counter' => $counter, // This is global state.
-          'double'  => $double,  // This is derived state.
-        ));
-        ```
-
-    Regardless of the approach, the initial derived state values will be used during the rendering of the page in PHP, and the HTML can be populated with the correct values.
-
-    *Please, visit [the Server-side Rendering guide](/docs/reference-guides/interactivity-api/core-concepts/server-side-rendering.md) to learn more about how directives are processed on the server.*
-
-    The same mechanism applies even when the derived state property depends on the local context.
+```
 
     ```php
-    <?php
-    $counter = 1;
-
-    // This is the local context.
-    $context = array( 'counter' => $counter );
 
     wp_interactivity_state( 'myCounterPlugin', array(
-      'double' => $counter * 2, // This is derived state.
+      'counter' => 1, // This is global state.
+      'double'  => 2, // This is derived state.
     ));
-    ?>
 
-    <div
-      data-wp-interactive="myCounterPlugin"
-      <?php echo wp_interactivity_data_wp_context( $context ); ?>
-    >
-      <div>
-        Counter: <span data-wp-text="context.counter"></span>
-      </div>
-      <div>
-        Double: <span data-wp-text="state.double"></span>
-      </div>
-    </div>
     ```
 
-    In JavaScript, the derived state is defined using getters:
+```
 
-    ```js
-    const { state } = store("myCounterPlugin", {
-      state: {
-        get double() {
-          return state.counter * 2;
-        },
-      },
-    });
-    ```
+- Or it can be defined by doing the necessary computations:
 
-    Derived state can depend on local context, or local context and global state at the same time.
-
-    ```js
-    const { state } = store("myCounterPlugin", {
-      state: {
-        get double() {
-          const { counter } = getContext();
-          // Depends on local context.
-          return counter * 2;
-        },
-        get product() {
-          const { counter } = getContext();
-          // Depends on local context and global state.
-          return counter * state.factor;
-        },
-      },
-    });
-    ```
-
-    In some cases, when the derived state depends on the local context and the local context can change dynamically in the server, instead of the initial derived state, you can use a function (Closure) that calculates it dynamically.
+```
 
     ```php
-    <?php
-    wp_interactivity_state( 'myProductPlugin', array(
-      'list'    => array( 1, 2, 3 ),
-      'factor'  => 3,
-      'product' => function() {
-        $state   = wp_interactivity_state();
-        $context = wp_interactivity_get_context();
-        return $context['item'] * $state['factor'];
-      }
+
+    $counter = 1;
+    $double  = $counter * 2;
+
+    wp_interactivity_state( 'myCounterPlugin', array(
+      'counter' => $counter, // This is global state.
+      'double'  => $double,  // This is derived state.
     ));
-    ?>
 
-    <template
-      data-wp-interactive="myProductPlugin"
-      data-wp-each="state.list"
-    >
-      <span data-wp-text="state.product"></span>
-    </template>
     ```
 
-    This `data-wp-each` template will render this HTML (directives omitted):
+Regardless of the approach, the initial derived state values will be used during the rendering of the page in PHP, and the HTML can be populated with the correct values.
 
-    ```html
-    <span>3</span>
-    <span>6</span>
-    <span>9</span>
-    ```
+*Please, visit [the Server-side Rendering guide](/docs/reference-guides/interactivity-api/core-concepts/server-side-rendering.md) to learn more about how directives are processed on the server.*
+
+The same mechanism applies even when the derived state property depends on the local context.
+
+```php
+
+<?php
+$counter = 1;
+
+// This is the local context.
+$context = array( 'counter' => $counter );
+
+wp_interactivity_state( 'myCounterPlugin', array(
+  'double' => $counter * 2, // This is derived state.
+));
+?>
+
+<div
+  data-wp-interactive="myCounterPlugin"
+  <?php echo wp_interactivity_data_wp_context( $context ); ?>
+>
+  <div>
+    Counter: <span data-wp-text="context.counter"></span>
+  </div>
+  <div>
+    Double: <span data-wp-text="state.double"></span>
+  </div>
+</div>
+
+```
+
+In JavaScript, the derived state is defined using getters:
+
+```js
+
+const { state } = store("myCounterPlugin", {
+  state: {
+    get double() {
+      return state.counter * 2;
+    },
+  },
+});
+
+```
+
+Derived state can depend on local context, or local context and global state at the same time.
+
+```js
+
+const { state } = store("myCounterPlugin", {
+  state: {
+    get double() {
+      const { counter } = getContext();
+      // Depends on local context.
+      return counter * 2;
+    },
+    get product() {
+      const { counter } = getContext();
+      // Depends on local context and global state.
+      return counter * state.factor;
+    },
+  },
+});
+
+```
+
+In some cases, when the derived state depends on the local context and the local context can change dynamically in the server, instead of the initial derived state, you can use a function (Closure) that calculates it dynamically.
+
+```php
+
+<?php
+wp_interactivity_state( 'myProductPlugin', array(
+  'list'    => array( 1, 2, 3 ),
+  'factor'  => 3,
+  'product' => function() {
+    $state   = wp_interactivity_state();
+    $context = wp_interactivity_get_context();
+    return $context['item'] * $state['factor'];
+  }
+));
+?>
+
+<template
+  data-wp-interactive="myProductPlugin"
+  data-wp-each="state.list"
+>
+  <span data-wp-text="state.product"></span>
+</template>
+
+```
+
+This `data-wp-each` template will render this HTML (directives omitted):
+
+```html
+
+<span>3</span>
+<span>6</span>
+<span>9</span>
+
+```
+
+```
 
 - **Accessing the derived state**
 
   In the HTML markup, the syntax for the derived state is the same as the one for the global state, just by referencing `state` in the directive attribute values.
 
   ```html
+
   <span data-wp-text="state.double"></span>
+
   ```
 
   The same happens in JavaScript. Both global state and derived state can be consumed through the `state` property of the store:
 
   ```js
+
   const { state } = store("myCounterPlugin", {
     // ...
     actions: {
@@ -554,6 +633,7 @@ You should use derived state:
       },
     },
   });
+
   ```
 
   This lack of distinction is intentional, allowing developers to consume both derived and global state uniformly, and making them interchangeable in practice.
@@ -561,6 +641,7 @@ You should use derived state:
   You can also access the derived state from another derived state and, thus, create multiple levels of computed values.
 
   ```js
+
   const { state } = store("myPlugin", {
     state: {
       get double() {
@@ -571,6 +652,7 @@ You should use derived state:
       },
     },
   });
+
   ```
 
 - **Updating the derived state**
@@ -578,6 +660,7 @@ You should use derived state:
   The derived state cannot be updated directly. To update its values, you need to update the global state or local context on which that derived state depends.
 
   ```js
+
   const { state } = store("myCounterPlugin", {
     // ...
     actions: {
@@ -592,6 +675,7 @@ You should use derived state:
       },
     },
   });
+
   ```
 
 ### Example: Not using derived state vs using derived state
@@ -601,6 +685,7 @@ Let's consider a scenario where there is a counter and the double value needs to
 - **Not using derived state**
 
   ```js
+
   const { state } = store("myCounterPlugin", {
     state: {
       counter: 1,
@@ -613,6 +698,7 @@ Let's consider a scenario where there is a counter and the double value needs to
       },
     },
   });
+
   ```
 
   In this approach, both the `state.counter` and `state.double` values are manually updated in the `increment` action. While this works, it has several drawbacks:
@@ -623,6 +709,7 @@ Let's consider a scenario where there is a counter and the double value needs to
 - **Using derived state**
 
   ```js
+
   const { state } = store("myCounterPlugin", {
     state: {
       counter: 1,
@@ -636,6 +723,7 @@ Let's consider a scenario where there is a counter and the double value needs to
       },
     },
   });
+
   ```
 
   In this improved version:
@@ -648,6 +736,7 @@ Let's consider a scenario where there is a counter and the double value needs to
 Let's now consider a scenario where there is a local context that initializes a counter.
 
 ```js
+
 store("myCounterPlugin", {
   state: {
     get double() {
@@ -662,9 +751,11 @@ store("myCounterPlugin", {
     },
   },
 });
+
 ```
 
 ```html
+
 <div data-wp-interactive="myCounterPlugin">
   <!-- This will render "Double: 2" -->
   <div data-wp-context='{ "counter": 1 }'>
@@ -682,6 +773,7 @@ store("myCounterPlugin", {
     <button data-wp-on-async--click="actions.increment">Increment</button>
   </div>
 </div>
+
 ```
 
 In this example, the derived state `state.double` reads from the local context present in each element and returns the correct value for each instance where it is used.
@@ -691,6 +783,7 @@ In this example, the derived state `state.double` reads from the local context p
 Let's now consider a scenario where there is a global tax rate and local product prices and calculate the final price, including tax.
 
 ```html
+
 <div
   data-wp-interactive="myProductPlugin"
   data-wp-context='{ "priceWithoutTax": 100 }'
@@ -699,9 +792,11 @@ Let's now consider a scenario where there is a global tax rate and local product
   <p>Tax Rate: <span data-wp-text="state.taxRatePercentage"></span></p>
   <p>Price (inc. tax): $<span data-wp-text="state.priceWithTax"></span></p>
 </div>
+
 ```
 
 ```js
+
 const { state } = store("myProductPlugin", {
   state: {
     taxRate: 0.21,
@@ -725,6 +820,7 @@ const { state } = store("myProductPlugin", {
     },
   },
 });
+
 ```
 
 In this example, `priceWithTax` is derived from both the global `taxRate` and the local `priceWithoutTax`. Every time you update the global state or local context through the `updateTaxRate` or `updatePrice` actions, the Interactivity API recomputes the derived state and updates the necessary parts of the DOM.
@@ -746,13 +842,16 @@ The `getServerState()` function returns a read-only reactive object. This means 
 Let's consider a quiz that has multiple questions. Each question is a separate page. When the user navigates to a new question, the server provides the new question and the time left to answer all the questions.
 
 ```php
+
 <div <?php echo wp_interactivity_state( 'myPlugin', array(
  'question' => get_question_for_page( get_the_ID() ),
  'timeLeft' => 5 * 60, // Time to answer all the questions.
 ) ); ?>>
+
 ```
 
 ```javascript
+
 import { store, getServerState } from "@wordpress/interactivity";
 
 store("myPlugin", {
@@ -777,6 +876,7 @@ store("myPlugin", {
     },
   },
 });
+
 ```
 
 ### `getServerContext()`
@@ -788,12 +888,15 @@ The `getServerContext()` function returns a read-only reactive object. This mean
 Consider a quiz that has multiple questions. Each question is a separate page. When the user navigates to a new question, the server provides the new question and the time left to answer all the questions.
 
 ```php
+
 <div <?php echo wp_interactivity_data_wp_context( array(
  'currentQuestion' => get_question_for_page( get_the_ID() ),
 ), ); ?>>
+
 ```
 
 ```javascript
+
 import { store, getServerContext } from "@wordpress/interactivity";
 
 store("myPlugin", {
@@ -818,6 +921,7 @@ store("myPlugin", {
     },
   },
 });
+
 ```
 
 ### When to Use

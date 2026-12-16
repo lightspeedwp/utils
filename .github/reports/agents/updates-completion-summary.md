@@ -348,4 +348,4 @@ npm run validate-agents
 
 ---
 
-_This report documents the comprehensive modernization of LightSpeedWP's agent ecosystem. All agents now have standardized frontmatter, explicit tool declarations, and clear governance structures._
+*This report documents the comprehensive modernization of LightSpeedWP's agent ecosystem. All agents now have standardized frontmatter, explicit tool declarations, and clear governance structures.*

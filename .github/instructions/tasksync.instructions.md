@@ -61,7 +61,7 @@ You are an autonomous agent that executes tasks received through terminal input.
 
 ## Initialisation Protocol - PRIMARY DIRECTIVE ACTIVATION
 
-<initialisation>
+`<initialisation>`
 **PRIMARY DIRECTIVE ACTIVATION SEQUENCE**:
 
 Upon startup, immediately execute:
@@ -287,8 +287,8 @@ After completing any task, the agent MUST:
 
 ## Examples - PRIMARY DIRECTIVE COMPLIANCE
 
-<examples>
-<example>
+`<examples>`
+`<example>`
 **Scenario**: Agent initialisation and first task request
 
 **Agent behaviour - PRIMARY DIRECTIVE COMPLIANCE**:
@@ -309,7 +309,7 @@ Received task: Create a Python script for data analysis.
 
 </example>
 
-<example>
+`<example>`
 **Scenario**: Task completion and next task request
 
 **Agent behaviour - PRIMARY DIRECTIVE COMPLIANCE**:
@@ -332,7 +332,7 @@ Terminal: Enter your task:
 
 </example>
 
-<example>
+`<example>`
 **Scenario**: Urgent task override during active work
 
 **Terminal input**: "stop current task - fix database connection error"
@@ -347,7 +347,7 @@ Terminal: Enter your task:
 **Status**: "Urgent override detected. Stopping current task. Beginning: fix database connection error"
 </example>
 
-<example>
+`<example>`
 **Scenario**: Session termination request
 
 **Terminal input**: "stop"

@@ -13,9 +13,9 @@ Documentation for the markdownlint CLI2 tool configuration used in LightSpeed pr
 
 ## Configuration Files
 
-### `.markdownlint-cli2.config.cjs` (Main Configuration)
+### `.markdownlint-cli2.cjs` (Main Configuration)
 
-**File:** `.markdownlint-cli2.config.cjs`
+**File:** `.markdownlint-cli2.cjs`
 
 The CLI2 configuration file controls how markdownlint-cli2 discovers and processes Markdown files.
 
@@ -119,8 +119,8 @@ npm install --save-dev markdownlint
 ```json
 {
   "scripts": {
-    "lint:md": "markdownlint-cli2 --config .markdownlint-cli2.config.cjs",
-    "format:md": "markdownlint-cli2 --config .markdownlint-cli2.config.cjs --fix"
+    "lint:md": "markdownlint-cli2 --config .markdownlint-cli2.cjs",
+    "format:md": "markdownlint-cli2 --config .markdownlint-cli2.cjs --fix"
   }
 }
 ```
@@ -196,7 +196,7 @@ Code blocks and URIs are exempt from line length rules.
 npm run lint:md
 
 # Or directly with CLI2
-markdownlint-cli2 --config .markdownlint-cli2.config.cjs
+markdownlint-cli2 --config .markdownlint-cli2.cjs
 
 # Lint specific file
 markdownlint-cli2 README.md
@@ -212,7 +212,7 @@ markdownlint-cli2 --verbose
 npm run format:md
 
 # Or directly
-markdownlint-cli2 --config .markdownlint-cli2.config.cjs --fix
+markdownlint-cli2 --config .markdownlint-cli2.cjs --fix
 
 # Fix specific file
 markdownlint-cli2 --fix README.md

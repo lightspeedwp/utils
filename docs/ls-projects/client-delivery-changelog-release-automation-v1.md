@@ -12,11 +12,11 @@
 
 [Automated Release Workflow on Merge](#automated-release-workflow-on-merge)
 
-[Label Enforcement & PR Validation](#label-enforcement-&-pr-validation)
+[Label Enforcement & PR Validation](#label-enforcement--pr-validation-label-enforcement--pr-validation)
 
 [Maintaining Consistent Labels](#maintaining-consistent-labels)
 
-[Putting It Together (Client Delivery)](<#putting-it-together-(client-delivery)>)
+[Putting It Together (Client Delivery)](<#putting-it-together-client-delivery-putting-it-together-client-delivery>)
 
 [Example Configuration Files](#example-configuration-files)
 
@@ -110,86 +110,88 @@ Under a **main-only release model**, whenever a PR is merged into the `main` bra
  `with:`  
  `ref: main  # ensure we have the latest main code`
 
-      `- name: Determine next version`
-        `id: version`
-        `run: |`
-          `# Fetch latest tag`
-          `LAST_TAG=$(git describe --tags --abbrev=0 --match "v[0-9]*" || echo "v0.0.0")`
-          `echo "Last tag: $LAST_TAG"`
-          `# Strip the 'v' and split into components`
-          `BASE_VER=${LAST_TAG#v}`
-          `IFS='.' read -r major minor patch <<< "$BASE_VER"`
-          `# Determine bump from PR labels`
-          `case "${{ github.event.pull_request.labels[*] }}" in`
-            `*"release:major"*)`
-              `((major+=1)); minor=0; patch=0;;`
-            `*"release:minor"*)`
-              `((minor+=1)); patch=0;;`
-            `*"release:patch"*)`
-              `((patch+=1));;`
-            `*)`
-              `# Default to patch if somehow no label (should not happen due to enforcement)`
-              `((patch+=1));;`
-          `esac`
-          `NEW_VER="$major.$minor.$patch"`
-          `# Override for BREAKING CHANGE in PR body`
-          `PR_BODY="${{ github.event.pull_request.body }}"`
-          `if echo "$PR_BODY" | grep -qi "BREAKING CHANGE:"; then`
-            `# If not already major bump, elevate to next major`
-            `((major+=1)); minor=0; patch=0`
-            `NEW_VER="$major.$minor.$patch"`
-          `fi`
-          `echo "NEW_VERSION=$NEW_VER" >> $GITHUB_OUTPUT`
-      `- name: Extract changelog from PR`
-        `id: changelog`
-        `run: |`
-          `PR_BODY="${{ github.event.pull_request.body }}"`
-          `# Extract lines under '## Changelog' section`
-          `CHANGELOG_TEXT=$(echo "$PR_BODY" | awk '/## Changelog/{flag=1;next} /^## /{flag=0} flag')`
-          `# Fallback if section not found (should be enforced to exist)`
-          `if [ -z "$CHANGELOG_TEXT" ]; then`
-            `CHANGELOG_TEXT="*No changelog details provided.*"`
-          `fi`
-          `# Optionally, append linked issue's planned change if available`
-          `%%% optional issue fetching logic could be inserted here %%%`
-          `echo "RELEASE_NOTES=$CHANGELOG_TEXT" >> $GITHUB_OUTPUT`
+```
+  `- name: Determine next version`
+    `id: version`
+    `run: |`
+      `# Fetch latest tag`
+      `LAST_TAG=$(git describe --tags --abbrev=0 --match "v[0-9]*" || echo "v0.0.0")`
+      `echo "Last tag: $LAST_TAG"`
+      `# Strip the 'v' and split into components`
+      `BASE_VER=${LAST_TAG#v}`
+      `IFS='.' read -r major minor patch <<< "$BASE_VER"`
+      `# Determine bump from PR labels`
+      `case "${{ github.event.pull_request.labels[*] }}" in`
+        `*"release:major"*)`
+          `((major+=1)); minor=0; patch=0;;`
+        `*"release:minor"*)`
+          `((minor+=1)); patch=0;;`
+        `*"release:patch"*)`
+          `((patch+=1));;`
+        `*)`
+          `# Default to patch if somehow no label (should not happen due to enforcement)`
+          `((patch+=1));;`
+      `esac`
+      `NEW_VER="$major.$minor.$patch"`
+      `# Override for BREAKING CHANGE in PR body`
+      `PR_BODY="${{ github.event.pull_request.body }}"`
+      `if echo "$PR_BODY" | grep -qi "BREAKING CHANGE:"; then`
+        `# If not already major bump, elevate to next major`
+        `((major+=1)); minor=0; patch=0`
+        `NEW_VER="$major.$minor.$patch"`
+      `fi`
+      `echo "NEW_VERSION=$NEW_VER" >> $GITHUB_OUTPUT`
+  `- name: Extract changelog from PR`
+    `id: changelog`
+    `run: |`
+      `PR_BODY="${{ github.event.pull_request.body }}"`
+      `# Extract lines under '## Changelog' section`
+      `CHANGELOG_TEXT=$(echo "$PR_BODY" | awk '/## Changelog/{flag=1;next} /^## /{flag=0} flag')`
+      `# Fallback if section not found (should be enforced to exist)`
+      `if [ -z "$CHANGELOG_TEXT" ]; then`
+        `CHANGELOG_TEXT="*No changelog details provided.*"`
+      `fi`
+      `# Optionally, append linked issue's planned change if available`
+      `%%% optional issue fetching logic could be inserted here %%%`
+      `echo "RELEASE_NOTES=$CHANGELOG_TEXT" >> $GITHUB_OUTPUT`
 
-      `- name: Update CHANGELOG.md`
-        `run: |`
-          `NEW_VER="${{ steps.version.outputs.NEW_VERSION }}"`
-          `NOTES="${{ steps.changelog.outputs.RELEASE_NOTES }}"`
-          `DATE=$(date -u +'%Y-%m-%d')`
-          `# Compose new changelog entry`
-          `printf '## [%s] - %s\n%s\n\n' "v$NEW_VER" "$DATE" "$NOTES" > new_changes.txt`
-          `# Prepend to CHANGELOG.md (or create if not exist)`
-          `if [ -f CHANGELOG.md ]; then`
-            `cat CHANGELOG.md >> new_changes.txt`
-          `fi`
-          `mv new_changes.txt CHANGELOG.md`
-          `git config user.name "github-actions"`
-          `git config user.email "github-actions@users.noreply.github.com"`
-          `git add CHANGELOG.md`
-          `git commit -m "chore: update changelog for v$NEW_VER"`
+  `- name: Update CHANGELOG.md`
+    `run: |`
+      `NEW_VER="${{ steps.version.outputs.NEW_VERSION }}"`
+      `NOTES="${{ steps.changelog.outputs.RELEASE_NOTES }}"`
+      `DATE=$(date -u +'%Y-%m-%d')`
+      `# Compose new changelog entry`
+      `printf '## [%s] - %s\n%s\n\n' "v$NEW_VER" "$DATE" "$NOTES" > new_changes.txt`
+      `# Prepend to CHANGELOG.md (or create if not exist)`
+      `if [ -f CHANGELOG.md ]; then`
+        `cat CHANGELOG.md >> new_changes.txt`
+      `fi`
+      `mv new_changes.txt CHANGELOG.md`
+      `git config user.name "github-actions"`
+      `git config user.email "github-actions@users.noreply.github.com"`
+      `git add CHANGELOG.md`
+      `git commit -m "chore: update changelog for v$NEW_VER"`
 
-      `- name: Create Git tag and GitHub Release`
-        `env:`
-          `NEW_VER: ${{ steps.version.outputs.NEW_VERSION }}`
-          `RELEASE_NOTES: ${{ steps.changelog.outputs.RELEASE_NOTES }}`
-        `run: |`
-          `git tag -a "v$NEW_VER" -m "Release v$NEW_VER"`
-          `git push origin "refs/tags/v$NEW_VER"`
-          `# Create GitHub Release`
-          `curl -s -X POST -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \`
-            `-H "Content-Type: application/json" \`
-            `-d @- https://api.github.com/repos/${{ github.repository }}/releases <<EOF`
-          `{`
-            `"tag_name": "v$NEW_VER",`
-            `"name": "v$NEW_VER",`
-            `"body": "$RELEASE_NOTES",`
-            `"draft": false,`
-            `"prerelease": false`
-          `}`
-          `EOF`
+  `- name: Create Git tag and GitHub Release`
+    `env:`
+      `NEW_VER: ${{ steps.version.outputs.NEW_VERSION }}`
+      `RELEASE_NOTES: ${{ steps.changelog.outputs.RELEASE_NOTES }}`
+    `run: |`
+      `git tag -a "v$NEW_VER" -m "Release v$NEW_VER"`
+      `git push origin "refs/tags/v$NEW_VER"`
+      `# Create GitHub Release`
+      `curl -s -X POST -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \`
+        `-H "Content-Type: application/json" \`
+        `-d @- https://api.github.com/repos/${{ github.repository }}/releases <<EOF`
+      `{`
+        `"tag_name": "v$NEW_VER",`
+        `"name": "v$NEW_VER",`
+        `"body": "$RELEASE_NOTES",`
+        `"draft": false,`
+        `"prerelease": false`
+      `}`
+      `EOF`
+```
 
 Let’s break down what this workflow does:
 
@@ -279,14 +281,16 @@ Each step will fail if the condition is not met. The first ensures one `release:
 
 **Changelog Section Check:** To enforce the presence of the `## Changelog` section in the PR description, you can use a small script. For example, with the **github-script** action:
 
-     `- uses: actions/github-script@v6`
-        `id: check-changelog`
-        `with:`
-          `script: |`
-            `const body = github.context.payload.pull_request.body || "";`
-            `if (!body.match(/## Changelog/i)) {`
-              `core.setFailed("Please include a '## Changelog' section in the PR description.");`
-            `}`
+```
+ `- uses: actions/github-script@v6`
+    `id: check-changelog`
+    `with:`
+      `script: |`
+        `const body = github.context.payload.pull_request.body || "";`
+        `if (!body.match(/## Changelog/i)) {`
+          `core.setFailed("Please include a '## Changelog' section in the PR description.");`
+        `}`
+```
 
 This will cause the workflow to fail if "\#\# Changelog" is not found (case-insensitive). You might refine the regex to ensure there's content after it. This complements the template – if someone deletes the section or forgets to fill it, CI will remind them.
 

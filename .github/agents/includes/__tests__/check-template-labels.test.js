@@ -207,7 +207,7 @@ assignees: ''
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -272,7 +272,7 @@ labels: ["type:bug", "area:core"]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -304,7 +304,7 @@ labels: type:documentation, area:docs
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -336,7 +336,7 @@ about: Generic issue template
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -370,7 +370,7 @@ labels: priority:high
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -401,7 +401,7 @@ labels: [type:bug, area:core/api, status:needs-review]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -433,7 +433,7 @@ labels: [type:bug, , , priority:high]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -566,7 +566,7 @@ labels: [  type:bug  ,  priority:high  ]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -599,7 +599,7 @@ labels: [${longLabel}]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -629,7 +629,7 @@ labels: [type:🐛, area:文档]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -660,7 +660,7 @@ labels: ['type:bug', "priority:high"]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -691,7 +691,7 @@ label: type:bug
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -742,7 +742,7 @@ A clear and concise description of what the bug is.`;
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });
@@ -781,7 +781,7 @@ labels: [type:bug, security:critical, urgent]
         if (found) {
           found
             .split(",")
-            .map((l) => l.replace(/['"[]]/g, "").trim())
+            .map((l) => l.replace(/['"[\]]/gu, "").trim())
             .forEach((l) => {
               if (l) labels.add(l);
             });

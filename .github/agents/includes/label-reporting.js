@@ -29,8 +29,6 @@ function buildLabelingReport(data = {}) {
   return report;
 }
 
-module.exports = { buildLabelingReport };
-
 /**
  * Build a markdown report for label standardization actions.
  */

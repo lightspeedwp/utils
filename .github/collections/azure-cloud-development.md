@@ -29,4 +29,4 @@ Comprehensive Azure cloud development tools including Infrastructure as Code, se
 
 ---
 
-_This collection includes 18 curated items for **Azure & Cloud Development**._
+*This collection includes 18 curated items for **Azure & Cloud Development**.*

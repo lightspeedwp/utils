@@ -19,26 +19,26 @@
 function suggestLabelsFromContent(item, aliasMap) {
   const heuristics = {
     "type:bug": [
-      /\b(bug|error|issue|broken|fail|crash|exception|not working|fix)\b/i,
+      /\b(bug|error|issue|broken|fail|crash|exception|not working|fix)/i,
     ],
     "type:feature": [
-      /\b(feature|enhancement|improvement|add|new|request|proposal|suggestion|create|implement|build|develop)\b/i,
+      /\b(feature|enhancement|improvement|add|new|request|proposal|suggestion|create|implement|build|develop)/i,
     ],
     "type:documentation": [
-      /\b(documentation|docs|readme|guide|tutorial|document|explain|clarify|describe)\b/i,
+      /\b(documentation|docs|readme|guide|tutorial|document|explain|clarify|describe)/i,
     ],
     "type:refactor": [
-      /\b(refactor|restructure|reorganize|cleanup|optimize|improve|simplify|modernize)\b/i,
+      /\b(refactor|restructure|reorganize|cleanup|optimize|improve|simplify|modernize)/i,
     ],
     "priority:high": [
-      /\b(urgent|critical|high priority|asap|blocking|production|live|customer|client)\b/i,
+      /\b(urgent|critical|high priority|asap|blocking|production|live|customer|client)/i,
     ],
-    "priority:low": [/\b(low priority|nice to have|minor|cosmetic|polish)\b/i],
+    "priority:low": [/\b(low priority|nice to have|minor|cosmetic|polish)/i],
     "area:security": [
-      /\b(security|vulnerability|exploit|attack|auth|authentication|permission|access|credential|token|password)\b/i,
+      /\b(security|vulnerability|exploit|attack|auth|authentication|permission|access|credential|token|password)/i,
     ],
     "area:performance": [
-      /\b(performance|speed|slow|optimization|bottleneck|memory|cpu|latency|load time)\b/i,
+      /\b(performance|speed|slow|optimization|bottleneck|memory|cpu|latency|load time)/i,
     ],
   };
   const labels = new Set();

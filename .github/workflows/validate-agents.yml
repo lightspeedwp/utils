@@ -4,17 +4,17 @@ on:
   pull_request:
     branches: [develop]
     paths:
-      - '.github/agents/**/*.md'
-      - '.github/agents/**/*.js'
-      - 'schemas/frontmatter.schema.json'
-      - 'package.json'
+      - ".github/agents/**/*.md"
+      - ".github/agents/**/*.js"
+      - "schemas/frontmatter.schema.json"
+      - "package.json"
   push:
     branches: [develop]
     paths:
-      - '.github/agents/**/*.md'
-      - '.github/agents/**/*.js'
-      - 'schemas/frontmatter.schema.json'
-      - 'package.json'
+      - ".github/agents/**/*.md"
+      - ".github/agents/**/*.js"
+      - "schemas/frontmatter.schema.json"
+      - "package.json"
   workflow_dispatch:
 
 permissions:
@@ -31,15 +31,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version: "lts/*"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -60,7 +60,7 @@ jobs:
 
       - name: Comment on PR with validation results
         if: github.event_name == 'pull_request' && success()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -72,7 +72,7 @@ jobs:
 
       - name: Comment on PR with validation failure
         if: github.event_name == 'pull_request' && failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             github.rest.issues.createComment({
@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check for required agent files
         run: |
@@ -165,13 +165,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
-          cache: 'npm'
+          node-version: "lts/*"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -185,7 +185,8 @@ jobs:
   summary:
     name: Validation Summary
     runs-on: ubuntu-latest
-    needs: [validate-agent-frontmatter, validate-agent-files, test-validation-script]
+    needs:
+      [validate-agent-frontmatter, validate-agent-files, test-validation-script]
     if: always()
     steps:
       - name: Check results

@@ -4,7 +4,7 @@ This part is about adding an *Edit* feature to our app. Here's a glimpse of what
 
 ![Screenshot of finished edit form modal in WordPress](https://raw.githubusercontent.com/WordPress/gutenberg/HEAD/docs/how-to-guides/data-basics/media/edit-form/form-finished.png)
 
-### Step 1: Add an *Edit* button
+## Step 1: Add an *Edit* button
 
 We can't have an *Edit* form without an *Edit* button, so let's start by adding one to our `PagesList` component:
 

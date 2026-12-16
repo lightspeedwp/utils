@@ -17,4 +17,4 @@ Security frameworks, accessibility guidelines, performance optimization, and cod
 
 ---
 
-_This collection includes 6 curated items for **Security & Code Quality**._
+*This collection includes 6 curated items for **Security & Code Quality**.*

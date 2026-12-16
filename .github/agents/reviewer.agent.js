@@ -17,8 +17,8 @@
  * ============================================================================
  */
 
-const core = require("@actions/core");
-const github = require("@actions/github");
+import * as core from "@actions/core";
+import * as github from "@actions/github";
 
 /**
  * Main orchestrator for Reviewer Agent.
@@ -78,6 +78,12 @@ async function run(context = github.context) {
 ${blockers.length ? blockers.map((b) => `- ${b}`).join("\n") : "- Ready to proceed pending human review"}
 `;
 
+    const dryRun = (core.getInput("dry-run") || process.env.DRY_RUN) === "true";
+    if (dryRun) {
+      core.info("[DRY RUN] Reviewer summary:\n" + summary);
+      return;
+    }
+
     await octokit.rest.issues.createComment({
       owner: context.repo.owner,
       repo: context.repo.repo,
@@ -90,6 +96,4 @@ ${blockers.length ? blockers.map((b) => `- ${b}`).join("\n") : "- Ready to proce
   }
 }
 
-if (require.main === module) run();
-
-module.exports = { run };
+export { run };

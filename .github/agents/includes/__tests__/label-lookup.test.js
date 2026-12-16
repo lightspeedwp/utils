@@ -371,7 +371,7 @@ describe("label-lookup.js", () => {
 
     test("handles YAML parsing errors", () => {
       const malformedYaml = path.join(__dirname, "malformed.yml");
-      fs.writeFileSync(malformedYaml, "- valid\n  - invalid indentation");
+      fs.writeFileSync(malformedYaml, "key: [unclosed");
 
       try {
         expect(() => {

@@ -1,5 +1,5 @@
 const fs = require("fs");
-const { validateChangelogLinks } = require("../changelogUtils");
+const { validateChangelogLinks } = require("../changelogUtils.cjs");
 
 jest.mock("fs");
 

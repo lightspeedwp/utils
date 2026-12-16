@@ -219,7 +219,7 @@ describe("Workflow Validation Guardrails", () => {
     test("should flag bad Node versions", () => {
       const nodeStep = MOCK_WORKFLOWS.badNodeVersion.jobs.test.steps[0];
       expect(nodeStep.with["node-version"]).toBe("16");
-      expect(nodeStep.with["node-version"]).toBeLessThan(18);
+      expect(Number(nodeStep.with["node-version"])).toBeLessThan(18);
     });
 
     test("should flag missing step names", () => {

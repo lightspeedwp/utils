@@ -4,7 +4,7 @@ In the [previous part](/docs/how-to-guides/data-basics/3-building-an-edit-form.m
 
 ![Screenshot of create page form with text field](https://raw.githubusercontent.com/WordPress/gutenberg/HEAD/docs/how-to-guides/data-basics/media/create-form/create-form-with-text.png)
 
-### Step 1: Add a *Create a new page* button
+## Step 1: Add a *Create a new page* button
 
 Let’s start by building a button to display the *create page* form. It’s similar to an *Edit* button we have built in the [part 3](/docs/how-to-guides/data-basics/3-building-an-edit-form.md):
 

@@ -6,7 +6,7 @@ const {
   setTestEnv,
   resetTestEnv,
   expectCommentPosted: _expectCommentPosted,
-} = require("../../tests/test-helpers");
+} = require("../../../tests/test-helpers");
 const { runLabelingAgent } = require("../labeling.agent.js");
 
 describe("Labeling Agent", () => {
@@ -16,10 +16,9 @@ describe("Labeling Agent", () => {
   it("applies default status and priority labels to issues and PRs", async () => {
     const octokit = mockOctokit();
     const context = mockContext(mockPrPayload({ labels: [] }));
-    context.github = octokit;
     context.core = { info: jest.fn() };
 
-    await runLabelingAgent({ context, configs: {}, dryRun: false });
+    await runLabelingAgent({ context, github: octokit, dryRun: false });
 
     expect(octokit.rest.issues.addLabels).toHaveBeenCalled();
   });
@@ -28,16 +27,17 @@ describe("Labeling Agent", () => {
     const octokit = mockOctokit();
     const context = mockContext(
       mockPrPayload({
-        labels: [
-          { name: "status:needs-review" },
-          { name: "status:in-progress" },
-        ],
+        pull_request: {
+          labels: [
+            { name: "status:needs-review" },
+            { name: "status:in-progress" },
+          ],
+        },
       }),
     );
-    context.github = octokit;
     context.core = { info: jest.fn() };
 
-    await runLabelingAgent({ context, configs: {}, dryRun: false });
+    await runLabelingAgent({ context, github: octokit, dryRun: false });
 
     expect(octokit.rest.issues.removeLabel).toHaveBeenCalled();
   });

@@ -8,7 +8,7 @@
 - **fluid**: a viewport-based value (typically `vw`) that grows/shrinks with screen width.
 - **max**: the largest allowed spacing (protects ultra-wide screens).
 
-### **What `vw` is (and why it’s important)**
+## **What `vw` is (and why it’s important)**
 
 - `1vw` \= 1% of the **viewport width**.
 - As the viewport changes, the `vw` portion of `clamp()` scales smoothly—no media queries needed.

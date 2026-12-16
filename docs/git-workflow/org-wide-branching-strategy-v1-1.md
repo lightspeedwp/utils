@@ -8,13 +8,13 @@
 
 [1) High-level rules](#1-high-level-rules)  
 [2) Protect main (and develop if used)](#2-protect-main-and-develop-if-used)  
-[3) Branch naming (drives PR Type & labels)](#3-branch-naming-drives-pr-type--labels)  
+[3) Branch naming (drives PR Type & labels)](#3-branch-naming-drives-pr-type--labels-3-branch-naming-drives-pr-type--labels)  
 [4) Enforce branch names via CI](#4-enforce-branch-names-via-ci)  
 [5) Make prefixes power automation](#5-make-prefixes-power-automation)  
 [6) Merge discipline](#6-merge-discipline)  
-[7) Release & hotfix flow](#7-release--hotfix-flow)  
+[7) Release & hotfix flow](#7-release--hotfix-flow-7-release--hotfix-flow)  
 [8) Quick per-repo checklist](#8-quick-per-repo-checklist)  
-[9) FAQ & guardrails](#9-faq--guardrails)  
+[9) FAQ & guardrails](#9-faq--guardrails-9-faq--guardrails)  
 [Appendix: Getting started](#appendix-getting-started)
 
 ---

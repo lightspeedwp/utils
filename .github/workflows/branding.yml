@@ -30,12 +30,12 @@ jobs:
   front-matter-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: "26"
 
       - name: Validate Front Matter
         run: |
@@ -59,12 +59,12 @@ jobs:
   lint-and-links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: avto-dev/markdown-lint@v1
         with:
-          config: 'markdownlint.config.cjs'
-          args: '**/*.md'
+          config: "markdownlint.config.cjs"
+          args: "**/*.md"
 
       - name: Check Links
         uses: lycheeverse/lychee-action@v2
@@ -76,12 +76,12 @@ jobs:
     needs: [front-matter-validate, lint-and-links]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: "26"
 
       - name: Run Branding Agent
         run: |
@@ -102,15 +102,15 @@ jobs:
     if: ${{ (success() || failure()) && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
           fetch-depth: 2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: "26"
 
       - name: Fetch latest changes
         run: |

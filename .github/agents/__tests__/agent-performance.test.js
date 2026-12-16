@@ -24,7 +24,7 @@ const {
   resetTestEnv,
   mockPrPayload: _mockPrPayload,
   expectCommentPosted: _expectCommentPosted,
-} = require("../../tests/test-helpers");
+} = require("../../../tests/test-helpers");
 
 describe("Agent Performance Benchmarks", () => {
   const PERFORMANCE_TIMEOUT = 30000; // 30 seconds max per agent
@@ -194,7 +194,8 @@ describe("Agent Performance Benchmarks", () => {
       }
 
       // Performance should scale reasonably (not exponentially)
-      const timeRatio = timings[timings.length - 1] / timings[0];
+      // Guard against a 0 ms first timing (timer resolution) making the ratio Infinity.
+      const timeRatio = timings[timings.length - 1] / Math.max(timings[0], 1);
       expect(timeRatio).toBeLessThan(fileCounts[fileCounts.length - 1] * 2);
     });
 

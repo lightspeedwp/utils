@@ -26,9 +26,14 @@ function buildLabelAliasMap(labelsData) {
   const aliasMap = {};
   if (!labelsData) return aliasMap;
   labelsData.forEach((label) => {
-    if (label && typeof label === "object" && Array.isArray(label.aliases)) {
+    if (
+      label &&
+      typeof label === "object" &&
+      label.name &&
+      Array.isArray(label.aliases)
+    ) {
       label.aliases.forEach((alias) => {
-        aliasMap[alias] = label.name;
+        if (alias) aliasMap[alias] = label.name;
       });
     }
   });
@@ -43,7 +48,8 @@ function buildLabelAliasMap(labelsData) {
  * @returns {string|null} Canonical label name or null if not found.
  */
 function findStandardLabel(label, aliasMap, canonicalSet) {
-  if (canonicalSet.has(label)) return label;
+  if (!label) return null;
+  if (canonicalSet && canonicalSet.has(label)) return label;
   if (aliasMap && aliasMap[label]) return aliasMap[label];
   return null;
 }

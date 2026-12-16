@@ -66,6 +66,17 @@ module.exports = {
         "hr",
         "code",
         "pre",
+        // Used by the imported WordPress/Gutenberg reference documentation.
+        "blockquote",
+        "em",
+        "h2",
+        "h4",
+        "h5",
+        "iframe",
+        "li",
+        "p",
+        "strong",
+        "ul",
       ],
     },
     MD041: false,
@@ -102,7 +113,7 @@ module.exports = {
    * Files to ignore (glob patterns)
    */
   ignores: [
-    "node_modules/**",
+    "**/node_modules/**",
     "coverage/**",
     "dist/**",
     "build/**",
@@ -113,11 +124,6 @@ module.exports = {
     "*.draft.md",
     "README.template.md",
   ],
-
-  /**
-   * Fix mode (auto-fix violations where possible)
-   */
-  fix: false,
 
   /**
    * Output formatter

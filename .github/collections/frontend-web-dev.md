@@ -22,4 +22,4 @@ Essential prompts, instructions, and chat modes for modern frontend web developm
 
 ---
 
-_This collection includes 11 curated items for **Frontend Web Development**._
+*This collection includes 11 curated items for **Frontend Web Development**.*

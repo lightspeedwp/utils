@@ -36,7 +36,7 @@ Use this for actual implementation and PRs.
 
 ### File rules
 
-- Filenames mirror slug: lsx-design/<slug> → file <optional-prefix>-<slug>.php
+- Filenames mirror slug: lsx-design/`<slug>` → file `<optional-prefix>`-`<slug>`.php
 - One pattern per file. Keep patterns small and composable.
 - Note: WordPress auto-registers PHP files in /patterns/ regardless of subfolders.
 
@@ -327,7 +327,7 @@ add_action( 'init', function() {
 
 ### Pattern slugs
 
-- Format: lsx-design/<area>-<purpose>-<variant>
+- Format: lsx-design/`<area>`-`<purpose>`-`<variant>`
   - area: hero, post, header, footer, menu, cta, author, query, loop, template
   - purpose: page, post, grid, card, primary, minimal
   - variant: compact, wide, alt, stacked

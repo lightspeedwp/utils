@@ -46,12 +46,12 @@ Automate discovery, creation, merging, updating, and linting of all README.md fi
 ## Inputs/Outputs
 
 - **Input:** Target folder or file, operation mode (merge, overwrite, dry-run)
-- **Output:** Updated README.md and README.<filename>.md files
+- **Output:** Updated README.md and README.`<filename>`.md files
 
 ## Actions
 
 - Find all README files and backup before changes
-- Generate new README.md for folders and README.<filename>.md for files
+- Generate new README.md for folders and README.`<filename>`.md for files
 - Merge or overwrite intelligently; always lint after update
 - Support backup, dry-run, profile, and summary
 

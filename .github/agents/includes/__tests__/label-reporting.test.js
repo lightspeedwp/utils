@@ -1,4 +1,4 @@
-const { buildLabelingReport } = require("../label-reporting");
+const { buildLabelingReport } = require("../build-labeling-report");
 
 // TODO: This test suite may fail due to polluted global state from label-sync.test.js
 // Fix label-sync global mock cleanup first (see TODO in label-sync.test.js), then re-validate

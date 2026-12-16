@@ -7,7 +7,7 @@
 [Pull Request Changelog Content](#pull-request-changelog-content)  
 [Semantic Versioning with Labels](#semantic-versioning-with-labels)  
 [Automated Release Workflow on Merge](#automated-release-workflow-on-merge)  
-[Label Enforcement & PR Validation](#label-enforcement-&-pr-validation)  
+[Label Enforcement & PR Validation](#label-enforcement--pr-validation-label-enforcement--pr-validation)  
 [Maintaining Consistent Labels](#maintaining-consistent-labels)  
 [Putting It Together (Client Delivery)](#putting-it-together-client-delivery)  
 [Example Configuration Files](#example-configuration-files)  

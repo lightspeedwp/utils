@@ -164,6 +164,13 @@ function findJsonFiles() {
       "**/reports/**",
       "**/.git/**",
     ],
+  }).filter((file) => {
+    // A directory can be named "*.json" (e.g. docs/wordpress/block-themes/theme.json/).
+    try {
+      return fs.statSync(file).isFile();
+    } catch {
+      return false;
+    }
   });
 
   log.info(`Found ${files.length} JSON file(s)`);

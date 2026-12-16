@@ -892,15 +892,20 @@ describe("label-sync", () => {
       mockOctokit.rest.search.issuesAndPullRequests.mockRejectedValue(
         new Error("Critical system error"),
       );
-      await expect(
-        standardizeLabelsOnRepo(
-          mockOctokit,
-          "owner",
-          "repo",
-          aliasMap,
-          canonicalSet,
-        ),
-      ).rejects.toThrow("Failed to standardize labels: Critical system error");
+      const report = await standardizeLabelsOnRepo(
+        mockOctokit,
+        "owner",
+        "repo",
+        aliasMap,
+        canonicalSet,
+      );
+
+      expect(report.errors).toEqual([
+        {
+          label: "old-bug",
+          error: "Failed to search for label: Critical system error",
+        },
+      ]);
     });
 
     test("should handle network timeouts gracefully", async () => {

@@ -67,7 +67,7 @@ describe("yaml-validator.js", () => {
       const schema = { type: "array", items: { type: "string" } };
       expect(validateSchema(["a", "b"], schema)).toEqual([]);
       expect(validateSchema("not-array", schema)).toContainEqual(
-        expect.stringContaining("Expected array"),
+        expect.stringContaining("Expected type 'array'"),
       );
     });
 
@@ -194,7 +194,7 @@ describe("yaml-validator.js", () => {
 
       expect(result.valid).toBe(false);
       expect(result.errors).toContainEqual(
-        expect.stringContaining("doesn't match pattern"),
+        expect.stringContaining("doesn't match any allowed schema"),
       );
     });
 

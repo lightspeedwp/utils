@@ -17,8 +17,8 @@
  * ============================================================================
  */
 
-const actionsCore = require("@actions/core");
-const actionsGithub = require("@actions/github");
+import * as actionsCore from "@actions/core";
+import * as actionsGithub from "@actions/github";
 
 /**
  * Main orchestrator for Planner Agent.
@@ -76,8 +76,4 @@ ${checklist.join("\n")}
   }
 }
 
-if (require.main === module) {
-  run();
-}
-
-module.exports = { run };
+export { run };
