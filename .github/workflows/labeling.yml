@@ -14,12 +14,11 @@ on:
                 ready_for_review,
                 labeled,
                 unlabeled,
-                transferred,
             ]
     issues:
         types: [opened, edited, reopened, labeled, unlabeled, transferred]
     discussion:
-        types: [created, edited, answered, reopened]
+        types: [created, edited, answered]
     workflow_dispatch:
         inputs:
             dry_run:

@@ -1,4 +1,5 @@
 ---
+name: "header-footer"
 file_type: "agent"
 title: "Header & Footer Agent"
 description: "Automates insertion, update, and randomisation of headers and footers in documentation files, using schema-driven config."

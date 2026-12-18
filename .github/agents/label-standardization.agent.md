@@ -1,4 +1,5 @@
 ---
+name: "label-standardization"
 file_type: "agent"
 title: "Label Standardization Agent Spec"
 description: "Normalises label names and, in future, migrates legacy/alias labels to the canonical set, removes duplicates and enforces one-hot label families before the unified labeling pass."

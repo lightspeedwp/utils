@@ -1,4 +1,5 @@
 ---
+name: "block-theme-development"
 file_type: "agent"
 title: "Block Theme Development Index"
 description: "Index of all agents related to WordPress Block Theme development, including FSE themes, theme.json configuration, and block patterns."

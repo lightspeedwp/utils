@@ -182,6 +182,62 @@ All prompt files in this directory:
 
 ---
 
+### 📦 Additional Prompts
+
+- **[a11y-audit.prompt.md](./a11y-audit.prompt.md)** - Prompt: Accessibility Audit (Pattern/Component)
+- **[a11y-review.prompt.md](./a11y-review.prompt.md)** - Prompt — Accessibility Review
+- **[accessibility-audit.prompt.md](./accessibility-audit.prompt.md)** - Perform comprehensive accessibility audit for WordPress websites, themes, and plugins using WCAG 2.1 AA standards
+- **[add-theme-json-token.prompt.md](./add-theme-json-token.prompt.md)** - Add a brand accent colour + large font size to `theme.json`.
+- **[agent-task-markdown-linting.prompt.md](./agent-task-markdown-linting.prompt.md)** - Repeatable agent task for setting up markdownlint-cli2 with GitHub rules
+- **[agents.prompt.md](./agents.prompt.md)** - .github/prompts/agents.prompt.md
+- **[bugfix-risk.prompt.md](./bugfix-risk.prompt.md)** - Prompt: Bugfix Risk Analysis
+- **[changelog-lines.prompt.md](./changelog-lines.prompt.md)** - Prompt: Changelog Lines (readme.txt)
+- **[changelog.prompt.md](./changelog.prompt.md)** - Prompt: Changelog Entry
+- **[chatmode-markdown-linting.prompt.md](./chatmode-markdown-linting.prompt.md)** - LLM assistant for Markdown linting using markdownlint and GitHub rules
+- **[ci-workflow.prompt.md](./ci-workflow.prompt.md)** - Write a **CI workflow** (GitHub Actions): checkout, setup-node LTS, cache, `npm ci`, `npm run lint`, `npm run build`. On main: zip artifact.
+- **[configure-theme-json.prompt.md](./configure-theme-json.prompt.md)** - Configure theme.json with design tokens, typography scales, color palettes, and global styles for WordPress block themes
+- **[create-agentsmd.prompt.md](./create-agentsmd.prompt.md)** - Prompt for generating an AGENTS.md file for a repository
+- **[create-block-pattern.prompt.md](./create-block-pattern.prompt.md)** - Create Block Pattern
+- **[create-block-patterns.prompt.md](./create-block-patterns.prompt.md)** - Create accessible, semantic block patterns with proper HTML structure, ARIA attributes, and theme.json integration
+- **[create-gutenberg-block.prompt.md](./create-gutenberg-block.prompt.md)** - Scaffold a complete Gutenberg block with block.json, React components, PHP registration, and styles
+- **[create-pattern.prompt.md](./create-pattern.prompt.md)** - Create a **pricing grid** block pattern (3 columns).
+- **[docs-from-comments.prompt.md](./docs-from-comments.prompt.md)** - Prompt: Convert Comments to Docs
+- **[docs-writeup.prompt.md](./docs-writeup.prompt.md)** - Prompt — Docs Write-up
+- **[generate-block.prompt.md](./generate-block.prompt.md)** - Generate Block
+- **[generate-changelog.prompt.md](./generate-changelog.prompt.md)** - Generate Changelog — Prompt (Aligned to Parser)
+- **[generate-pr-description.prompt.md](./generate-pr-description.prompt.md)** - Generate PR Description
+- **[pattern-authoring.prompt.md](./pattern-authoring.prompt.md)** - Prompt: Block Pattern Authoring
+- **[pattern-scaffold.prompt.md](./pattern-scaffold.prompt.md)** - Scaffold a new block pattern with correct header
+- **[perf-sweep.prompt.md](./perf-sweep.prompt.md)** - Prompt — Performance Sweep
+- **[performance-audit.prompt.md](./performance-audit.prompt.md)** - Audit template/pattern for performance. List potential CLS, blocking assets, oversize images; suggest preload/defer/lazy-load/CSS reduction
+- **[php-render-callback.prompt.md](./php-render-callback.prompt.md)** - Prompt: Secure a PHP Render Callback
+- **[phpunit-test.prompt.md](./phpunit-test.prompt.md)** - Write a **PHPUnit test** for `lsx_sanitise_hex_colour( $v )` (accepts #RRGGBB/#RGB else empty). Include edge cases.
+- **[playwright-e2e.prompt.md](./playwright-e2e.prompt.md)** - Author a **Playwright E2E**: load home template (no console errors), insert a pattern in editor, verify on front-end, run axe smoke (no crit
+- **[pr-description.prompt.md](./pr-description.prompt.md)** - Prompt: PR Description (WP/Woo)
+- **[pr-review.prompt.md](./pr-review.prompt.md)** - Prompt — PR Review (Patterns)
+- **[query-loop-grid.prompt.md](./query-loop-grid.prompt.md)** - Prompt — Query Loop Grid (Block-Type)
+- **[refactor-pattern.prompt.md](./refactor-pattern.prompt.md)** - Prompt — Refactor Pattern
+- **[refactor-plan.prompt.md](./refactor-plan.prompt.md)** - Prompt: Refactor Plan
+- **[refactor-theme-json.prompt.md](./refactor-theme-json.prompt.md)** - Refactor theme.json
+- **[refactor-to-sync-block.prompt.md](./refactor-to-sync-block.prompt.md)** - Prompt: Refactor to a Synchronous Block
+- **[reporting.prompt.md](./reporting.prompt.md)** - Generate structured reports following LightSpeed reporting standards. Creates reports with proper frontmatter, categorisation, and specifica
+- **[review-performance.prompt.md](./review-performance.prompt.md)** - Performance Review
+- **[scaffold-block-theme.prompt.md](./scaffold-block-theme.prompt.md)** - Scaffold a **WordPress Block Theme** with our conventions.
+- **[scaffold-hero.prompt.md](./scaffold-hero.prompt.md)** - Prompt — Scaffold Hero Section Pattern
+- **[security-audit-rest-api.prompt.md](./security-audit-rest-api.prompt.md)** - WordPress REST API Security Audit Prompt
+- **[shell-script-modularization-best-practices.prompt.md](./shell-script-modularization-best-practices.prompt.md)** - Best practices for modular shell script development
+- **[starter-page.prompt.md](./starter-page.prompt.md)** - Prompt — Starter Page Pattern
+- **[template-scaffold.prompt.md](./template-scaffold.prompt.md)** - Scaffold a new template with proper block structure
+- **[unit-e2e-tests.prompt.md](./unit-e2e-tests.prompt.md)** - Prompt — E2E Tests (Playwright)
+- **[unit-tests-js.prompt.md](./unit-tests-js.prompt.md)** - Prompt: Unit Tests (JS/TS)
+- **[unit-tests-php.prompt.md](./unit-tests-php.prompt.md)** - Prompt: Unit Tests (PHP)
+- **[update-markdown-file-index.prompt.md](./update-markdown-file-index.prompt.md)** - Update a markdown file section with an index/table of files from a specified folder.
+- **[update-pattern-for-a11y.prompt.md](./update-pattern-for-a11y.prompt.md)** - Improve Pattern Accessibility
+- **[wordpress-hooks.prompt.md](./wordpress-hooks.prompt.md)** - WordPress Hooks Prompt
+- **[write-e2e-tests.prompt.md](./write-e2e-tests.prompt.md)** - Prompt: Write Playwright E2E tests
+- **[write-phpunit-tests.prompt.md](./write-phpunit-tests.prompt.md)** - Write PHPUnit Tests
+- **[write-playwright-tests.prompt.md](./write-playwright-tests.prompt.md)** - Write Playwright Tests
+
 ## 💡 How to Use
 
 1. **Copy Content** - Copy the content of the relevant prompt

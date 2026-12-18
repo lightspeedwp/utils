@@ -1,11 +1,11 @@
-name: "Code & Contribution Help"
-description: "Ask for help with contributing, PRs, or setting up development."
+name: 'Code & Contribution Help'
+description: 'Ask for help with contributing, PRs, or setting up development.'
 labels:
-  - discussion:contribution
+    - discussion:contribution
 template: |
-  ## 🛠️ Contributor Help
+    ## 🛠️ Contributor Help
 
-  - **What are you trying to do?**
-  - **Which repo or product?**
-  - **Where are you stuck?**
-  - **Link to your fork, PR, or code (if public):**
+    - **What are you trying to do?**
+    - **Which repo or product?**
+    - **Where are you stuck?**
+    - **Link to your fork, PR, or code (if public):**

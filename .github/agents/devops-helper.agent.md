@@ -1,4 +1,5 @@
 ---
+name: "devops-helper"
 file_type: "agent"
 id: ls-devops-helper
 title: DevOps Helper

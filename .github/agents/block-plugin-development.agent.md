@@ -1,4 +1,5 @@
 ---
+name: "block-plugin-development"
 file_type: "agent"
 title: "Block Plugin Development Index"
 description: "Index of all agents for WordPress Block Plugin development, Gutenberg blocks, and editor extensions."

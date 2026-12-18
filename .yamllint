@@ -1,0 +1,20 @@
+---
+# Yamllint configuration for LightSpeedWP repositories.
+# Mirrors the intent of .yamllint.config.cjs in a format yamllint reads natively.
+extends: default
+
+ignore: |
+  node_modules/
+  vendor/
+  .git/
+  *.min.yml
+  *.min.yaml
+  .github/workflows/archived/
+
+rules:
+  line-length:
+    max: 120
+    level: warning
+  comments-indentation: disable
+  document-start: disable
+  trailing-spaces: disable

@@ -301,7 +301,7 @@ if ( ! defined( 'MY_PLUGIN_API_KEY' ) ) {
 }
 
 // ❌ WRONG - Never hardcode secrets
-define( 'MY_PLUGIN_API_KEY', 'sk_live_abc123xyz789' );
+define( 'MY_PLUGIN_API_KEY', 'sk_live_...' );
 
 // Use .env files for local development
 // Never commit .env to version control

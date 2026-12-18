@@ -1,4 +1,5 @@
 ---
+name: "badges"
 file_type: "agent"
 title: "Badges Agent"
 description: "Automates discovery, update, and management of workflow badges in all README.md files."
