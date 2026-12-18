@@ -211,8 +211,8 @@ async function formatFiles(files) {
 
     const filesArg = files.map((f) => `"${f}"`).join(' ');
     const cmd = config.readOnly
-        ? `npx prettier --check --no-config ${filesArg}`
-        : `npx prettier --write --no-config ${filesArg}`;
+        ? `npx prettier --check ${filesArg}`
+        : `npx prettier --write ${filesArg}`;
 
     try {
         const output = execSync(cmd, { encoding: 'utf8', stdio: 'pipe' });
