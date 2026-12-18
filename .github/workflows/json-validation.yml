@@ -112,8 +112,8 @@ jobs:
                 validation:
                     - name: 'Frontmatter Schema'
                       glob: '.github/automation/front-matter.schema.json'
-                      schema: 'https://json-schema.org/draft/2020-12/schema'
-                      spec: 'draft2020'
+                      schema: 'https://json-schema.org/draft-07/schema'
+                      spec: 'draft7'
                     - name: 'CodeRabbit Overrides'
                       glob: 'schemas/coderabbit-overrides.v2.json'
                       schema: 'https://json-schema.org/draft-07/schema'
