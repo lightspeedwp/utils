@@ -1,17 +1,9 @@
 ---
 description: "WordPress Accessibility Expert - WCAG compliance, inclusive design, and accessibility testing for Tour Operator plugin"
 model: "gpt-4"
-tools:
-  [
-    "codebase",
-    "editFiles",
-    "runCommands",
-    "runTasks",
-    "problems",
-    "search",
-    "usages",
-    "runTests",
-  ]
+tools: [ "codebase", "editFiles", "runCommands", "runTasks", "problems", "search", "usages", "runTests" ]
+file_type: agent
+title: Tour Operator Accessibility Expert
 ---
 
 # Tour Operator Accessibility Expert

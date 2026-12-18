@@ -6,9 +6,13 @@ labels:
   - type:feature
   - status:needs-triage
 references:
-  - "../ISSUE_LABELS.md"
-  - "../ISSUE_TYPES.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../ISSUE_TYPES.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Feature Request Saved Replies

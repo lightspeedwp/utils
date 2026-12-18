@@ -2,7 +2,9 @@
 name: "Chore PR"
 about: "Repo hygiene: configs, scripts, formatting — no behaviour change"
 title: "chore: {scope}"
-labels: ["type:chore", "status:needs-review", "priority:normal"]
+labels: [ "type:chore", "status:needs-review", "priority:normal" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Chore Pull Request

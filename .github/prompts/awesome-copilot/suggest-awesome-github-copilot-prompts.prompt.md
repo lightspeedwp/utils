@@ -1,21 +1,9 @@
 ---
 mode: "agent"
 description: "Suggest relevant GitHub Copilot prompt files from the awesome-copilot repository based on current repository context and chat history, avoiding duplicates with existing prompts in this repository."
-tools:
-  [
-    "edit",
-    "search",
-    "runCommands",
-    "runTasks",
-    "think",
-    "changes",
-    "testFailure",
-    "openSimpleBrowser",
-    "fetch",
-    "githubRepo",
-    "todos",
-    "search",
-  ]
+tools: [ "edit", "search", "runCommands", "runTasks", "think", "changes", "testFailure", "openSimpleBrowser", "fetch", "githubRepo", "todos", "search" ]
+file_type: prompt
+title: Suggest Awesome GitHub Copilot Prompts
 ---
 
 # Suggest Awesome GitHub Copilot Prompts

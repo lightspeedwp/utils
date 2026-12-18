@@ -4,6 +4,7 @@ description: "Message for closing an issue due to inactivity."
 category: "Issue"
 labels:
   - status:closed
+file_type: saved-reply
 ---
 
 # Inactive Issue Saved Reply

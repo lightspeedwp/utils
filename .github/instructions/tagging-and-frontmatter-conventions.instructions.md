@@ -1,6 +1,8 @@
 ---
 description: "LightSpeedWP unified frontmatter conventions combining awesome-copilot tagging with governance requirements for all .github assets"
 applyTo: "**/*.md"
+file_type: instructions
+title: LightSpeedWP Unified Frontmatter Conventions
 ---
 
 # LightSpeedWP Unified Frontmatter Conventions

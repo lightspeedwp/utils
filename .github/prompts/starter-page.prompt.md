@@ -1,3 +1,8 @@
+---
+title: Prompt — Starter Page Pattern
+description: "Create a starter page pattern:"
+file_type: prompt
+---
 # Prompt — Starter Page Pattern
 
 Create a starter page pattern:

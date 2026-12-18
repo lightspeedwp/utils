@@ -1,3 +1,8 @@
+---
+title: "Prompt: Write Playwright tests for a block"
+description: "Given: block slug <namespace>/<slug>"
+file_type: prompt
+---
 # Prompt: Write Playwright tests for a block
 
 Given: block slug `<namespace>/<slug>`

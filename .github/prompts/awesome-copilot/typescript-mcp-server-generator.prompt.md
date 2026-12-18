@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Generate a complete MCP server project in TypeScript with tools, resources, and proper configuration"
+file_type: prompt
+title: Generate TypeScript MCP Server
 ---
 
 # Generate TypeScript MCP Server

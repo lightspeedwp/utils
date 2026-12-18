@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:ready
 references:
-  - "../../BRANCHING_STRATEGY.md"
-  - "../../AUTOMATION_GOVERNANCE.md"
+  - path: ../../BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Merge Discipline Saved Replies

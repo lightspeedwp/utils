@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Python coding conventions and guidelines"
 applyTo: "**/*.py"
+title: Python Coding Conventions
 ---
 
 # Python Coding Conventions

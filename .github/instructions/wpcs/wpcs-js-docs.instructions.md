@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"]
+applyTo: [ "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs" ]
 description: "Enforce WordPress JavaScript inline documentation (JSDoc)."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: WordPress JavaScript Documentation Standards
 ---
 
 # WordPress JavaScript Documentation Standards

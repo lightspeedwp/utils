@@ -6,8 +6,9 @@ last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Spec for the Planner Agent."
-tags: ["lightspeed","planner","agents"]
+tags: [ "lightspeed", "planner", "agents" ]
 type: "agent"
+file_type: agent
 ---
 
 # Role

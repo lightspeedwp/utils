@@ -6,7 +6,7 @@ date_modified: "2024-12-16"
 modified_by: "LightSpeed-Agent"
 author: "LightSpeed"
 maintainer: "LightSpeed Team"
-domain: "configuration"
+domain: "generic"
 stability: "stable"
 description: "YAML frontmatter implementation guide aligned with unified schema for GitHub templates and AI files"
 tags:
@@ -25,6 +25,7 @@ references:
     description: "Comprehensive YAML configuration guide"
   - path: "../.github/instructions/tagging-and-frontmatter-conventions.instructions.md"
     description: "Tagging and frontmatter conventions"
+title: YAML Frontmatter Implementation Guide
 ---
 
 # YAML Frontmatter Implementation Guide

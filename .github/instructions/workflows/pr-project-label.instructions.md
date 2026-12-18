@@ -3,12 +3,14 @@ file_type: "instructions"
 title: "Workflow: PR Project Board Labeler"
 description: "Apply project-specific labels to PRs using configuration."
 version: "v1.0"
-apply_to: ".github/workflows/pr-project-label.yml, labeling agent"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "./workflows.instructions.md"
-  - "../agents/labeling.agent.js"
+  - path: ./workflows.instructions.md
+    description: Referenced file
+  - path: ../agents/labeling.agent.js
+    description: Referenced file
+applyTo: .github/workflows/pr-project-label.yml, labeling agent
 ---
 
 # Mission

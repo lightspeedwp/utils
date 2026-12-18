@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "Use Connectors (MCP add-ons) — Instructions"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Instructions for Use Connectors (MCP add-ons)."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "prompt"
 ---
 

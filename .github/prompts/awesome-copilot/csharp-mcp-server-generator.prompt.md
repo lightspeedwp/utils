@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Generate a complete MCP server project in C# with tools, prompts, and proper configuration"
+file_type: prompt
+title: Generate C# MCP Server
 ---
 
 # Generate C# MCP Server

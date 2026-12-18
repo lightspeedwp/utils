@@ -1,11 +1,10 @@
 ---
-file_type: "documentation"
 title: "Create Image Instructions (Merged)"
 description: "Comprehensive guidelines for generating images using the image generation tool for LightSpeed projects."
 last_updated: "2025-10-17"
 version: "v1.1"
-owners: ["LightSpeed Engineering", "Ash Shaw"]
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+owners: [ "LightSpeed Engineering", "Ash Shaw" ]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "prompt"
 ---
 

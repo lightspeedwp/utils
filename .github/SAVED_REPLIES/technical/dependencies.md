@@ -6,8 +6,11 @@ labels:
   - area:dependencies
   - status:needs-triage
 references:
-  - "../../instructions/dependencies.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../instructions/dependencies.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Dependency Problems Saved Reply

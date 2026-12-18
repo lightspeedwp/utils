@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["codebase", "edit/editFiles", "terminalCommand"]
+tools: [ "codebase", "edit/editFiles", "terminalCommand" ]
 description: "Containerize an ASP.NET Core project by creating Dockerfile and .dockerfile files customized for the project."
+file_type: prompt
+title: ASP.NET Core Docker Containerization Prompt
 ---
 
 # ASP.NET Core Docker Containerization Prompt

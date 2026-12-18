@@ -2,6 +2,8 @@
 description: "Draft a JSON Schema from sample data and business rules."
 mode: "ask"
 model: "GPT-4"
+file_type: prompt
+title: author json schema.prompt
 ---
 
 Using provided example JSON objects and rules, draft a comprehensive JSON Schema. Include:

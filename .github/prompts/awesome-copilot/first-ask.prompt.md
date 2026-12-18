@@ -1,5 +1,7 @@
 ---
 description: "Interactive, input-tool powered, task refinement workflow: interrogates scope, deliverables, constraints before carrying out the task; Requires the Joyride extension."
+file_type: prompt
+title: "Act Informed: First understand together with the human, then do"
 ---
 
 # Act Informed: First understand together with the human, then do

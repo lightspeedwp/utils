@@ -2,6 +2,7 @@
 file_type: "agent"
 description: "Expert assistant for PHP MCP server development using the official PHP SDK with attribute-based discovery"
 model: GPT-4.1
+title: PHP MCP Expert
 ---
 
 # PHP MCP Expert

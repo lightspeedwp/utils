@@ -5,7 +5,9 @@ category: "Issue Management"
 labels:
   - status:needs-triage
 references:
-  - "../ISSUE_LABELS.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Area / Component Routing Saved Replies

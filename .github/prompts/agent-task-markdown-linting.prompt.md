@@ -2,8 +2,9 @@
 title: "Agent Task: Implement Markdown Linting Workflow"
 description: "Repeatable agent task for setting up markdownlint-cli2 with GitHub rules"
 version: "1.0.0"
-tags: ["agent", "task", "markdown", "linting", "automation"]
+tags: [ "agent", "task", "markdown", "linting", "automation" ]
 author: "LightSpeedWP"
+file_type: prompt
 ---
 
 # Agent Task: Implement Markdown Linting Workflow

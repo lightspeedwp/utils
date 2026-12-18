@@ -5,7 +5,7 @@ version: "v1.0"
 last_updated: "2025-11-18"
 author: "LightSpeedWP"
 maintainer: "LightSpeedWP Team"
-file_type: "instructions-index"
+file_type: "documentation"
 tags:
   - instructions
   - lightspeed

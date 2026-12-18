@@ -2,6 +2,8 @@
 name: rust-mcp-server-generator
 description: "Generate a complete Rust Model Context Protocol server project with tools, prompts, resources, and tests using the official rmcp SDK"
 mode: agent
+file_type: prompt
+title: Rust MCP Server Generator
 ---
 
 # Rust MCP Server Generator

@@ -1,11 +1,11 @@
 ---
-file_type: "tool-config"
+file_type: "documentation"
 title: "PostCSS Configuration"
 description: "CSS processing pipeline configuration for optimization and vendor prefixing"
 version: "v1.0"
 last_updated: "2025-11-20"
 maintainer: "LightSpeed Team"
-tags: ["postcss", "css", "vendor-prefixes", "autoprefixer", "optimization"]
+tags: [ "postcss", "css", "vendor-prefixes", "autoprefixer", "optimization" ]
 ---
 
 # PostCSS Configuration

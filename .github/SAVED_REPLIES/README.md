@@ -3,7 +3,9 @@ description: "Organized saved replies for consistent GitHub interactions across 
 version: "v1.0"
 last_updated: "2025-10-24"
 maintainer: "LightSpeed Engineering"
-tags: ["saved-replies", "communication", "automation", "community"]
+tags: [ "saved-replies", "communication", "automation", "community" ]
+file_type: saved-replies-index
+title: 💬 Saved Replies Directory
 ---
 
 # 💬 Saved Replies Directory

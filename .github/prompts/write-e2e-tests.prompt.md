@@ -1,3 +1,8 @@
+---
+title: "Prompt: Write Playwright E2E tests"
+description: "Create Playwright tests to:"
+file_type: prompt
+---
 # Prompt: Write Playwright E2E tests
 
 Create Playwright tests to:

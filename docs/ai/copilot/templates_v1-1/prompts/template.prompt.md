@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "Template: Prompt (single)"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Generic prompt template referencing instructions."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "prompt"
 ---
 

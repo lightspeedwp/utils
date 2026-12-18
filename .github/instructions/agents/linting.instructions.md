@@ -1,12 +1,12 @@
 ---
-file_type: "instructions"
 title: "Linting Agent Instructions"
 description: "Instructions for Linting Agent: Enforces code quality and linting standards."
 version: "v1.0"
 last_updated: "2025-10-23"
-owners: ["lightspeedwp/maintainers"]
-tags: ["agents", "linting", "instructions", "quality", "eslint", "shellcheck", "prettier"]
+owners: [ "lightspeedwp/maintainers" ]
+tags: [ "agents", "linting", "instructions", "quality", "eslint", "shellcheck", "prettier" ]
 file_type: "instructions"
+applyTo: .github/agents/**
 ---
 
 # Linting Agent Instructions

@@ -4,17 +4,23 @@ title: "Copilot Instructions"
 description: "Comprehensive guide for creating and managing Copilot agents, prompts, instructions, and automation."
 version: "v3.0"
 last_updated: "2025-12-02"
-owners: ["LightSpeedWP Engineering"]
-tags: ["copilot", "instructions", "agents", "prompt", "automation", "ai"]
+owners: [ "LightSpeedWP Engineering" ]
+tags: [ "copilot", "instructions", "agents", "prompt", "automation", "ai" ]
 status: "active"
 applyTo: "**/*"
 references:
-  - "../custom-instructions.md"
-  - "../coding-standards.instructions.md"
-  - "./frontmatter.instructions.md"
-  - "../COPILOT_TEMPLATE/"
-  - "../agents/agent.md"
-  - "../prompts/prompts.md"
+  - path: ../custom-instructions.md
+    description: Referenced file
+  - path: ../coding-standards.instructions.md
+    description: Referenced file
+  - path: ./frontmatter.instructions.md
+    description: Referenced file
+  - path: ../COPILOT_TEMPLATE/
+    description: Referenced file
+  - path: ../agents/agent.md
+    description: Referenced file
+  - path: ../prompts/prompts.md
+    description: Referenced file
 ---
 
 # Copilot Instructions

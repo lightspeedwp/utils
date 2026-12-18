@@ -6,10 +6,10 @@ version: "v2.0"
 last_updated: "2025-11-27"
 author: "LightSpeedWP"
 maintainer: "Ash Shaw"
-owners: ["lightspeedwp/maintainers"]
-applyTo: ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx"]
-tags: ["javascript", "react", "blocks", "plugin", "coding-standards"]
-domain: "block-plugin"
+owners: [ "lightspeedwp/maintainers" ]
+applyTo: [ "**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx" ]
+tags: [ "javascript", "react", "blocks", "plugin", "coding-standards" ]
+domain: "generic"
 stability: "stable"
 references:
   - path: ".github/instructions/block-plugin-development.instructions.md"

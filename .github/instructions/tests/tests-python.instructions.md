@@ -3,12 +3,14 @@ file_type: "instructions"
 title: "Python Test Instructions"
 description: "How to set up and write tests for Python projects at LightSpeed."
 version: "1.0.0"
-apply_to: "Python projects"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "../tests.instructions.md"
-  - "https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot"
+  - path: ../tests.instructions.md
+    description: Referenced file
+  - path: https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot
+    description: Referenced file
+applyTo: Python projects
 ---
 
 # Python Test Instructions

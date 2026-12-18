@@ -1,3 +1,9 @@
+---
+title: Code Review Instructions
+description: Catch defects early, improve maintainability, and uphold accessibility and security standards.
+applyTo: "**"
+file_type: instructions
+---
 # Code Review Instructions
 
 ## Goals

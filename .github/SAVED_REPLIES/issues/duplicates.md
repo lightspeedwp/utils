@@ -5,8 +5,11 @@ category: "Issue Management"
 labels:
   - status:duplicate
 references:
-  - "../ISSUE_LABELS.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Duplicate Issue Saved Replies

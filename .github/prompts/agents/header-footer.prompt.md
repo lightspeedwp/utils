@@ -2,6 +2,7 @@
 file_type: "prompt"
 description: "Prompt for Copilot/AI to generate or update headers and footers in documentation files."
 applyTo: "**/*"
+title: 🏷️ Header & Footer Prompt
 ---
 
 # 🏷️ Header & Footer Prompt

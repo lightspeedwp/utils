@@ -2,6 +2,8 @@
 name: ".NET Upgrade Analysis Prompts"
 description: "Ready-to-use prompts for comprehensive .NET framework upgrade analysis and execution"
 prompts:
+file_type: prompt
+title: Project Discovery & Assessment
 ---
 
 # Project Discovery & Assessment

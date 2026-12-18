@@ -1,3 +1,8 @@
+---
+title: Generate PR Description
+description: "Summarise:"
+file_type: prompt
+---
 # Generate PR Description
 
 Summarise:

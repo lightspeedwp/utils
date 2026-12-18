@@ -1,3 +1,9 @@
+---
+title: theme.json Validation Instructions
+description: This document provides best practices for validating theme.json files in WordPress block themes.
+applyTo: "**/theme.json"
+file_type: instructions
+---
 # theme.json Validation Instructions
 
 ## Overview

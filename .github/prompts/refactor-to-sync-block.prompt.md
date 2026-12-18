@@ -1,3 +1,8 @@
+---
+title: "Prompt: Refactor to a Synchronous Block"
+description: Given a dynamic pattern or mixed markup, refactor into a static/sync block pattern leveraging block supports and tokens.
+file_type: prompt
+---
 # Prompt: Refactor to a Synchronous Block
 
 Given a dynamic pattern or mixed markup, refactor into a **static/sync block pattern** leveraging block supports and tokens.

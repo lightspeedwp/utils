@@ -1,5 +1,8 @@
 ---
 _Note: This file follows LightSpeedWP governance, frontmatter, naming, and versioning conventions as described in [docs/VERSIONING.md](VERSIONING.md) and [.github/FRONTMATTER-SCHEMA.md](../.github/FRONTMATTER-SCHEMA.md)._
+file_type: documentation
+title: LightSpeed Pull Request (PR) Creation Guide
+description: This guide explains how to create actionable, well-labeled pull requests (PRs) in LightSpeed projects—ensuring automation, traceability, and contributor clarity
 ---
 
 # LightSpeed Pull Request (PR) Creation Guide

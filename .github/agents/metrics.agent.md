@@ -2,7 +2,7 @@
 name: "metrics"
 description: "Automates collection, aggregation, and reporting of repository health metrics including issue/PR activity, response times, and project health indicators. Generates actionable insights and trend analysis."
 target: "github-copilot"
-tools: ["github/*", "read", "search"]
+tools: [ "github/*", "read", "search" ]
 handoffs:
   - label: "Generate Report"
     agent: "report-writer"
@@ -16,7 +16,7 @@ file_type: "agent"
 category: "analytics"
 status: "active"
 visibility: "public"
-tags: ["lightspeed", "metrics", "agents", "analytics", "reporting"]
+tags: [ "lightspeed", "metrics", "agents", "analytics", "reporting" ]
 references:
   - path: ".github/agents/metrics.agent.js"
     description: "Implementation script"
@@ -24,9 +24,10 @@ references:
     description: "GitHub Actions workflow"
   - path: ".github/metrics/"
     description: "Metrics collection and storage"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 metadata:
   guardrails: "Do not expose sensitive data or credentials in metrics. Log all collection runs. Support multi-repository aggregation. Validate data before reporting."
+title: Role
 ---
 
 # Role

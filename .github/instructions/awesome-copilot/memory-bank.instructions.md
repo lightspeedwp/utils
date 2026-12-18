@@ -1,6 +1,8 @@
 ---
 file_type: "instructions"
 applyTo: "**"
+title: Memory Bank
+description: Coding standards, domain knowledge, and preferences that AI should follow.
 ---
 
 Coding standards, domain knowledge, and preferences that AI should follow.

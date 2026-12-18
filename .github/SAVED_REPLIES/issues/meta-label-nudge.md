@@ -6,8 +6,11 @@ labels:
   - meta:needs-changelog
   - meta:triage
 references:
-  - "../ISSUE_LABELS.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Meta/Automation Label Nudge Saved Replies

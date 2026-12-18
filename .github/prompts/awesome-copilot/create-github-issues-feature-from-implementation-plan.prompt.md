@@ -1,15 +1,9 @@
 ---
 mode: "agent"
 description: "Create GitHub Issues from implementation plan phases using feature_request.yml or chore_request.yml templates."
-tools:
-  [
-    "codebase",
-    "search",
-    "github",
-    "issue_write",
-    "search_issues",
-    "update_issue",
-  ]
+tools: [ "codebase", "search", "github", "issue_write", "search_issues", "update_issue" ]
+file_type: prompt
+title: Create GitHub Issue from Implementation Plan
 ---
 
 # Create GitHub Issue from Implementation Plan

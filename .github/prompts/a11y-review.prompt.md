@@ -1,3 +1,8 @@
+---
+title: Prompt — Accessibility Review
+description: "Review the provided pattern code for accessibility:"
+file_type: prompt
+---
 # Prompt — Accessibility Review
 
 Review the provided pattern code for accessibility:

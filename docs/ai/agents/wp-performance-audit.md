@@ -7,11 +7,12 @@ owners:
   - "lightspeedwp/maintainers"
 file_type: "agent"
 category: "performance"
-tags: ["wordpress", "performance", "audit", "php"]
+tags: [ "wordpress", "performance", "audit", "php" ]
 language: "en"
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
+title: WordPress Performance Audit Agent
 ---
 
 # WordPress Performance Audit Agent

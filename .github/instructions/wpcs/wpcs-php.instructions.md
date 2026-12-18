@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.php"]
+applyTo: [ "**/*.php" ]
 description: "Apply WordPress PHP standards (formatting, naming, security, I18N)."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: WordPress PHP Coding Standards
 ---
 
 # WordPress PHP Coding Standards

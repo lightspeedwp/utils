@@ -5,17 +5,25 @@ last_updated: "2025-10-23"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Root-level guidance for Claude agents, LightSpeed model selection, and Copilot agent best practices."
-tags: ["lightspeed", "templates", "copilot", "agents", "prompts", "models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "claude-instructions"
 references:
-  - "https://github.com/lightspeedwp/.github/blob/develop/.github/custom-instructions.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/AGENTS.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/.github/instructions/coding-standards.instructions.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/ai-model-comparison.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.5.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.7.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.7-thinking.md"
-  - "https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-4.0.md"
+  - path: https://github.com/lightspeedwp/.github/blob/develop/.github/custom-instructions.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/AGENTS.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/.github/instructions/coding-standards.instructions.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/ai-model-comparison.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.5.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.7.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-3.7-thinking.md
+    description: Referenced file
+  - path: https://github.com/lightspeedwp/.github/blob/develop/claude-sonnet-4.0.md
+    description: Referenced file
 ---
 
 # Claude Model Selection at LightSpeed

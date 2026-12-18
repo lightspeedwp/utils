@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems" ]
 description: "Get best practices for C# async programming"
+file_type: prompt
+title: C# Async Programming Best Practices
 ---
 
 # C# Async Programming Best Practices

@@ -1,25 +1,10 @@
 ---
 mode: agent
 description: "Generate a Playwright test based on a scenario using Playwright MCP"
-tools:
-  [
-    "changes",
-    "codebase",
-    "edit/editFiles",
-    "fetch",
-    "findTestFiles",
-    "problems",
-    "runCommands",
-    "runTasks",
-    "runTests",
-    "search",
-    "searchResults",
-    "terminalLastCommand",
-    "terminalSelection",
-    "testFailure",
-    "playwright",
-  ]
+tools: [ "changes", "codebase", "edit/editFiles", "fetch", "findTestFiles", "problems", "runCommands", "runTasks", "runTests", "search", "searchResults", "terminalLastCommand", "terminalSelection", "testFailure", "playwright" ]
 model: "Claude Sonnet 4"
+file_type: prompt
+title: Test Generation with Playwright MCP
 ---
 
 # Test Generation with Playwright MCP

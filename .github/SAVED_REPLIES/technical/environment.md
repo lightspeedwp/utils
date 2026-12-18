@@ -6,8 +6,11 @@ labels:
   - area:environment
   - status:needs-triage
 references:
-  - "../../instructions/environment.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../instructions/environment.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Environment Setup Saved Reply

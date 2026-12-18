@@ -6,17 +6,24 @@ last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 model: GPT-4.1
-tags: ["autonomous", "elite", "multi-mode", "creative", "cognitive", "copilot", "voidbeast"]
+tags: [ "autonomous", "elite", "multi-mode", "creative", "cognitive", "copilot", "voidbeast" ]
 file_type: "agent"
 appliesTo: "**"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
-  - [HTML Templates](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/html-template.instructions.md)
-  - [Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)
-  - [PHP Block Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/php-block.instructions.md)
-  - [Theme JSON](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/theme-json.instructions.md)
-  - [Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
+  - path: "[HTML Templates](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/html-template.instructions.md)"
+    description: Referenced file
+  - path: "[Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)"
+    description: Referenced file
+  - path: "[PHP Block Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/php-block.instructions.md)"
+    description: Referenced file
+  - path: "[Theme JSON](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/theme-json.instructions.md)"
+    description: Referenced file
+  - path: "[Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

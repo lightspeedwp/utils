@@ -1,6 +1,8 @@
 ---
 mode: agent
 description: "Generate a complete Kotlin MCP server project with proper structure, dependencies, and implementation using the official io.modelcontextprotocol:kotlin-sdk library."
+file_type: prompt
+title: Kotlin MCP Server Project Generator
 ---
 
 # Kotlin MCP Server Project Generator

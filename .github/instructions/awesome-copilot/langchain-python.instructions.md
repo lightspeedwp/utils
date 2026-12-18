@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Instructions for using LangChain with Python"
 applyTo: "**/*.py"
+title: LangChain Python Instructions
 ---
 
 # LangChain Python Instructions

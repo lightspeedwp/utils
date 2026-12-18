@@ -1,9 +1,11 @@
 ---
 name: "block-architect"
 description: "WordPress Block Development Architect - Designs and implements complex block systems, patterns, and editor integrations"
-tools: ["codebase", "editFiles", "runCommands", "search", "usages"]
+tools: [ "codebase", "editFiles", "runCommands", "search", "usages" ]
 model: "gpt-4"
 license: "GPL-3.0-or-later"
+file_type: agent
+title: Block Architect Agent
 ---
 
 # Block Architect Agent

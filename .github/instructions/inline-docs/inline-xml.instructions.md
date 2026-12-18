@@ -1,3 +1,9 @@
+---
+title: INLINE-XML.md
+description: LightSpeedWP XML documentation standards.
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-XML.md
 
 LightSpeedWP **XML** documentation standards.

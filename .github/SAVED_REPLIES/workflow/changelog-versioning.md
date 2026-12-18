@@ -7,9 +7,13 @@ labels:
   - area:release
   - status:needs-triage
 references:
-  - "../../AUTOMATION_GOVERNANCE.md"
-  - "../../CONTRIBUTING.md"
-  - "../../instructions/changelog.instructions.md"
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../instructions/changelog.instructions.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Changelog/Versioning Automation Saved Reply

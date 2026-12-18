@@ -1,17 +1,18 @@
 ---
 name: "phpdoc-enforcer"
 description: "Checks for and enforces PHPDoc block coverage and quality on all public PHP functions, classes, and files."
-tools: ["Read"]
+tools: [ "Read" ]
 version: "v0.1.0"
 last_updated: "2025-10-23"
 owners:
   - "lightspeedwp/maintainers"
 file_type: "agent"
 category: "documentation"
-tags: ["phpdoc", "documentation", "php", "standards", "audit"]
+tags: [ "phpdoc", "documentation", "php", "standards", "audit" ]
 language: "en"
 status: "active"
 visibility: "public"
+title: PHPDoc Enforcer Agent
 ---
 
 # PHPDoc Enforcer Agent

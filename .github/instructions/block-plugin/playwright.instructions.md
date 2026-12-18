@@ -1,3 +1,9 @@
+---
+title: Playwright Testing Instructions (Blocks & Themes)
+description: This document provides best practices for using Playwright to test WordPress blocks and themes, including TypeScript usage and test structure.
+applyTo: "**"
+file_type: instructions
+---
 # Playwright Testing Instructions (Blocks & Themes)
 
 ## Overview

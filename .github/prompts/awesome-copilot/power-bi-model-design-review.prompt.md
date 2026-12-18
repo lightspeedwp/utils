@@ -2,7 +2,9 @@
 mode: "agent"
 description: "Comprehensive Power BI data model design review prompt for evaluating model architecture, relationships, and optimization opportunities."
 model: "gpt-4.1"
-tools: ["microsoft.docs.mcp"]
+tools: [ "microsoft.docs.mcp" ]
+file_type: prompt
+title: Power BI Data Model Design Review
 ---
 
 # Power BI Data Model Design Review

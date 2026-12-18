@@ -6,14 +6,15 @@ description: "Evaluates WordPress codebases for accessibility compliance and bes
 title: "WP Accessibility Review Agent"
 version: "1.0.0"
 last_updated: "2025-10-22"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 category: "accessibility"
-labels: ["ai-ops:agents", "type:a11y", "category:accessibility"]
+labels: [ "ai-ops:agents", "type:a11y", "category:accessibility" ]
 references:
-  - "./wp-accessibility-review-agent.js"
+  - path: ./wp-accessibility-review-agent.js
+    description: Referenced file
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
 ---
 
 # WP Accessibility Review Agent

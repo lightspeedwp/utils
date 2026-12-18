@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.php"]
+applyTo: [ "**/*.php" ]
 description: "Lint PHP files using PHPCS and WordPress coding standards; automate with scripts, CI workflow, and pre-commit hooks."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["php", "phpcs", "lint", "wordpress", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "php", "phpcs", "lint", "wordpress", "automation" ]
+title: Role
 ---
 
 # Role

@@ -2,16 +2,21 @@
 name: "🐛 Bug report"
 about: Report a bug to help us improve this WordPress project
 title: "[Bug] <Short description>"
-labels: [status:needs-triage, priority:normal, type:bug, area:core]
+labels: [ status:needs-triage, priority:normal, type:bug, area:core ]
 assignees: []
 projects: []
 milestone: ""
-file_type: bug
+file_type: documentation
 references:
-  - CONTRIBUTING.md
-  - ISSUE_TYPES.md
-  - PR_LABELS.md
-  - AUTOMATION_GOVERNANCE.md
+  - path: CONTRIBUTING.md
+    description: Referenced file
+  - path: ISSUE_TYPES.md
+    description: Referenced file
+  - path: PR_LABELS.md
+    description: Referenced file
+  - path: AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+description: Thank you for reporting a bug!
 ---
 
 <!--

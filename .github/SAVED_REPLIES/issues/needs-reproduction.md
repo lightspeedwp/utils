@@ -4,6 +4,7 @@ description: "Request for a minimal, reproducible example or more concrete steps
 category: "Issue"
 labels:
   - status:needs-reproduction
+file_type: saved-reply
 ---
 
 # Needs Reproduction Saved Reply

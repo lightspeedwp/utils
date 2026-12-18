@@ -6,9 +6,10 @@ version: "v1.0"
 created_date: "2025-12-01"
 last_updated: "2025-12-01"
 author: "LightSpeed Team"
-tags: ["block-plugins", "gutenberg", "wordpress", "react", "index"]
-domain: "wordpress"
+tags: [ "block-plugins", "gutenberg", "wordpress", "react", "index" ]
+domain: "wp-core"
 stability: "stable"
+title: Block Plugin Development Agents
 ---
 
 # Block Plugin Development Agents

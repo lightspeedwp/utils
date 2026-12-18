@@ -1,17 +1,18 @@
 ---
 name: "wp-accessibility-checker"
 description: "Audits WordPress code and templates for accessibility (a11y) best practices and WCAG 2.1 AA compliance."
-tools: ["Read"]
+tools: [ "Read" ]
 version: "v0.1.0"
 last_updated: "2025-10-23"
 owners:
   - "lightspeedwp/maintainers"
 file_type: "agent"
 category: "accessibility"
-tags: ["wordpress", "accessibility", "a11y", "audit", "php", "js", "css"]
+tags: [ "wordpress", "accessibility", "a11y", "audit", "php", "js", "css" ]
 language: "en"
 status: "active"
 visibility: "public"
+title: WordPress Accessibility Checker Agent
 ---
 
 # WordPress Accessibility Checker Agent

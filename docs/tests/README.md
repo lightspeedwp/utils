@@ -5,13 +5,19 @@ version: "1.0"
 last_updated: "2025-11-18"
 author: "LightSpeed WP Team"
 category: "documentation"
-tags: ["testing", "bats", "jest", "python", "quality-assurance"]
+tags: [ "testing", "bats", "jest", "python", "quality-assurance" ]
 references:
-  - "../README.md"
-  - "../../tests/README.md"
-  - "../TESTING.md"
-  - "../JEST-TEST-AUDIT.md"
-  - "../../tests/TEST_COVERAGE_SUMMARY.md"
+  - path: ../README.md
+    description: Referenced file
+  - path: ../../tests/README.md
+    description: Referenced file
+  - path: ../TESTING.md
+    description: Referenced file
+  - path: ../JEST-TEST-AUDIT.md
+    description: Referenced file
+  - path: ../../tests/TEST_COVERAGE_SUMMARY.md
+    description: Referenced file
+file_type: documentation
 ---
 
 # Tests Documentation Hub

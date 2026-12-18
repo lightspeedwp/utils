@@ -1,3 +1,8 @@
+---
+title: "Prompt: PR Description (WP/Woo)"
+description: "Draft a concise PR description including:"
+file_type: prompt
+---
 # Prompt: PR Description (WP/Woo)
 
 Draft a concise PR description including:

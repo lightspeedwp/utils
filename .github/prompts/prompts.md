@@ -4,8 +4,9 @@ last_updated: "2025-10-24"
 author: "LightSpeedWP Team"
 maintainer: "Ash Shaw"
 description: "Master prompt index for all Copilot Chat and automation prompts in the LightSpeed organisation. Lists and cross-references all prompt files and related instructions."
-tags: ["lightspeed", "copilot", "prompts", "automation", "review", "workflow"]
+tags: [ "lightspeed", "copilot", "prompts", "automation", "review", "workflow" ]
 file_type: "prompt"
+title: 🎯 LightSpeed Copilot Prompt Library
 ---
 
 # 🎯 LightSpeed Copilot Prompt Library

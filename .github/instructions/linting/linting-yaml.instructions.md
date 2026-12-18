@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.yml", "**/*.yaml"]
+applyTo: [ "**/*.yml", "**/*.yaml" ]
 description: "Lint YAML files and GitHub workflows using yamllint, Spectral, actionlint, and automation."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["yaml", "yamllint", "spectral", "actionlint", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "yaml", "yamllint", "spectral", "actionlint", "lint", "automation" ]
+title: Role
 ---
 
 # Role

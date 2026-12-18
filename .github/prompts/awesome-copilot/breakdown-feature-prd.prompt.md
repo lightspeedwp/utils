@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Prompt for creating Product Requirements Documents (PRDs) for new features, based on an Epic."
+file_type: prompt
+title: Feature PRD Prompt
 ---
 
 # Feature PRD Prompt

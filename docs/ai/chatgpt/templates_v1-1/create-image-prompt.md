@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "Create Image — Prompt Template"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Prompt template for Create Image."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "prompt"
 ---
 

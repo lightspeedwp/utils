@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "Template: Chat Mode (single)"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Use this for new single chat modes."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "chatmode"
 ---
 

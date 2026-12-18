@@ -2,7 +2,9 @@
 name: "Release PR"
 about: "Release new features or enhancements"
 title: "release: {short summary}"
-labels: ["type:task", "status:needs-review", "area:release", "release:patch"]
+labels: [ "type:task", "status:needs-review", "area:release", "release:patch" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Release Pull Request

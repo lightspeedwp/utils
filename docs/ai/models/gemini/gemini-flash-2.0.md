@@ -1,13 +1,12 @@
 ---
-file_type: "documentation"
 title: "Gemini Flash 2.0"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Explainer for Gemini Flash 2.0."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
-file_type: "model"
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
+file_type: "documentation"
 ---
 
 # Model Overview (required)

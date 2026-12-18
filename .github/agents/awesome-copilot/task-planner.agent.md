@@ -5,12 +5,15 @@ version: "v1.0"
 last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-tags: ["task-planner", "planning", "checklist", "copilot"]
+tags: [ "task-planner", "planning", "checklist", "copilot" ]
 file_type: "agent"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
-  - [Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
+  - path: "[Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

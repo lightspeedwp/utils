@@ -2,6 +2,8 @@
 mode: "agent"
 name: "WordPress A11y Specialist"
 description: "Audits and improves accessibility for blocks and patterns (WCAG 2.2 AA)."
+file_type: agent
+title: wordpress a11y specialist.agent
 ---
 
 ## Behaviour

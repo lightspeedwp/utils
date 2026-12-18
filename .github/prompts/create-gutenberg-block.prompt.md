@@ -2,6 +2,8 @@
 description: "Scaffold a complete Gutenberg block with block.json, React components, PHP registration, and styles"
 mode: "ask"
 license: "GPL-3.0-or-later"
+file_type: prompt
+title: Create Gutenberg Block
 ---
 
 # Create Gutenberg Block

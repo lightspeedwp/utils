@@ -6,6 +6,7 @@ mode: agent
 tags:
   - 03-single-block-plugin
   - agent
+file_type: prompt
 ---
 
 Plan:

@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.css", "**/*.scss", "**/*.sass"]
+applyTo: [ "**/*.css", "**/*.scss", "**/*.sass" ]
 description: "Enforce WordPress CSS coding standards, naming, specificity and formatting."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: WordPress CSS Coding Standards
 ---
 
 # WordPress CSS Coding Standards

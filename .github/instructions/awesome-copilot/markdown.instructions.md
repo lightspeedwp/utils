@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Documentation and content creation standards"
 applyTo: "**/*.md"
+title: markdown.instructions
 ---
 
 ## Markdown Content Rules

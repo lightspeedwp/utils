@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems" ]
 description: "Create ASP.NET Minimal API endpoints with proper OpenAPI documentation"
+file_type: prompt
+title: ASP.NET Minimal API with OpenAPI
 ---
 
 # ASP.NET Minimal API with OpenAPI

@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-review
 references:
-  - "../../custom-instructions.md"
-  - "../../pull_request_template.md"
+  - path: ../../custom-instructions.md
+    description: Referenced file
+  - path: ../../pull_request_template.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # AI-Assisted PR Saved Replies

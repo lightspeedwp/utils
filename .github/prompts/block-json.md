@@ -1,3 +1,8 @@
+---
+title: "Prompt: Generate block.json for a block"
+description: "Inputs: title, description, keywords, icon, attributes, static/dynamic, inner blocks, category."
+file_type: prompt
+---
 # Prompt: Generate block.json for a block
 
 Inputs: title, description, keywords, icon, attributes, static/dynamic, inner blocks, category.

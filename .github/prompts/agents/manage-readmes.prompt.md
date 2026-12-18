@@ -4,12 +4,14 @@ title: "Manage READMEs Prompt"
 description: "Prompt for Copilot/AI to generate or maintain README.md and README.<filename>.md files."
 version: "v1.0"
 last_updated: "2025-10-23"
-owners: ["LightSpeedWP Engineering"]
-tags: ["readme", "prompt", "automation"]
+owners: [ "LightSpeedWP Engineering" ]
+tags: [ "readme", "prompt", "automation" ]
 status: "active"
 references:
-  - "./manage-readmes.agent.md"
-  - "./manage-readmes.instructions.md"
+  - path: ./manage-readmes.agent.md
+    description: Referenced file
+  - path: ./manage-readmes.instructions.md
+    description: Referenced file
 ---
 
 # Prompt

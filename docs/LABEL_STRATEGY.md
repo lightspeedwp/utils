@@ -1,5 +1,8 @@
 ---
 _Note: This file follows LightSpeedWP governance, frontmatter, naming, and versioning conventions as described in [docs/VERSIONING.md](VERSIONING.md) and [.github/FRONTMATTER-SCHEMA.md](../.github/FRONTMATTER-SCHEMA.md)._
+file_type: documentation
+title: LightSpeed GitHub Labelling Strategy
+description: This document describes how LightSpeed uses GitHub labels to power automation, search, workflow routing, and community management across all repositories—includ
 ---
 
 # LightSpeed GitHub Labelling Strategy

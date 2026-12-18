@@ -1,25 +1,10 @@
 ---
 mode: agent
 description: "Website exploration for testing using Playwright MCP"
-tools:
-  [
-    "changes",
-    "codebase",
-    "edit/editFiles",
-    "fetch",
-    "findTestFiles",
-    "problems",
-    "runCommands",
-    "runTasks",
-    "runTests",
-    "search",
-    "searchResults",
-    "terminalLastCommand",
-    "terminalSelection",
-    "testFailure",
-    "playwright",
-  ]
+tools: [ "changes", "codebase", "edit/editFiles", "fetch", "findTestFiles", "problems", "runCommands", "runTasks", "runTests", "search", "searchResults", "terminalLastCommand", "terminalSelection", "testFailure", "playwright" ]
 model: "Claude Sonnet 4"
+file_type: prompt
+title: Website Exploration for Testing
 ---
 
 # Website Exploration for Testing

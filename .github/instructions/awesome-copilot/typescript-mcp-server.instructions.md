@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Instructions for building Model Context Protocol (MCP) servers using the TypeScript SDK"
 applyTo: "**/*.ts, **/*.js, **/package.json"
+title: TypeScript MCP Server Development
 ---
 
 # TypeScript MCP Server Development

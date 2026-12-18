@@ -6,8 +6,11 @@ labels:
   - area:configuration
   - status:needs-triage
 references:
-  - "../../instructions/configuration.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../instructions/configuration.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Configuration Issues Saved Reply

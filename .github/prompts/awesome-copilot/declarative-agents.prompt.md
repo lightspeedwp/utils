@@ -1,5 +1,7 @@
 ---
 description: Complete development kit for Microsoft 365 Copilot declarative agents with three comprehensive workflows (basic, advanced, validation), TypeSpec support, and Microsoft 365 Agents Toolkit integration
+file_type: prompt
+title: Microsoft 365 Declarative Agents Development Kit
 ---
 
 # Microsoft 365 Declarative Agents Development Kit

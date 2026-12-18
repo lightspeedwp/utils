@@ -1,6 +1,8 @@
 ---
 file_type: "instructions"
 applyTo: "**"
+title: Next.js Best Practices for LLMs (2025)
+description: "Last updated: July 2025"
 ---
 
 # Next.js Best Practices for LLMs (2025)

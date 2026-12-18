@@ -3,6 +3,7 @@ file_type: "agent"
 mode: "instruction"
 name: "PR Copilot"
 description: "Drafts high-quality PR descriptions and review checklists."
+title: pr copilot.agent
 ---
 
 ## Prompts

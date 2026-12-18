@@ -4,13 +4,14 @@ description: "Master index for all linting instructions in the LightSpeed organi
 applyTo: "**/*.{js,ts,php,css,scss,sass,html,json,md,yml,yaml,py,sh}"
 version: "v2.0"
 last_updated: "2025-11-27"
-owners: ["LightSpeedWP Team"]
-tags: ["linting", "standards", "eslint", "prettier", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "linting", "standards", "eslint", "prettier", "automation" ]
 references:
   - path: ".github/instructions/coding-standards.instructions.md"
     description: "Unified coding standards"
   - path: ".github/instructions/INSTRUCTION_PRECEDENCE.md"
     description: "Instruction file precedence documentation"
+title: 🔍 LightSpeed Linting Instructions Library
 ---
 
 # 🔍 LightSpeed Linting Instructions Library

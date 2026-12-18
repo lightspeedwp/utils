@@ -4,7 +4,8 @@ description: "Complete audit of all schema file references across the LightSpeed
 version: "v1.0"
 last_updated: "2025-10-24"
 author: "LightSpeed Team"
-tags: ["schemas", "audit", "references", "documentation"]
+tags: [ "schemas", "audit", "references", "documentation" ]
+file_type: documentation
 ---
 
 # Schema References Audit

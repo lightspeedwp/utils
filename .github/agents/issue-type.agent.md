@@ -6,13 +6,13 @@ version: "v1.0"
 last_updated: "2025-11-25"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-owners: ["lightspeedwp/maintainers"]
-tags: ["issue-type", "automation", "triage", "github"]
+owners: [ "lightspeedwp/maintainers" ]
+tags: [ "issue-type", "automation", "triage", "github" ]
 category: "automation"
 status: "active"
 visibility: "public"
 target: "github-copilot"
-tools: ["github/*", "read", "search"]
+tools: [ "github/*", "read", "search" ]
 references:
   - path: ".github/agents/issue-type.agent.js"
     description: "Implementation script"
@@ -22,6 +22,7 @@ references:
     description: "Usage instructions"
 metadata:
   guardrails: "Only apply existing issue types. Never create new types without approval. Log all type assignments. Validate content before classification."
+title: Issue Type Assignment Agent
 ---
 
 # Issue Type Assignment Agent

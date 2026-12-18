@@ -3,13 +3,16 @@ file_type: "instructions"
 title: "Workflow: Labeling & Status Automation"
 description: "Automate and enforce PR/issue labeling, status, and changelog requirements."
 version: "v1.0"
-apply_to: ".github/workflows/labels-issues-prs.yml, associated agents"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "./workflows.instructions.md"
-  - "../agents/labeling.agent.js"
-  - "../agents/status-one-hot.enforcer.js"
+  - path: ./workflows.instructions.md
+    description: Referenced file
+  - path: ../agents/labeling.agent.js
+    description: Referenced file
+  - path: ../agents/status-one-hot.enforcer.js
+    description: Referenced file
+applyTo: .github/workflows/labels-issues-prs.yml, associated agents
 ---
 
 # Mission

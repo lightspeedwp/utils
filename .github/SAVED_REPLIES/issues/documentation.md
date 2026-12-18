@@ -6,8 +6,11 @@ labels:
   - type:documentation
   - status:needs-triage
 references:
-  - "../ISSUE_LABELS.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Documentation Request Saved Replies

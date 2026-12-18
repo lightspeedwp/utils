@@ -3,9 +3,9 @@ file_type: "instructions"
 title: "Footer & Header Style Guide"
 description: "Standardized and fun footer/header logic for all documentation and README files."
 version: "v1.0"
-apply_to: "All automation agents/scripts that update documentation."
 last_updated: "2025-10-22"
-owners: ["LightSpeedWP Automation Team"]
+owners: [ "LightSpeedWP Automation Team" ]
+applyTo: All automation agents/scripts that update documentation.
 ---
 
 # Fun Footer & Header Logic

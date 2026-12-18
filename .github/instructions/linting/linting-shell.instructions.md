@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.sh", "**/*.bash"]
+applyTo: [ "**/*.sh", "**/*.bash" ]
 description: "Lint shell scripts with ShellCheck, enforce strict mode, and automate via scripts, CI workflow, and pre-commit hooks."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["shell", "bash", "sh", "shellcheck", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "shell", "bash", "sh", "shellcheck", "lint", "automation" ]
+title: Role
 ---
 
 # Role

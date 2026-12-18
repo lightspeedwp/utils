@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems", "runCommands"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems", "runCommands" ]
 description: "Get best practices for Entity Framework Core"
+file_type: prompt
+title: Entity Framework Core Best Practices
 ---
 
 # Entity Framework Core Best Practices

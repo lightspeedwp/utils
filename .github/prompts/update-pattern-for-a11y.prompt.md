@@ -1,3 +1,8 @@
+---
+title: Improve Pattern Accessibility
+description: "Given a pattern reference:"
+file_type: prompt
+---
 # Improve Pattern Accessibility
 
 Given a pattern reference:

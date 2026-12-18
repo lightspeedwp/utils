@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "*"
 description: "Comprehensive best practices for deploying and managing applications on Kubernetes. Covers Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, health checks, resource limits, scaling, and security contexts."
+title: Kubernetes Deployment Best Practices
 ---
 
 # Kubernetes Deployment Best Practices

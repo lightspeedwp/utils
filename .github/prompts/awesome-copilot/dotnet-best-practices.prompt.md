@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Ensure .NET/C# code meets best practices for the solution/project."
+file_type: prompt
+title: .NET/C# Best Practices
 ---
 
 # .NET/C# Best Practices

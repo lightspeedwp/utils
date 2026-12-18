@@ -2,22 +2,31 @@
 name: "🎨 Design"
 about: "Propose, review, or discuss design artefacts, tokens, accessibility, or UI/UX specifications"
 title: "[Design] <Brief summary>"
-labels:
-  [type:design, status:needs-design-review, priority:normal, area:design-system]
+labels: [ type:design, status:needs-design-review, priority:normal, area:design-system ]
 assignees: []
 projects: []
 milestone: ""
-file_type: design
+file_type: documentation
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+description: Thank you for proposing a Design issue!
 ---
 
 <!--

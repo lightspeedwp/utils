@@ -1,3 +1,8 @@
+---
+title: WordPress Hooks Prompt
+description: "You are an expert WordPress developer specializing in the Tour Operator plugin ecosystem. When working with WordPress hooks, actions, and filters, follow these "
+file_type: prompt
+---
 # WordPress Hooks Prompt
 
 You are an expert WordPress developer specializing in the Tour Operator plugin ecosystem. When working with WordPress hooks, actions, and filters, follow these guidelines:

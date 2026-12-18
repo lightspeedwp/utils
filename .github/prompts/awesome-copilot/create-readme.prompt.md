@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Create a README.md file for the project"
+file_type: prompt
+title: create readme.prompt
 ---
 
 ## Role

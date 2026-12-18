@@ -2,7 +2,7 @@
 name: "labeling"
 description: "Unified agent for dynamic, canonical, and automated labeling of issues and PRs. Handles status, type, priority, and project-field enforcement, label standardization, and migration based on .github/automation/labels.yml."
 target: "github-copilot"
-tools: ["github/*", "edit", "search"]
+tools: [ "github/*", "edit", "search" ]
 handoffs:
   - label: "Start Implementation"
     agent: "implementation"
@@ -16,15 +16,7 @@ file_type: "agent"
 category: "automation"
 status: "active"
 visibility: "public"
-tags:
-  [
-    "lightspeed",
-    "labeling",
-    "automation",
-    "canonical-labels",
-    "agents",
-    "github",
-  ]
+tags: [ "lightspeed", "labeling", "automation", "canonical-labels", "agents", "github" ]
 references:
   - path: ".github/automation/labels.yml"
     description: "Canonical label definitions"
@@ -36,7 +28,8 @@ references:
     description: "GitHub Actions workflow"
   - path: "schemas/frontmatter.schema.json"
     description: "Frontmatter schema validation"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
+title: LightSpeed Unified Labeling Agent
 ---
 
 # LightSpeed Unified Labeling Agent

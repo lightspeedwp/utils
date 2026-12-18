@@ -6,8 +6,11 @@ labels:
   - type:epic
   - status:in-progress
 references:
-  - "../ISSUE_TYPES.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../ISSUE_TYPES.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Epic Tracking Saved Replies

@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Guidelines for creating high-quality prompt files for GitHub Copilot"
 applyTo: "**/*.prompt.md"
+title: Copilot Prompt Files Guidelines
 ---
 
 # Copilot Prompt Files Guidelines

@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Create Spring Boot Kotlin Project Skeleton"
+file_type: prompt
+title: Create Spring Boot Kotlin project prompt
 ---
 
 # Create Spring Boot Kotlin project prompt

@@ -1,3 +1,8 @@
+---
+title: create pattern.prompt
+description: Create a pricing grid block pattern (3 columns).
+file_type: prompt
+---
 Create a **pricing grid** block pattern (3 columns).
 
 **Requirements**

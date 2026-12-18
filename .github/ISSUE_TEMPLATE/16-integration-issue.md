@@ -2,22 +2,31 @@
 name: "🔗 Integration"
 about: "Report or propose integration with external plugins, services, or APIs."
 title: "[Integration] <Short summary>"
-labels:
-  [type:integration, status:needs-triage, priority:normal, area:integration]
+labels: [ type:integration, status:needs-triage, priority:normal, area:integration ]
 assignees: []
 projects: []
 milestone: ""
-file_type: integration
+file_type: documentation
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+description: Thank you for reporting an integration issue!
 ---
 
 <!--

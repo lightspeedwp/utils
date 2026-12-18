@@ -3,6 +3,7 @@ file_type: "instructions"
 applyTo: "**/*.{js,jsx,ts,tsx,php}"
 description: "Comprehensive WordPress block development standards for block plugins"
 license: "GPL-3.0-or-later"
+title: WordPress Block Development Guidelines
 ---
 
 > ⚠️ **Scope Notice**: These instructions are intended for **WordPress block plugin repositories** within the `lightspeedwp` GitHub organisation. They should **not** be applied to the `lightspeedwp/.github` community health repository, as that repository does not contain WordPress code.

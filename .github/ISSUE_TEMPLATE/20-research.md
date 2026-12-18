@@ -2,21 +2,31 @@
 name: "🔍 Research"
 about: "Propose or document technical research, investigation, or exploratory work."
 title: "[Research] <Brief summary>"
-labels: [type:research, status:needs-review, priority:minor, area:core]
+labels: [ type:research, status:needs-review, priority:minor, area:core ]
 assignees: []
 projects: []
 milestone: ""
-file_type: research
+file_type: documentation
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+description: "- Contribution Guidelines(../CONTRIBUTING.md)"
 ---
 
 ## Research Goal

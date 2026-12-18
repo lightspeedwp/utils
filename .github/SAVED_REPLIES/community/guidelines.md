@@ -6,10 +6,15 @@ labels:
   - area:contributing
   - status:needs-triage
 references:
-  - "../../CONTRIBUTING.md"
-  - "../../custom-instructions.md"
-  - "../../CODE_OF_CONDUCT.md"
-  - "../../instructions/coding-standards.instructions.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../custom-instructions.md
+    description: Referenced file
+  - path: ../../CODE_OF_CONDUCT.md
+    description: Referenced file
+  - path: ../../instructions/coding-standards.instructions.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Contribution Guidelines Saved Reply

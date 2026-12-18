@@ -1,8 +1,10 @@
 ---
 description: "Automate filling in a form using Playwright MCP"
 mode: agent
-tools: ["playwright"]
+tools: [ "playwright" ]
 model: "Claude Sonnet 4"
+file_type: prompt
+title: Automating Filling in a Form with Playwright MCP
 ---
 
 # Automating Filling in a Form with Playwright MCP

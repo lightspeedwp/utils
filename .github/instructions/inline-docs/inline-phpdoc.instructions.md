@@ -1,3 +1,9 @@
+---
+title: INLINE-PHPDOC.md
+description: LightSpeedWP standard for inline documentation in PHP using PHPDoc and WordPress inline docs.
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-PHPDOC.md
 
 LightSpeedWP standard for **inline documentation in PHP** using PHPDoc and WordPress inline docs.

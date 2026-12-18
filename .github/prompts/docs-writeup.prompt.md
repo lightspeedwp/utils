@@ -1,3 +1,8 @@
+---
+title: Prompt — Docs Write-up
+description: "Write a short README for a new pattern:"
+file_type: prompt
+---
 # Prompt — Docs Write-up
 
 Write a short README for a new pattern:

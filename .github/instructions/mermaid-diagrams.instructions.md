@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Best practices and implementation guidelines for Mermaid diagrams in LightSpeedWP documentation and README files"
 applyTo: "**/*.md"
+title: Mermaid Diagrams Implementation Guide
 ---
 
 # Mermaid Diagrams Implementation Guide

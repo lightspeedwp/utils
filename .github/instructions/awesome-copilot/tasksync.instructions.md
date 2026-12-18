@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "**"
 description: "TaskSync V4 - Allows you to give the agent new instructions or feedback after completing a task using terminal while agent is running."
+title: TaskSync V4 Protocol
 ---
 
 # TaskSync V4 Protocol

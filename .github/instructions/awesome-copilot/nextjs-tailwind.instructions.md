@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Next.js + Tailwind development standards and instructions"
 applyTo: "**/*.tsx, **/*.ts, **/*.jsx, **/*.js, **/*.css"
+title: Next.js + Tailwind Development Instructions
 ---
 
 # Next.js + Tailwind Development Instructions

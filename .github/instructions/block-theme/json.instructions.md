@@ -1,3 +1,9 @@
+---
+title: JSON Instructions
+description: This document provides best practices for working with JSON files in WordPress block themes and plugins.
+applyTo: "**/*.json"
+file_type: instructions
+---
 # JSON Instructions
 
 ## Overview

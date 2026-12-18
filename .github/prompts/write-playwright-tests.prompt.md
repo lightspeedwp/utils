@@ -1,3 +1,8 @@
+---
+title: Write Playwright Tests
+description: "For a block/pattern:"
+file_type: prompt
+---
 # Write Playwright Tests
 
 For a block/pattern:

@@ -3,12 +3,14 @@ file_type: "instructions"
 title: "Playwright Test Instructions"
 description: "How to write and organize Playwright browser/E2E tests for LightSpeed projects."
 version: "1.0.0"
-apply_to: "browser/E2E testing"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "../tests.instructions.md"
-  - "https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot"
+  - path: ../tests.instructions.md
+    description: Referenced file
+  - path: https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot
+    description: Referenced file
+applyTo: browser/E2E testing
 ---
 
 # Playwright Test Instructions

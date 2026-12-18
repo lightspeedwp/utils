@@ -4,6 +4,7 @@ description: "Request to rebase a branch to resolve merge conflicts."
 category: "Workflow"
 labels:
   - status:blocked
+file_type: saved-reply
 ---
 
 # Needs Rebase Saved Reply

@@ -2,7 +2,9 @@
 name: "Dependencies/Maintenance PR"
 about: "Routine upkeep: dependency bumps, lint/format, low-risk hygiene"
 title: "chore(deps): {packages}"
-labels: ["type:chore", "status:needs-review", "area:dependencies"]
+labels: [ "type:chore", "status:needs-review", "area:dependencies" ]
+file_type: pr-template
+description: This PR updates dependencies or performs routine maintenance (lint, formatting, hygiene).
 ---
 
 # Dependencies / Maintenance Pull Request

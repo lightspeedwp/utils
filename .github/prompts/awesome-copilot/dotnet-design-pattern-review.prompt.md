@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Review the C#/.NET code for design pattern implementation and suggest improvements."
+file_type: prompt
+title: .NET/C# Design Pattern Review
 ---
 
 # .NET/C# Design Pattern Review

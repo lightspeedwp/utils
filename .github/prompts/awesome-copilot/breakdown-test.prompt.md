@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Test Planning and Quality Assurance prompt that generates comprehensive test strategies, task breakdowns, and quality validation plans for GitHub projects."
+file_type: prompt
+title: Test Planning & Quality Assurance Prompt
 ---
 
 # Test Planning & Quality Assurance Prompt

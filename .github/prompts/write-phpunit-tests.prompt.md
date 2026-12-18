@@ -1,3 +1,8 @@
+---
+title: Write PHPUnit Tests
+description: "- Cover rendering callbacks, sanitization, REST handlers."
+file_type: prompt
+---
 # Write PHPUnit Tests
 
 - Cover rendering callbacks, sanitization, REST handlers.

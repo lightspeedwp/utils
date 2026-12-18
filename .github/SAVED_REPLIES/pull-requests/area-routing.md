@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-review
 references:
-  - "../../PR_LABELS.md"
-  - "../../labels.yml"
+  - path: ../../PR_LABELS.md
+    description: Referenced file
+  - path: ../../labels.yml
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Area/Component Routing Saved Replies

@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Best practices and patterns for building Model Context Protocol (MCP) servers in Swift using the official MCP Swift SDK package."
 applyTo: "**/*.swift, **/Package.swift, **/Package.resolved"
+title: Swift MCP Server Development Guidelines
 ---
 
 # Swift MCP Server Development Guidelines

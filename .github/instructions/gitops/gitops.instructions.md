@@ -1,3 +1,9 @@
+---
+title: GitOps Instructions
+description: "- Short-lived branches; frequent merges."
+applyTo: .github/**
+file_type: instructions
+---
 # GitOps Instructions
 
 ## Branching & PRs

@@ -5,9 +5,13 @@ category: "Pull Request"
 labels:
   - meta:needs-changelog
 references:
-  - "../../AUTOMATION_GOVERNANCE.md"
-  - "../../CONTRIBUTING.md"
-  - "../../pull_request_template.md"
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../pull_request_template.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Changelog Required Saved Replies

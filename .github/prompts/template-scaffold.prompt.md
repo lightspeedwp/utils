@@ -3,6 +3,8 @@ description: "Scaffold a new template with proper block structure"
 mode: "edit"
 model: "GPT-4"
 tools: []
+file_type: prompt
+title: Template Scaffold
 ---
 
 # Template Scaffold

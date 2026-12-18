@@ -6,13 +6,17 @@ last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 model: GPT-5-Codex (Preview)
-tags: ["workflow", "architecture", "patterns", "wordpress", "copilot", "codex"]
+tags: [ "workflow", "architecture", "patterns", "wordpress", "copilot", "codex" ]
 file_type: "agent"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
-  - [Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)
-  - [Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
+  - path: "[Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)"
+    description: Referenced file
+  - path: "[Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

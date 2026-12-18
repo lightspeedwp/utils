@@ -6,7 +6,9 @@ labels:
   - meta:stale
   - status:on-hold
 references:
-  - "../ISSUE_LABELS.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Stale or Abandoned Issue Saved Replies

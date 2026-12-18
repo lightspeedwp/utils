@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.php"]
+applyTo: [ "**/*.php" ]
 description: "Enforce WordPress PHP inline documentation (DocBlocks)."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: Mission
 ---
 
 # Mission

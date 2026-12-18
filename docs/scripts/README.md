@@ -5,14 +5,21 @@ version: "1.0"
 last_updated: "2025-11-18"
 author: "LightSpeed WP Team"
 category: "documentation"
-tags: ["scripts", "automation", "utilities", "documentation"]
+tags: [ "scripts", "automation", "utilities", "documentation" ]
 references:
-  - "../README.md"
-  - "../../scripts/README.md"
-  - "../DEVELOPMENT.md"
-  - "./awesome-copilot.md"
-  - "./maintenance.md"
-  - "./projects.md"
+  - path: ../README.md
+    description: Referenced file
+  - path: ../../scripts/README.md
+    description: Referenced file
+  - path: ../DEVELOPMENT.md
+    description: Referenced file
+  - path: ./awesome-copilot.md
+    description: Referenced file
+  - path: ./maintenance.md
+    description: Referenced file
+  - path: ./projects.md
+    description: Referenced file
+file_type: documentation
 ---
 
 # Scripts Documentation Hub

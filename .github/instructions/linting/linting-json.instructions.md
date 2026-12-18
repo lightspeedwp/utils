@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.json"]
+applyTo: [ "**/*.json" ]
 description: "Validate and format JSON files with Prettier, json schema, and automation."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["json", "prettier", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "json", "prettier", "lint", "automation" ]
+title: Role
 ---
 
 # Role

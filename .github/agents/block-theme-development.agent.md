@@ -7,9 +7,9 @@ version: "v1.0"
 created_date: "2025-01-22"
 last_updated: "2025-01-22"
 author: "LightSpeed Team"
-mode: "index"
-tags: ["block-themes", "wordpress", "fse", "index"]
-domain: "wordpress"
+mode: "instruction"
+tags: [ "block-themes", "wordpress", "fse", "index" ]
+domain: "wp-core"
 stability: "stable"
 references:
   - path: ".github/agents/block-theme/"

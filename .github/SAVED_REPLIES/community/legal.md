@@ -6,8 +6,11 @@ labels:
   - area:legal
   - status:needs-triage
 references:
-  - "../../LICENSE"
-  - "../../CONTRIBUTING.md"
+  - path: ../../LICENSE
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # License and Legal Saved Reply

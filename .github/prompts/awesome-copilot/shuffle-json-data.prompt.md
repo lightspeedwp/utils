@@ -1,7 +1,9 @@
 ---
 mode: "agent"
 description: "Shuffle repetitive JSON objects safely by validating schema consistency before randomising entries."
-tools: ["edit/editFiles", "runInTerminal", "pylanceRunCodeSnippet"]
+tools: [ "edit/editFiles", "runInTerminal", "pylanceRunCodeSnippet" ]
+file_type: prompt
+title: Shuffle JSON Data
 ---
 
 # Shuffle JSON Data

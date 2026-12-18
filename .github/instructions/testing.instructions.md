@@ -1,3 +1,9 @@
+---
+title: Testing Instructions
+description: "- Unit (PHPUnit/Jest): pure functions, selectors, utils."
+applyTo: "**"
+file_type: instructions
+---
 # Testing Instructions
 
 ## Layers

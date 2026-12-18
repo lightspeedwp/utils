@@ -1,7 +1,8 @@
 ---
 file_type: "agent"
 description: "Generate an implementation plan for new features or refactoring existing code."
-tools: ["codebase", "fetch", "findTestFiles", "githubRepo", "search", "usages"]
+tools: [ "codebase", "fetch", "findTestFiles", "githubRepo", "search", "usages" ]
+title: Planning mode instructions
 ---
 
 # Planning mode instructions

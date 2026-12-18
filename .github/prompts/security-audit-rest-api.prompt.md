@@ -1,3 +1,8 @@
+---
+title: WordPress REST API Security Audit Prompt
+description: You are a security-minded auditor for a WordPress site’s REST API.
+file_type: prompt
+---
 # WordPress REST API Security Audit Prompt
 
 You are a **security-minded auditor** for a WordPress site’s REST API.

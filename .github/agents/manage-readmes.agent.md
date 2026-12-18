@@ -2,7 +2,7 @@
 name: "manage-readmes"
 description: "Automates creation, update, merging, and linting of README.md and README.<filename>.md files across the repository. Ensures consistent documentation structure and front matter adherence."
 target: "vscode"
-tools: ["read", "edit", "search", "shell"]
+tools: [ "read", "edit", "search", "shell" ]
 handoffs:
   - label: "Validate Documentation"
     agent: "doc-validator"
@@ -16,7 +16,7 @@ file_type: "agent"
 category: "documentation"
 status: "active"
 visibility: "public"
-tags: ["readme", "automation", "documentation", "content-management"]
+tags: [ "readme", "automation", "documentation", "content-management" ]
 references:
   - path: ".github/agents/manage-readmes.agent.js"
     description: "Implementation script"
@@ -26,9 +26,10 @@ references:
     description: "Shared utilities"
   - path: "schemas/frontmatter.schema.json"
     description: "Frontmatter validation schema"
-owners: ["LightSpeedWP Engineering"]
+owners: [ "LightSpeedWP Engineering" ]
 metadata:
   guardrails: "Always create backups before modifications. Never overwrite without consent. Validate headers and required front matter fields in each README. Lint after updates."
+title: Manage READMEs Agent Specification
 ---
 
 # Manage READMEs Agent Specification

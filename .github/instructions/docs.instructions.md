@@ -1,3 +1,9 @@
+---
+title: Documentation Instructions
+description: 'filetype: "instructions"'
+applyTo: "**"
+file_type: instructions
+---
 # Documentation Instructions
 
 file_type: "instructions"

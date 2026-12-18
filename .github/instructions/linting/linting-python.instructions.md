@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.py"]
+applyTo: [ "**/*.py" ]
 description: "Lint and format Python files using Black and Ruff; enforce type hints and docstrings; automate via scripts, CI, and pre-commit."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["python", "black", "ruff", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "python", "black", "ruff", "lint", "automation" ]
+title: Role
 ---
 
 # Role

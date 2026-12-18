@@ -1,6 +1,8 @@
 ---
 description: "Generate a complete Model Context Protocol server project in Ruby using the official MCP Ruby SDK gem."
 mode: agent
+file_type: prompt
+title: Ruby MCP Server Generator
 ---
 
 # Ruby MCP Server Generator

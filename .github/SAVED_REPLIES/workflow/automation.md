@@ -7,9 +7,13 @@ labels:
   - area:workflow
   - status:needs-triage
 references:
-  - "../../AUTOMATION_GOVERNANCE.md"
-  - "../../instructions/ci-cd-troubleshooting.md"
-  - "https://docs.github.com/en/actions"
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: ../../instructions/ci-cd-troubleshooting.md
+    description: Referenced file
+  - path: https://docs.github.com/en/actions
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Workflow Automation Issues Saved Reply

@@ -1,20 +1,9 @@
 ---
 mode: "agent"
 description: "Update Azure Verified Modules (AVM) to latest versions in Bicep files."
-tools:
-  [
-    "codebase",
-    "think",
-    "changes",
-    "fetch",
-    "searchResults",
-    "todos",
-    "edit/editFiles",
-    "search",
-    "runCommands",
-    "bicepschema",
-    "azure_get_schema_for_Bicep",
-  ]
+tools: [ "codebase", "think", "changes", "fetch", "searchResults", "todos", "edit/editFiles", "search", "runCommands", "bicepschema", "azure_get_schema_for_Bicep" ]
+file_type: prompt
+title: Update Azure Verified Modules in Bicep Files
 ---
 
 # Update Azure Verified Modules in Bicep Files

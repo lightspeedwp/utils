@@ -2,16 +2,23 @@
 title: "Agent Prompt Instructions Index"
 description: "Canonical index for all LightSpeedWP agent specifications and agent-driven automation standards."
 version: "1.2"
-apply_to: "all repositories"
 last_updated: "2025-10-22"
-owners: ["LightSpeedWP Automation Team"]
+owners: [ "LightSpeedWP Automation Team" ]
 references:
-  - "./workflows.instructions.md"
-  - "./automation-testing.instructions.md"
-  - "./coding-standards.instructions.md"
-  - "./tests.instructions.md"
-  - "./naming-conventions.instructions.md"
-  - "https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot"
+  - path: ./workflows.instructions.md
+    description: Referenced file
+  - path: ./automation-testing.instructions.md
+    description: Referenced file
+  - path: ./coding-standards.instructions.md
+    description: Referenced file
+  - path: ./tests.instructions.md
+    description: Referenced file
+  - path: ./naming-conventions.instructions.md
+    description: Referenced file
+  - path: https://docs.github.com/en/copilot/customizing-copilot/adding-organization-custom-instructions-for-github-copilot
+    description: Referenced file
+file_type: instructions
+applyTo: "**"
 ---
 
 # Prompt Instructions Index
