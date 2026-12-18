@@ -1,5 +1,7 @@
 ---
+file_type: "documentation"
 title: "Automated Labeling Refactor Analysis"
+description: "Analysis of the automated labeling refactor"
 version: "1.0.0"
 date: "2025-11-18"
 author: "Claude (Sonnet 4.5)"

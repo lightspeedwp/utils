@@ -1,10 +1,12 @@
 ---
+file_type: "documentation"
 title: "Frontmatter Schema Update Project - Completion Report"
+description: "Completion report for the frontmatter schema update project"
 version: "v1.0"
 last_updated: "2025-11-24"
 type: "project-report"
 category: "automation"
-status: "in-progress"
+status: "active"
 author: "LightSpeedWP Team"
 tags: ["agents", "frontmatter", "schema", "automation", "validation"]
 ---

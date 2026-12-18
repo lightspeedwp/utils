@@ -5,7 +5,7 @@ version: "v1.0"
 last_updated: "2025-10-24"
 maintainer: "LightSpeed Engineering"
 tags: ["copilot", "ai", "templates", "automation", "development"]
-file_type: "templates"
+file_type: "documentation"
 ---
 
 # 🤖 Copilot Templates Directory

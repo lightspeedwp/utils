@@ -1,4 +1,5 @@
 ---
+file_type: "documentation"
 description: "Standardized discussion templates for community engagement in LightSpeedWP"
 version: "v1.0"
 last_updated: "2025-10-24"

@@ -1,4 +1,5 @@
 ---
+file_type: "documentation"
 title: "Automation Governance"
 version: "v1.0.0"
 last_updated: "2025-11-17"
