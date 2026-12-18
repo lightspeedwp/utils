@@ -310,10 +310,14 @@ async function validateSchema(files) {
     const ajv = new Ajv(ajvOptions);
     addFormats(ajv);
 
-    // Compile schema
+    // Compile schema. A meta-schema (e.g. the draft-07 meta-schema) is already
+    // registered by Ajv under its $id, and re-adding it throws "already exists";
+    // reuse the registered validator in that case.
     let validate;
     try {
-        validate = ajv.compile(schema);
+        const schemaId = schema.$id || schema.id;
+        const registered = schemaId ? ajv.getSchema(schemaId) : undefined;
+        validate = registered || ajv.compile(schema);
     } catch (error) {
         log.error(`Invalid schema: ${error.message}`);
         throw error;
