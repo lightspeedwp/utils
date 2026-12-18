@@ -11,7 +11,7 @@
     },
     {
         "name": "area:agents",
-        "color": 111827,
+        "color": "111827",
         "description": "Repo agents, scripts, and AIOps"
     },
     {

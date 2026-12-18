@@ -111,7 +111,7 @@ jobs:
             matrix:
                 validation:
                     - name: 'Frontmatter Schema'
-                      glob: '.github/automation/schemas/frontmatter.schema.json'
+                      glob: '.github/automation/front-matter.schema.json'
                       schema: 'https://json-schema.org/draft/2020-12/schema'
                       spec: 'draft2020'
                     - name: 'CodeRabbit Overrides'
@@ -226,11 +226,22 @@ jobs:
                   mapfile -t changed_files < /tmp/changed-files.txt
                   npx prettier --check "${changed_files[@]}"
 
-                  # Validate syntax
+                  # Validate syntax. JSONC (comments, trailing commas) is tolerated,
+                  # the same way scripts/json-validation/validate-json.js treats it.
                   echo "Validating syntax..."
                   while IFS= read -r file; do
                     echo "Checking: $file"
-                    node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))" || exit 1
+                    node -e '
+                      const fs = require("fs");
+                      const content = fs.readFileSync(process.argv[1], "utf8");
+                      try {
+                        JSON.parse(content);
+                      } catch (e) {
+                        const noComments = content.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, str) => str || "");
+                        const noTrailing = noComments.replace(/("(?:\\.|[^"\\])*")|,(\s*[}\]]])/g, (m, str, close) => str || close);
+                        JSON.parse(noTrailing);
+                      }
+                    ' "$file" || exit 1
                   done < /tmp/changed-files.txt
 
             - name: Comment on PR

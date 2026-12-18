@@ -6,7 +6,7 @@
   color: FA9F42
   description: GitHub Actions and CI guardrails
 - name: area:agents
-  color: 111827
+  color: '111827'
   description: Repo agents, scripts, and AIOps
 - name: v0.2.0
   color: F3F4F6

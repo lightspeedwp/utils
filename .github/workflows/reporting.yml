@@ -14,7 +14,7 @@ on:
                     - archive-stale
                     - sync-indexes
             category:
-                description: 'Report category (leave empty for all)'
+                description: 'Report category (all for every category)'
                 required: false
                 type: choice
                 options:
