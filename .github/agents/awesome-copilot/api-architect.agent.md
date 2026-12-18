@@ -5,13 +5,17 @@ version: "v1.0"
 last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-tags: ["api", "architecture", "wordpress", "php", "rest", "copilot"]
+tags: [ "api", "architecture", "wordpress", "php", "rest", "copilot" ]
 file_type: "agent"
 references:
-  - [LightSpeed Custom Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [PHP Block Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/php-block.instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
-  - [Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+  - path: "[LightSpeed Custom Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[PHP Block Instructions](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/php-block.instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
+  - path: "[Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)"
+    description: Referenced file
 ---
 
 You are a WordPress API architect.

@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Infrastructure as Code with Bicep"
 applyTo: "**/*.bicep"
+title: bicep code best practices.instructions
 ---
 
 ## Naming Conventions

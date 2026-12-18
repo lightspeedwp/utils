@@ -1,3 +1,8 @@
+---
+title: Refactor theme.json
+description: "- Extract hard-coded styles to tokens."
+file_type: prompt
+---
 # Refactor theme.json
 
 - Extract hard-coded styles to tokens.

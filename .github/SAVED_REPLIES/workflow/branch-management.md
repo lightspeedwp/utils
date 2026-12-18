@@ -6,8 +6,11 @@ labels:
   - area:branching
   - status:needs-triage
 references:
-  - "../../BRANCHING_STRATEGY.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Branch Management Saved Reply

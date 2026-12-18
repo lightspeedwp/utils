@@ -1,3 +1,8 @@
+---
+title: Create Block Pattern
+description: "You will:"
+file_type: prompt
+---
 # Create Block Pattern
 
 You will:

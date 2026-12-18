@@ -5,21 +5,30 @@ on:
         branches: [develop]
     pull_request:
         branches: [develop]
-        types: [opened, edited, synchronize, reopened, ready_for_review, labeled, unlabeled, transferred]
+        types:
+            [
+                opened,
+                edited,
+                synchronize,
+                reopened,
+                ready_for_review,
+                labeled,
+                unlabeled,
+            ]
     issues:
         types: [opened, edited, reopened, labeled, unlabeled, transferred]
     discussion:
-        types: [created, edited, answered, reopened]
+        types: [created, edited, answered]
     workflow_dispatch:
-      inputs:
-        dry_run:
-          description: "Run without writing labels"
-          required: false
-          default: "true"
-        report_commit:
-          description: "Commit report to repo (requires contents: write)"
-          required: false
-          default: "false"
+        inputs:
+            dry_run:
+                description: 'Run without writing labels'
+                required: false
+                default: 'true'
+            report_commit:
+                description: 'Commit report to repo (requires contents: write)'
+                required: false
+                default: 'false'
 
 permissions:
     contents: read
@@ -44,38 +53,33 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
-                fetch-depth: 0
-                ref: develop
+                  fetch-depth: 0
 
             - name: Setup Node
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@v7
               with:
-                node-version: '20'
+                  node-version: '26'
 
             - name: Install dependencies
-              run: npm ci || true
+              run: npm ci
 
             - name: Sync labels with canonical set
-              run: |
-                  npm install --no-save js-yaml
-                  node .github/agents/includes/label-sync.js
+              run: node .github/agents/includes/label-sync.js
               shell: bash
               continue-on-error: false
 
             # Guardrail: Check for unknown labels in templates/types
             - name: Guardrail — Check for unknown labels in templates/types
-              run: |
-                  npm install --no-save js-yaml
-                  node .github/agents/includes/check-template-labels.js
+              run: node .github/agents/includes/check-template-labels.js
               shell: bash
               continue-on-error: false
 
             # Apply file/branch-based labels using labeler.yml (for PRs)
             - name: File/branch labeler (actions/labeler)
               if: github.event_name == 'pull_request'
-              uses: actions/labeler@v5
+              uses: actions/labeler@v7
               with:
                   repo-token: ${{ secrets.GITHUB_TOKEN }}
                   configuration-path: ${{ env.LABELER_RULES }}
@@ -84,26 +88,26 @@ jobs:
             # Run unified labeling agent for issues and PRs
             - name: Run labeling agent
               env:
-                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                DRY_RUN: ${{ inputs.dry_run || 'false' }}
-              run: node .github/agents/labeling.agent.js
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  DRY_RUN: ${{ inputs.dry_run || 'false' }}
+              run: node .github/agents/labeling.agent.cli.js
 
             - name: Generate report
               id: report
               run: |
                   mkdir -p .github/reports/labeling
-                  node .github/agents/includes/report-writer.js > .github/reports/labeling/${{ github.run_id }}.md
+                  node .github/agents/includes/report-writer.cli.js > .github/reports/labeling/${{ github.run_id }}.md
 
             - name: Upload report artifact
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
-                name: labeling-report-${{ github.run_id }}
-                path: .github/reports/labeling/${{ github.run_id }}.md
+                  name: labeling-report-${{ github.run_id }}
+                  path: .github/reports/labeling/${{ github.run_id }}.md
 
             - name: Optionally commit report
               if: ${{ inputs.report_commit == 'true' }}
               env:
-                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

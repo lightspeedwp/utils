@@ -1,17 +1,10 @@
 ---
 description: "WordPress Block Theme Development Assistant - Specialized for FSE themes, theme.json, patterns, and template architecture"
 model: "gpt-4"
-tools:
-  [
-    "codebase",
-    "editFiles",
-    "runCommands",
-    "runTasks",
-    "problems",
-    "search",
-    "usages",
-  ]
+tools: [ "codebase", "editFiles", "runCommands", "runTasks", "problems", "search", "usages" ]
 license: "GPL-3.0-or-later"
+file_type: agent
+title: WordPress Block Theme Developer
 ---
 
 # WordPress Block Theme Developer

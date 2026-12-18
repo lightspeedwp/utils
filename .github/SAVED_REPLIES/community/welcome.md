@@ -7,11 +7,17 @@ labels:
   - contrib:good-first-issue
   - status:ready
 references:
-  - "../../CONTRIBUTING.md"
-  - "../../CODE_OF_CONDUCT.md"
-  - "../../custom-instructions.md"
-  - "../../instructions/coding-standards.instructions.md"
-  - "../../instructions/block-theme/pattern-development.instructions.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../CODE_OF_CONDUCT.md
+    description: Referenced file
+  - path: ../../custom-instructions.md
+    description: Referenced file
+  - path: ../../instructions/coding-standards.instructions.md
+    description: Referenced file
+  - path: ../../instructions/block-theme/pattern-development.instructions.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Welcome to LightSpeedWP

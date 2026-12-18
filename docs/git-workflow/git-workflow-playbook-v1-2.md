@@ -4,43 +4,43 @@
 
 ---
 
-[0\) Purpose](<#0)-purpose>)
+[0\) Purpose](<#0-purpose-0-purpose>)
 
-[1\) Principles](<#1)-principles>)
+[1\) Principles](<#1-principles-1-principles>)
 
-[2\) Branching model](<#2)-branching-model>)
+[2\) Branching model](<#2-branching-model-2-branching-model>)
 
-[3\) Local dev → PR flow](<#3)-local-dev-→-pr-flow>)
+[3\) Local dev → PR flow](<#3-local-dev--pr-flow-3-local-dev--pr-flow>)
 
-[4\) Pull Request standards](<#4)-pull-request-standards>)
+[4\) Pull Request standards](<#4-pull-request-standards-4-pull-request-standards>)
 
-[5\) Testing & quality gates (CI)](<#5)-testing-&-quality-gates-(ci)>)
+[5\) Testing & quality gates (CI)](<#5-testing--quality-gates-ci-5-testing--quality-gates-ci>)
 
-[6\) Releases & environments](<#6)-releases-&-environments>)
+[6\) Releases & environments](<#6-releases--environments-6-releases--environments>)
 
-[7\) Repo hygiene & automation](<#7)-repo-hygiene-&-automation>)
+[7\) Repo hygiene & automation](<#7-repo-hygiene--automation-7-repo-hygiene--automation>)
 
-[7A) AI‑assisted contributor workflow (Copilot \+ CodeRabbit \+ Playwright)](<#7a)-ai‑assisted-contributor-workflow-(copilot-+-coderabbit-+-playwright)>)
+[7A) AI‑assisted contributor workflow (Copilot \+ CodeRabbit \+ Playwright)](<#7a-aiassisted-contributor-workflow-copilot--coderabbit--playwright-7a-aiassisted-contributor-workflow-copilot--coderabbit--playwright>)
 
-[8\) Intern quick‑start (PRs the LightSpeed way)](<#8)-intern-quick‑start-(prs-the-lightspeed-way)>)
+[8\) Intern quick‑start (PRs the LightSpeed way)](<#8-intern-quickstart-prs-the-lightspeed-way-8-intern-quickstart-prs-the-lightspeed-way>)
 
-[9\) Default community health files (org‑wide)](<#9)-default-community-health-files-(org‑wide)>)
+[9\) Default community health files (org‑wide)](<#9-default-community-health-files-orgwide-9-default-community-health-files-orgwide>)
 
-[A) CONTRIBUTING.md (ideal description & structure)](<#a)-contributing.md-(ideal-description-&-structure)>)
+[A) CONTRIBUTING.md (ideal description & structure)](<#a-contributingmd-ideal-description--structure-a-contributingmd-ideal-description--structure>)
 
-[B) CODE_OF_CONDUCT.md (ideal description & structure)](<#b)-code_of_conduct.md-(ideal-description-&-structure)>)
+[B) CODE_OF_CONDUCT.md (ideal description & structure)](<#b-code_of_conductmd-ideal-description--structure-b-code_of_conductmd-ideal-description--structure>)
 
-[10\) Example PR template (.github/pull_request_template.md)](<#10)-example-pr-template-(.github/pull_request_template.md)>)
+[10\) Example PR template (.github/pull_request_template.md)](<#10-example-pr-template-githubpull_request_templatemd-10-example-pr-template-githubpull_request_templatemd>)
 
-[11\) Example CODEOWNERS](<#11)-example-codeowners>)
+[11\) Example CODEOWNERS](<#11-example-codeowners-11-example-codeowners>)
 
-[12\) Intern FAQ (rapid answers)](<#12)-intern-faq-(rapid-answers)>)
+[12\) Intern FAQ (rapid answers)](<#12-intern-faq-rapid-answers-12-intern-faq-rapid-answers>)
 
-[13\) References & further reading](<#13)-references-&-further-reading>)
+[13\) References & further reading](<#13-references--further-reading-13-references--further-reading>)
 
-[14\) Adoption checklist (for each repo)](<#14)-adoption-checklist-(for-each-repo)>)
+[14\) Adoption checklist (for each repo)](<#14-adoption-checklist-for-each-repo-14-adoption-checklist-for-each-repo>)
 
-[15\) Version history](<#15)-version-history>)
+[15\) Version history](<#15-version-history-15-version-history>)
 
 ---
 

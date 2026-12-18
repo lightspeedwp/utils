@@ -56,7 +56,7 @@ env:
     PIPELINE_VERSION: 'v2.0.0'
     QUALITY_THRESHOLD: 80
     SECURITY_THRESHOLD: 'high'
-    NODE_VERSION: '20'
+    NODE_VERSION: '26'
     SHELLCHECK_VERSION: 'stable'
     BATS_VERSION: 'v1.10.0'
 
@@ -78,13 +78,13 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   fetch-depth: 0
 
             - name: Detect Changes
               id: changes
-              uses: dorny/paths-filter@v3
+              uses: dorny/paths-filter@v4
               with:
                   filters: |
                       scripts:
@@ -98,7 +98,7 @@ jobs:
 
             - name: Setup Node.js
               if: steps.changes.outputs.scripts == 'true'
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ env.NODE_VERSION }}
                   cache: 'npm'
@@ -217,7 +217,7 @@ jobs:
 
             - name: Upload Analysis Artifacts
               if: always() && steps.changes.outputs.scripts == 'true'
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: static-analysis-results
                   path: |
@@ -261,7 +261,7 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Setup Bats Testing Framework
               run: |
@@ -314,7 +314,7 @@ jobs:
 
             - name: Upload Test Results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: test-results-${{ matrix.test-suite }}
                   path: test-results/${{ matrix.test-suite }}/
@@ -337,17 +337,15 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Download Analysis Results
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v8
+              continue-on-error: true
               with:
                   pattern: '*-results*'
                   merge-multiple: true
-                  continue-on-error: true
-              
-            - name: static-analysis-results
-              path: reports/
+                  path: reports/
 
             - name: Evaluate Quality Gates
               id: gates
@@ -446,13 +444,13 @@ jobs:
 
         steps:
             - name: Checkout Repository
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   fetch-depth: 0
 
             - name: Setup Node.js
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ env.NODE_VERSION }}
 
@@ -517,7 +515,14 @@ jobs:
     # Final Summary Job
     pipeline-complete:
         name: 'Pipeline Complete'
-        needs: [static-analysis, testing, quality-gates, documentation, deployment-notification]
+        needs:
+            [
+                static-analysis,
+                testing,
+                quality-gates,
+                documentation,
+                deployment-notification,
+            ]
         if: always()
         runs-on: ubuntu-latest
         timeout-minutes: 5

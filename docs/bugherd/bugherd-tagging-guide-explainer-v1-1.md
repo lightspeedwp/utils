@@ -6,21 +6,21 @@
 
 [How this guide works](#how-this-guide-works)
 
-[What tags are for (and not for)](<#what-tags-are-for-(and-not-for)>)
+[What tags are for (and not for)](<#what-tags-are-for-and-not-for-what-tags-are-for-and-not-for>)
 
 [Families and where they live](#families-and-where-they-live)
 
-[“How to report” (mini-guide)](<#“how-to-report”-(mini-guide)>)
+[“How to report” (mini-guide)](<#how-to-report-mini-guide-how-to-report-mini-guide>)
 
-[Tag families explained (field glossary)](<#tag-families-explained-(field-glossary)>)
+[Tag families explained (field glossary)](<#tag-families-explained-field-glossary-tag-families-explained-field-glossary>)
 
 [Document conventions](#document-conventions)
 
-[Family section template (copy-me)](<#family-section-template-(copy-me)>)
+[Family section template (copy-me)](<#family-section-template-copy-me-family-section-template-copy-me>)
 
-[Default tags (grouped):](<#default-tags-(grouped):>)
+[Default tags (grouped):](<#default-tags-grouped>)
 
-[Example of a filled family (illustrative only)](<#example-of-a-filled-family-(illustrative-only)>)
+[Example of a filled family (illustrative only)](<#example-of-a-filled-family-illustrative-only-example-of-a-filled-family-illustrative-only>)
 
 [Sources used](#sources-used)
 
@@ -103,7 +103,7 @@ These sections make families **self-describing**, so new teammates (or clients i
 
 Duplicate this block for each family. Replace `family` with the actual family name (e.g., `status`, `type`, `area`, `comp`, `page`, `issue`, `device`, `layout`, `phase`, `env`, `theme`, `size`, `woo`, `to`, etc.). Do **not** change the field headings—keep them consistent across families.
 
-### **`family:*`**
+## **`family:*`**
 
 - **Family Description:** *\[what this family represents in one sentence\]*
 - **Purpose:** *\[why we use it; what decision it speeds up\]*

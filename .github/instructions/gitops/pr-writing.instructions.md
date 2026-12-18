@@ -1,3 +1,9 @@
+---
+title: PR Writing Instructions
+description: "- Title in Conventional Commit format (e.g., feat(cart): ...)."
+applyTo: .github/**
+file_type: instructions
+---
 # PR Writing Instructions
 
 - Title in Conventional Commit format (e.g., `feat(cart): ...`).

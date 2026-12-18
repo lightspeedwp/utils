@@ -14,4 +14,4 @@
 
 ---
 
-_This collection includes 3 curated items for **PHP MCP Server Development**._
+*This collection includes 3 curated items for **PHP MCP Server Development**.*

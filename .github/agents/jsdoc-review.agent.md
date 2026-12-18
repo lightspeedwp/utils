@@ -2,7 +2,7 @@
 name: "jsdoc-review"
 description: "Audits JavaScript/TypeScript code for JSDoc coverage, quality, and alignment with WordPress and LightSpeed standards. Identifies missing documentation, validates parameter and return type annotations, and ensures compliance with documentation best practices."
 target: "vscode"
-tools: ["read", "edit", "search"]
+tools: [ "read", "edit", "search" ]
 handoffs:
   - label: "Fix Documentation"
     agent: "jsdoc-fixer"
@@ -16,16 +16,7 @@ file_type: "agent"
 category: "documentation"
 status: "active"
 visibility: "public"
-tags:
-  [
-    "jsdoc",
-    "javascript",
-    "typescript",
-    "documentation",
-    "audit",
-    "wordpress",
-    "code-quality",
-  ]
+tags: [ "jsdoc", "javascript", "typescript", "documentation", "audit", "wordpress", "code-quality" ]
 language: "en"
 references:
   - path: ".github/agents/includes/jsdoc-audit.js"
@@ -34,9 +25,10 @@ references:
     description: "Inline documentation standards"
   - path: ".github/instructions/coding-standards.instructions.md"
     description: "Unified coding standards"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 metadata:
   guardrails: "Focus on exported functions, classes, and modules. Ensure type annotations are accurate. Validate against WordPress and LightSpeed documentation standards. Provide clear remediation suggestions."
+title: JSDoc Review Agent
 ---
 
 # JSDoc Review Agent

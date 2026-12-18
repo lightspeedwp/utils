@@ -3,6 +3,8 @@ description: "Scaffold a new block pattern with correct header"
 mode: "edit"
 model: "GPT-4"
 tools: []
+file_type: prompt
+title: Pattern Scaffold
 ---
 
 # Pattern Scaffold

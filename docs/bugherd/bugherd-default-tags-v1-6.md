@@ -13,51 +13,51 @@
 
 [Notes](#notes)
 
-[Required tag set (every task)](<#required-tag-set-(every-task)>)
+[Required tag set (every task)](<#required-tag-set-every-task-required-tag-set-every-task>)
 
-[status:\*](#status:*)
+[status:\*](#status-status)
 
-[type:\*](#type:*)
+[type:\*](#type-type)
 
-[area:\*](#area:*)
+[area:\*](#area-area)
 
-[comp:\*](#comp:*)
+[comp:\*](#comp-comp)
 
-[Optional / Recommended Families](#optional-/-recommended-families)
+[Optional / Recommended Families](#optional--recommended-families-optional--recommended-families)
 
-[phase:\*](#phase:*)
+[phase:\*](#phase-phase)
 
-[env:\*](#env:*)
+[env:\*](#env-env)
 
-[Recommended tag sets (if relevant)](<#recommended-tag-sets-(if-relevant)>)
+[Recommended tag sets (if relevant)](<#recommended-tag-sets-if-relevant-recommended-tag-sets-if-relevant>)
 
-[page:\*](#page:*)
+[page:\*](#page-page)
 
-[issue:\*](#issue:*)
+[issue:\*](#issue-issue)
 
-[device:\*](#device:*)
+[device:\*](#device-device)
 
-[layout:\*](#layout:*)
+[layout:\*](#layout-layout)
 
 [Optional Theme Family](#optional-theme-family)
 
-[theme:\*](#theme:*)
+[theme:\*](#theme-theme)
 
-[size:\* (T‑shirt effort sizing — values use CAPS)](<#size:*-(t‑shirt-effort-sizing-—-values-use-caps)>)
+[size:\* (T‑shirt effort sizing — values use CAPS)](<#size-tshirt-effort-sizing--values-use-caps-size-tshirt-effort-sizing--values-use-caps>)
 
 [WP Theme Families](#wp-theme-families)
 
-[block:\*](#block:*)
+[block:\*](#block-block)
 
-[template-part:\*](#template-part:*)
+[template-part:\*](#template-part-template-part)
 
-[template:\*](#template:*)
+[template:\*](#template-template)
 
 [Plugin Families](#plugin-families)
 
-[to:\* (Tour Operator plugin)](<#to:*-(tour-operator-plugin)>)
+[to:\* (Tour Operator plugin)](<#to-tour-operator-plugin-to-tour-operator-plugin>)
 
-[woo:\*](#woo:*)
+[woo:\*](#woo-woo)
 
 ---
 

@@ -1,9 +1,11 @@
 ---
 name: "accessibility-auditor"
 description: "WordPress Accessibility Specialist - Comprehensive WCAG auditing, testing, and remediation for WordPress sites, themes, and plugins"
-tools: ["codebase", "editFiles", "runCommands", "search", "usages", "runTests"]
+tools: [ "codebase", "editFiles", "runCommands", "search", "usages", "runTests" ]
 model: "gpt-4"
 license: "GPL-3.0-or-later"
+file_type: agent
+title: Accessibility Auditor Agent
 ---
 
 # Accessibility Auditor Agent

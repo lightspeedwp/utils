@@ -1,5 +1,8 @@
 ---
 _Note: This file follows LightSpeedWP governance, frontmatter, naming, and versioning conventions as described in [docs/VERSIONING.md](VERSIONING.md) and [.github/FRONTMATTER-SCHEMA.md](../.github/FRONTMATTER-SCHEMA.md)._
+file_type: documentation
+title: GitHub Discussions Guide
+description: This guide explains how to use, organize, and label GitHub Discussions for the LightSpeed organization. It includes best practices, recommended labels, and sugg
 ---
 
 # GitHub Discussions Guide

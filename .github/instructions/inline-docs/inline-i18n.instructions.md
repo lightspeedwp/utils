@@ -1,3 +1,9 @@
+---
+title: INLINE-I18N.md
+description: "LightSpeedWP localisation standards: .pot, .po, .mo and translator comments."
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-I18N.md
 
 LightSpeedWP **localisation** standards: `.pot`, `.po`, `.mo` and translator comments.

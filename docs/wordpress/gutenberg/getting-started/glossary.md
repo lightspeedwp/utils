@@ -128,7 +128,7 @@ A scaled down direct editing experience allowing you to edit/change/create the t
 
 ## Theme Blocks
 
-Blocks that accomplish everything possible in traditional templates using template tags (ex: Post Author Block). A full list can be found [here](https://github.com/WordPress/gutenberg/issues/22724).
+Blocks that accomplish everything possible in traditional templates using template tags (ex: Post Author Block). A full list can be found in the [full list](https://github.com/WordPress/gutenberg/issues/22724).
 
 ## TinyMCE
 

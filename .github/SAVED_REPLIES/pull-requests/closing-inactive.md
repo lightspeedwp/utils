@@ -5,7 +5,9 @@ category: "Pull Request"
 labels:
   - status:closed
 references:
-  - "../../CONTRIBUTING.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Closing Inactive PR Saved Replies

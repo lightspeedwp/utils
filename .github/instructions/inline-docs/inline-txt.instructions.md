@@ -1,3 +1,9 @@
+---
+title: INLINE-TXT.md
+description: LightSpeedWP .txt standards (notably WordPress plugin readme.txt).
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-TXT.md
 
 LightSpeedWP **.txt** standards (notably WordPress plugin `readme.txt`).

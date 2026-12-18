@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Best practices and implementation guidelines for Mermaid diagrams in LightSpeedWP documentation and README files"
 applyTo: "**/*.md"
+title: Mermaid Diagrams Implementation Guide
 ---
 
 # Mermaid Diagrams Implementation Guide
@@ -368,4 +369,4 @@ See existing diagrams in:
 - **Accessibility Guidelines**: <https://www.w3.org/WAI/tutorials/images/complex/>
 - **LightSpeed Schema**: [frontmatter.schema.json](../../schemas/frontmatter.schema.json)
 
-_Follow LightSpeed governance v2.0 and awesome-copilot integration standards for all diagram implementations._
+*Follow LightSpeed governance v2.0 and awesome-copilot integration standards for all diagram implementations.*

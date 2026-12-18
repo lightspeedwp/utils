@@ -5,9 +5,9 @@ last_updated: "2025-10-21"
 version: "v0.1.0"
 owners:
   - "lightspeedwp/maintainers"
-file_type: "guide"
+file_type: "documentation"
 category: "wordpress_guides"
-tags: ["wordpress", "security", "best practices", "checklist"]
+tags: [ "wordpress", "security", "best practices", "checklist" ]
 language: "en"
 status: "active"
 visibility: "public"

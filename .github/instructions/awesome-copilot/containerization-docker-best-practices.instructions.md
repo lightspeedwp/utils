@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "**/Dockerfile,**/Dockerfile.*,**/*.dockerfile,**/docker-compose*.yml,**/docker-compose*.yaml"
 description: "Comprehensive best practices for creating optimized, secure, and efficient Docker images and managing containers. Covers multi-stage builds, image layer optimization, security scanning, and runtime best practices."
+title: Containerization & Docker Best Practices
 ---
 
 # Containerization & Docker Best Practices
@@ -145,7 +146,7 @@ CMD ["node", "dist/main.js"]
   - **Cache Invalidation:** Changes to any layer invalidate all subsequent layers. Place frequently changing content (like source code) near the end.
   - **Multi-line Commands:** Use `\` for multi-line commands to improve readability while maintaining layer efficiency.
 - **Guidance for Copilot:**
-  - Place frequently changing instructions (e.g., `COPY . .`) _after_ less frequently changing ones (e.g., `RUN npm ci`).
+  - Place frequently changing instructions (e.g., `COPY . .`) *after* less frequently changing ones (e.g., `RUN npm ci`).
   - Combine `RUN` commands where possible to minimize layers (e.g., `RUN apt-get update && apt-get install -y ...`).
   - Clean up temporary files in the same `RUN` command (`rm -rf /var/lib/apt/lists/*`).
   - Use multi-line commands with `\` for complex operations to maintain readability.

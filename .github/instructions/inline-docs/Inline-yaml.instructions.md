@@ -1,3 +1,9 @@
+---
+title: INLINE-YAML.md
+description: LightSpeedWP YAML documentation standards (GitHub Actions, configs).
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-YAML.md
 
 LightSpeedWP **YAML** documentation standards (GitHub Actions, configs).

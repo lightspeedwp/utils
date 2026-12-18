@@ -1,10 +1,11 @@
 ---
 version: "v0.1.0"
 last_updated: "2025-11-13"
-owners: ["lightspeedwp"]
-file_type: "process-guide"
+owners: [ "lightspeedwp" ]
+file_type: "documentation"
 category: "release-management"
 description: "Authoritative release process flow from develop to main with branch and gating requirements"
+title: Release Process (develop → main)
 ---
 
 # Release Process (develop → main)

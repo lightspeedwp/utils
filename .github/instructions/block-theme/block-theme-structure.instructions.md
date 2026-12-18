@@ -1,3 +1,9 @@
+---
+title: "Instructions: Block Theme Structure"
+description: "- templates/.html → page templates; parts/.html → reusable sections."
+applyTo: "**"
+file_type: instructions
+---
 # Instructions: Block Theme Structure
 
 - `templates/*.html` → page templates; `parts/*.html` → reusable sections.

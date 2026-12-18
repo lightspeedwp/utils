@@ -7,11 +7,12 @@ owners:
   - "lightspeedwp/maintainers"
 file_type: "agent"
 category: "security"
-tags: ["wordpress", "security", "audit", "php"]
+tags: [ "wordpress", "security", "audit", "php" ]
 language: "en"
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
+title: WordPress Security Review Agent
 ---
 
 # WordPress Security Review Agent

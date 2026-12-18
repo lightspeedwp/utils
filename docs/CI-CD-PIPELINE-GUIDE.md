@@ -4,7 +4,8 @@ version: "1.0.0"
 last_updated: "2025-11-18"
 author: "LightSpeed WP Team"
 description: "Comprehensive guide for the modular shell scripts CI/CD pipeline"
-tags: ["ci-cd", "pipeline", "automation", "deployment", "monitoring"]
+tags: [ "ci-cd", "pipeline", "automation", "deployment", "monitoring" ]
+file_type: documentation
 ---
 
 # CI/CD Pipeline Guide for Modular Shell Scripts

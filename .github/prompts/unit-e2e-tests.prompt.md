@@ -1,3 +1,8 @@
+---
+title: Prompt — E2E Tests (Playwright)
+description: "Generate Playwright tests using @wordpress/e2e-test-utils-playwright to:"
+file_type: prompt
+---
 # Prompt — E2E Tests (Playwright)
 
 Generate Playwright tests using `@wordpress/e2e-test-utils-playwright` to:

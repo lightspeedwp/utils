@@ -1,3 +1,9 @@
+---
+title: INLINE-CSS.md
+description: LightSpeedWP CSS/SCSS inline documentation standards.
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-CSS.md
 
 LightSpeedWP **CSS/SCSS inline documentation** standards.

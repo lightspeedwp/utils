@@ -1,3 +1,8 @@
+---
+title: Prompt — Performance Sweep
+description: "Optimise the provided pattern:"
+file_type: prompt
+---
 # Prompt — Performance Sweep
 
 Optimise the provided pattern:

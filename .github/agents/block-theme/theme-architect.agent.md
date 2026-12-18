@@ -1,9 +1,11 @@
 ---
 name: "theme-architect"
 description: "WordPress Block Theme Architect - Specializes in FSE theme development, theme.json design systems, and template architecture"
-tools: ["codebase", "editFiles", "runCommands", "search", "usages"]
+tools: [ "codebase", "editFiles", "runCommands", "search", "usages" ]
 model: "gpt-4"
 license: "GPL-3.0-or-later"
+file_type: agent
+title: Theme Architect Agent
 ---
 
 # Theme Architect Agent

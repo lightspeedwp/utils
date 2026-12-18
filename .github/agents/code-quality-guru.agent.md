@@ -1,4 +1,5 @@
 ---
+name: "code-quality-guru"
 file_type: "agent"
 id: ls-code-quality-guru
 title: Code Quality Guru

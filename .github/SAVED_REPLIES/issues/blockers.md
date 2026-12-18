@@ -5,7 +5,9 @@ category: "Issue Management"
 labels:
   - status:blocked
 references:
-  - "../ISSUE_LABELS.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Blocked Issue Saved Replies

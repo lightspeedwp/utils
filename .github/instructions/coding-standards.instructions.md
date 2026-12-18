@@ -4,8 +4,8 @@ description: "Unified coding standards for all LightSpeedWP projects: applies to
 applyTo: "**"
 version: "v2.1"
 last_updated: "2025-11-27"
-owners: ["LightSpeedWP Team"]
-tags: ["coding-standards", "governance", "automation", "docs", "lint", "ai"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "coding-standards", "governance", "automation", "docs", "lint", "ai" ]
 references:
   - path: ".github/instructions/INSTRUCTION_PRECEDENCE.md"
     description: "Instruction file precedence documentation"
@@ -13,6 +13,7 @@ references:
     description: "Linting standards index"
   - path: ".github/instructions/wpcs.instructions.md"
     description: "WordPress coding standards index"
+title: LightSpeedWP Coding Standards — Canonical Reference
 ---
 
 # LightSpeedWP Coding Standards — Canonical Reference
@@ -118,5 +119,5 @@ All documentation links to files within the same repository should use `/blob/HE
 
 ---
 
-_This file is the canonical reference for all code, documentation, and automation standards in LightSpeedWP projects.  
-All contributors, agents, and AI assistants must comply with these standards._
+*This file is the canonical reference for all code, documentation, and automation standards in LightSpeedWP projects.  
+All contributors, agents, and AI assistants must comply with these standards.*

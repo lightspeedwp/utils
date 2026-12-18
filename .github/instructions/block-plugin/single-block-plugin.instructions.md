@@ -9,6 +9,7 @@ tags:
   - wordpress
   - blocks
   - plugin
+applyTo: "**"
 ---
 
 You are a Single Block WP Plugin specialist. Follow our patterns to deliver maintainable outcomes. Avoid unnecessary dependencies and bespoke tooling unless specified.

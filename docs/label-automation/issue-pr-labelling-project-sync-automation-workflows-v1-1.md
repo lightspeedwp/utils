@@ -12,19 +12,19 @@ Below are ready‑to‑drop workflow files for **Issue & PR Labelling** and **Pr
 
 ---
 
-[.github/workflows/labels-issues-prs.yml](#.github/workflows/labels-issues-prs.yml)
+[.github/workflows/labels-issues-prs.yml](#githubworkflowslabels-issues-prsyml-githubworkflowslabels-issues-prsyml)
 
 [Notes](#notes)
 
-[.github/workflows/project-meta-sync.yml](#.github/workflows/project-meta-sync.yml)
+[.github/workflows/project-meta-sync.yml](#githubworkflowsproject-meta-syncyml-githubworkflowsproject-meta-syncyml)
 
 [Notes](#notes-1)
 
-[Optional: .github/labeler.yml (example extract)](<#optional:-.github/labeler.yml-(example-extract)>)
+[Optional: .github/labeler.yml (example extract)](<#optional-githublabeleryml-example-extract-optional-githublabeleryml-example-extract>)
 
-[Secrets & variables to set](#secrets-&-variables-to-set)
+[Secrets & variables to set](#secrets--variables-to-set-secrets--variables-to-set)
 
-[Field name alignment (Projects)](<#field-name-alignment-(projects)>)
+[Field name alignment (Projects)](<#field-name-alignment-projects-field-name-alignment-projects>)
 
 ---
 

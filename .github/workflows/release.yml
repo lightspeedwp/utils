@@ -3,26 +3,26 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: 'Comma-separated package scope (optional)'
+        description: "Comma-separated package scope (optional)"
         required: false
-        default: ''
+        default: ""
 jobs:
   lint:
-    uses: ./.github/workflows/lint.yml  # reuse if using reusable workflows; else inline
+    uses: ./.github/workflows/lint.yml # reuse if using reusable workflows; else inline
   release:
-    needs: [lint]  # hard gate
+    needs: [lint] # hard gate
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: develop
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 'lts/*'
+          node-version: "lts/*"
       - name: Install
         run: npm ci
       - name: Run Release Agent

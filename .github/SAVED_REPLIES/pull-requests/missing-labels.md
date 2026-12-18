@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-triage
 references:
-  - "../../PR_LABELS.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../PR_LABELS.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # PR Label Enforcement Saved Replies

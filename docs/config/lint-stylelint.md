@@ -1,11 +1,11 @@
 ---
-file_type: "tool-config"
+file_type: "documentation"
 title: "Stylelint Configuration"
 description: "CSS/SCSS linting configuration for WordPress coding standards"
 version: "v1.0"
 last_updated: "2025-11-20"
 maintainer: "LightSpeed Team"
-tags: ["stylelint", "css", "scss", "linting", "wordpress"]
+tags: [ "stylelint", "css", "scss", "linting", "wordpress" ]
 ---
 
 # Stylelint Configuration

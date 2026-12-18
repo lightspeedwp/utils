@@ -1,3 +1,8 @@
+---
+title: "Prompt: Accessibility Audit (Pattern/Component)"
+description: Audit the provided markup or block pattern for WCAG 2.1 AA.
+file_type: prompt
+---
 # Prompt: Accessibility Audit (Pattern/Component)
 
 Audit the provided markup or block pattern for WCAG 2.1 AA.

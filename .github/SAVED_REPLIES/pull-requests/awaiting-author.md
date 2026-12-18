@@ -5,7 +5,9 @@ category: "Pull Request"
 labels:
   - status:needs-author-feedback
 references:
-  - "../../CONTRIBUTING.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Awaiting Author Response Saved Replies

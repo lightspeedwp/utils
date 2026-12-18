@@ -2,6 +2,8 @@
 description: "Perform comprehensive accessibility audit for WordPress websites, themes, and plugins using WCAG 2.1 AA standards"
 mode: "ask"
 license: "GPL-3.0-or-later"
+file_type: prompt
+title: Accessibility Audit & Testing
 ---
 
 # Accessibility Audit & Testing

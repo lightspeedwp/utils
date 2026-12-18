@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Angular-specific coding standards and best practices"
 applyTo: "**/*.ts, **/*.html, **/*.scss, **/*.css"
+title: Angular Development Instructions
 ---
 
 # Angular Development Instructions

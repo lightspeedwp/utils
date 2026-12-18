@@ -6,8 +6,9 @@ version: "v2.0"
 last_updated: "2025-12-02"
 author: "LightSpeedWP"
 maintainer: "Ash Shaw"
-tags: ["lightspeed", "copilot", "instructions", "awesome-copilot", "agents"]
+tags: [ "lightspeed", "copilot", "instructions", "awesome-copilot", "agents" ]
 type: "instructions-index"
+applyTo: "**"
 ---
 
 # Awesome Copilot Instructions (LightSpeedWP)

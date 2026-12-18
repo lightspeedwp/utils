@@ -1,25 +1,9 @@
 ---
 mode: "agent"
 description: "Create a new specification file for the solution, optimized for Generative AI consumption."
-tools:
-  [
-    "changes",
-    "codebase",
-    "edit/editFiles",
-    "extensions",
-    "fetch",
-    "githubRepo",
-    "openSimpleBrowser",
-    "problems",
-    "runTasks",
-    "search",
-    "searchResults",
-    "terminalLastCommand",
-    "terminalSelection",
-    "testFailure",
-    "usages",
-    "vscodeAPI",
-  ]
+tools: [ "changes", "codebase", "edit/editFiles", "extensions", "fetch", "githubRepo", "openSimpleBrowser", "problems", "runTasks", "search", "searchResults", "terminalLastCommand", "terminalSelection", "testFailure", "usages", "vscodeAPI" ]
+file_type: prompt
+title: Create Specification
 ---
 
 # Create Specification

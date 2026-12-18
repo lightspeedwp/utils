@@ -28,4 +28,4 @@ Tools and guidance for software project planning, feature breakdown, epic manage
 
 ---
 
-_This collection includes 17 curated items for **Project Planning & Management**._
+*This collection includes 17 curated items for **Project Planning & Management**.*

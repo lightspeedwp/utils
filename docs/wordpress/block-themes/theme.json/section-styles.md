@@ -354,3 +354,5 @@ Use selectors by **block wrapper class** plus the auto `is-style-{slug}` class, 
 - [Styles in the Editor – Block Editor Handbook - Developer.WordPress.org](https://developer.wordpress.org/block-editor/explanations/architecture/styles/)
 
 ---
+
+[1]: https://developer.wordpress.org/

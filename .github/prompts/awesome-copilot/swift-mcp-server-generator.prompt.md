@@ -1,6 +1,8 @@
 ---
 description: "Generate a complete Model Context Protocol server project in Swift using the official MCP Swift SDK package."
 mode: agent
+file_type: prompt
+title: Swift MCP Server Generator
 ---
 
 # Swift MCP Server Generator

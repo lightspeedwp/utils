@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"]
+applyTo: [ "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs" ]
 description: "Apply WordPress JavaScript coding standards (formatting, naming, patterns)."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: WordPress JavaScript Coding Standards
 ---
 
 # WordPress JavaScript Coding Standards
@@ -94,7 +95,7 @@ These rules encourage liberal spacing for improved developer readability. The mi
 
 - Indentation with tabs.
 - No whitespace at the end of line or on blank lines.
-- Lines should usually be no longer than 80 characters, and should not exceed 100 (counting tabs as 4 spaces). _This is a "soft" rule, but long lines generally indicate unreadable or disorganized code._
+- Lines should usually be no longer than 80 characters, and should not exceed 100 (counting tabs as 4 spaces). *This is a "soft" rule, but long lines generally indicate unreadable or disorganized code.*
 - `if`/`else`/`for`/`while`/`try` blocks should always use braces, and always go on multiple lines.
 - Unary special-character operators (e.g., `++`, `--`) must not have space next to their operand.
 - Any `,` and `;` must not have preceding space.

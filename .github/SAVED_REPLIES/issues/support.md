@@ -6,9 +6,13 @@ labels:
   - type:support
   - status:needs-triage
 references:
-  - "../../SUPPORT.md"
-  - "../../CONTRIBUTING.md"
-  - "../../README.md"
+  - path: ../../SUPPORT.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../README.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Support Question Saved Replies

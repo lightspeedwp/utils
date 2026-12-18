@@ -179,7 +179,7 @@ For new contributors or maintainers:
 
 ---
 
-_This directory is the central hub for all LightSpeed automation configuration. See [Automation Governance](../AUTOMATION_GOVERNANCE.md) for complete policies and procedures._
+*This directory is the central hub for all LightSpeed automation configuration. See [Automation Governance](../AUTOMATION_GOVERNANCE.md) for complete policies and procedures.*
 
 ---
 

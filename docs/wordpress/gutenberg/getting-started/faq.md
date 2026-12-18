@@ -189,7 +189,7 @@ Ultimately, Blocks are designed to be visually representative of the final look,
 
 ### Is Gutenberg made to be properly accessible?
 
-Accessibility is not an afterthought. Not every aspect of Gutenberg is accessible at the moment. You can check logged issues [here](https://github.com/WordPress/gutenberg/labels/Accessibility%20%28a11y%29). We understand that WordPress is for everyone, and that accessibility is about inclusion. This is a key value for us.
+Accessibility is not an afterthought. Not every aspect of Gutenberg is accessible at the moment. You can check logged issues [logged accessibility issues](https://github.com/WordPress/gutenberg/labels/Accessibility%20%28a11y%29). We understand that WordPress is for everyone, and that accessibility is about inclusion. This is a key value for us.
 
 If you would like to contribute to the accessibility of Gutenberg, we can always use more people to test and contribute.
 

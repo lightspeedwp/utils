@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems", "search"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems", "search" ]
 description: "Get best practices for developing applications with Spring Boot."
+file_type: prompt
+title: Spring Boot Best Practices
 ---
 
 # Spring Boot Best Practices

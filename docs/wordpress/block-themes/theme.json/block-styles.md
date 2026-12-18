@@ -56,3 +56,5 @@ Explains section styles and block style variations for WordPress container block
 ## Reference links
 
 - [Rich Tabor: WordPress 6.6 Section Styles](https://rich.blog/wordpress-6-6/)
+
+[4]: https://developer.wordpress.org/

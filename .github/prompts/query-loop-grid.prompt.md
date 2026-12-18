@@ -1,3 +1,8 @@
+---
+title: Prompt — Query Loop Grid (Block-Type)
+description: "Create a block-type pattern for Query Loop:"
+file_type: prompt
+---
 # Prompt — Query Loop Grid (Block-Type)
 
 Create a block-type pattern for Query Loop:

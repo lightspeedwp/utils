@@ -1,4 +1,5 @@
 ---
+name: "reporting"
 file_type: "agent"
 title: "Reporting Chatmode"
 description: "Interactive chatmode for creating, organising, and maintaining reports following LightSpeed standards. Guides users through report creation with proper structure and categorisation."
@@ -242,4 +243,4 @@ I'll verify:
 
 ---
 
-_Reporting Chatmode - Your guide to well-organised documentation._
+*Reporting Chatmode - Your guide to well-organised documentation.*

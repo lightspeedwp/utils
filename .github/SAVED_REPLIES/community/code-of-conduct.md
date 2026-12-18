@@ -6,7 +6,9 @@ labels:
   - area:community
   - status:needs-triage
 references:
-  - "../../CODE_OF_CONDUCT.md"
+  - path: ../../CODE_OF_CONDUCT.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Code of Conduct Saved Reply

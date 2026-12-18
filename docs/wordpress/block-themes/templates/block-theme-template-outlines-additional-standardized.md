@@ -80,7 +80,7 @@
   - Provide XML feed output for site content (RSS/Atom).
 - Minimum blocks:
   - These are PHP/XML templates at the theme root and must output valid XML, not block HTML.
-  - Proper <?xml ... ?> declaration and channel metadata; loop over posts outputting <item>/<entry> with required elements.
+  - Proper `<?xml ... ?>` declaration and channel metadata; loop over posts outputting `<item>`/`<entry>` with required elements.
 - Notes:
   - Do not include HTML template parts in feed templates. Ensure correct content-type and escaping.
 

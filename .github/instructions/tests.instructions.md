@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Index of all LightSpeed test standards: workflows, agents, Bats, Playwright, Jest, PHPUnit, Python, etc."
 applyTo: "all projects"
+title: 🧪 Test Standards Index
 ---
 
 # 🧪 Test Standards Index
@@ -167,7 +168,7 @@ graph LR
 
 ---
 
-_This testing framework ensures reliable, maintainable code across the LightSpeedWP organization. See [Automation Governance](../AUTOMATION_GOVERNANCE.md) for quality assurance policies._
+*This testing framework ensures reliable, maintainable code across the LightSpeedWP organization. See [Automation Governance](../AUTOMATION_GOVERNANCE.md) for quality assurance policies.*
 
 ---
 

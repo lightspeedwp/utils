@@ -2,7 +2,7 @@
 name: "branding"
 description: "Unified agent for automating insertion and management of headers, footers, and badges in Markdown documentation files, using schema-driven configuration."
 target: "github-copilot"
-tools: ["read", "edit", "search", "shell"]
+tools: [ "read", "edit", "search", "shell" ]
 handoffs:
   - label: "Validate Branding"
     agent: "doc-validator"
@@ -16,7 +16,7 @@ file_type: "agent"
 category: "automation"
 status: "active"
 visibility: "public"
-tags: ["branding", "header", "footer", "badges", "automation", "documentation"]
+tags: [ "branding", "header", "footer", "badges", "automation", "documentation" ]
 language: "en"
 references:
   - path: "schemas/header-footer-agent/agent-config.schema.json"
@@ -29,9 +29,10 @@ references:
     description: "Implementation script"
   - path: ".github/workflows/branding.yml"
     description: "GitHub Actions workflow"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 metadata:
   guardrails: "Never overwrite content outside designated blocks. Always create backups before modifications. Validate configuration schema before applying. Respect file-specific opt-out markers."
+title: branding.agent
 ---
 
 ## Branding Agent Specification

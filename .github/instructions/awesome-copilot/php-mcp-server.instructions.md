@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Best practices for building Model Context Protocol servers in PHP using the official PHP SDK with attribute-based discovery and multiple transport options"
 applyTo: "**/*.php"
+title: PHP MCP Server Development Best Practices
 ---
 
 # PHP MCP Server Development Best Practices

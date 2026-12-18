@@ -1,12 +1,12 @@
 ---
-file_type: "instructions"
 title: "JSDoc Review Agent Instructions"
 description: "Instructions for JSDoc Review Agent: Audits JS/TS code for JSDoc coverage, quality, and standards."
 version: "v1.0"
 last_updated: "2025-10-23"
-owners: ["lightspeedwp/maintainers"]
-tags: ["agents", "jsdoc", "instructions", "documentation", "audit"]
+owners: [ "lightspeedwp/maintainers" ]
+tags: [ "agents", "jsdoc", "instructions", "documentation", "audit" ]
 file_type: "instructions"
+applyTo: .github/agents/**
 ---
 
 # JSDoc Review Agent Instructions

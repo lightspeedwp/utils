@@ -7,15 +7,15 @@ A maximal but sane set of allowed **branch prefixes** for client projects. Use t
 
 ---
 
-[Shared core (use in both templates)](<#shared-core-(use-in-both-templates)>)
+[Shared core (use in both templates)](<#shared-core-use-in-both-templates-shared-core-use-in-both-templates>)
 
-[Client‑specific (optional)](<#client‑specific-(optional)>)
+[Client‑specific (optional)](<#clientspecific-optional-clientspecific-optional>)
 
 [Examples](#examples)
 
 [One regex to enforce](#one-regex-to-enforce)
 
-[Mapping to Issue Types (for automations)](<#mapping-to-issue-types-(for-automations)>)
+[Mapping to Issue Types (for automations)](<#mapping-to-issue-types-for-automations-mapping-to-issue-types-for-automations>)
 
 [Tips](#tips)
 

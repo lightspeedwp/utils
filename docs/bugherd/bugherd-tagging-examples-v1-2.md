@@ -4,37 +4,37 @@
 
 ---
 
-[1\) Checkout error blocks payment](<#1)-checkout-error-blocks-payment>)
+[1\) Checkout error blocks payment](<#1-checkout-error-blocks-payment-1-checkout-error-blocks-payment>)
 
-[2\) Post‑launch typo on CTA section](<#2)-post‑launch-typo-on-cta-section>)
+[2\) Post‑launch typo on CTA section](<#2-postlaunch-typo-on-cta-section-2-postlaunch-typo-on-cta-section>)
 
-[3\) LCP slow on homepage hero](<#3)-lcp-slow-on-homepage-hero>)
+[3\) LCP slow on homepage hero](<#3-lcp-slow-on-homepage-hero-3-lcp-slow-on-homepage-hero>)
 
-[4\) Contrast fails on mobile form labels (A11y/Device)](<#4)-contrast-fails-on-mobile-form-labels-(a11y/device)>)
+[4\) Contrast fails on mobile form labels (A11y/Device)](<#4-contrast-fails-on-mobile-form-labels-a11ydevice-4-contrast-fails-on-mobile-form-labels-a11ydevice>)
 
-[5\) Theme token mismatch for headings (Comp/Theme)](<#5)-theme-token-mismatch-for-headings-(comp/theme)>)
+[5\) Theme token mismatch for headings (Comp/Theme)](<#5-theme-token-mismatch-for-headings-comptheme-5-theme-token-mismatch-for-headings-comptheme>)
 
-[6\) FAQ page anchor links broken (Page/Issue)](<#6)-faq-page-anchor-links-broken-(page/issue)>)
+[6\) FAQ page anchor links broken (Page/Issue)](<#6-faq-page-anchor-links-broken-pageissue-6-faq-page-anchor-links-broken-pageissue>)
 
-[7\) Mega‑menu overflows on tablet landscape (Device/Layout)](<#7)-mega‑menu-overflows-on-tablet-landscape-(device/layout)>)
+[7\) Mega‑menu overflows on tablet landscape (Device/Layout)](<#7-megamenu-overflows-on-tablet-landscape-devicelayout-7-megamenu-overflows-on-tablet-landscape-devicelayout>)
 
-[8\) Testimonials switched to grid (Layout/Area)](<#8)-testimonials-switched-to-grid-(layout/area)>)
+[8\) Testimonials switched to grid (Layout/Area)](<#8-testimonials-switched-to-grid-layoutarea-8-testimonials-switched-to-grid-layoutarea>)
 
-[9\) Button block spacing regression (Block)](<#9)-button-block-spacing-regression-(block)>)
+[9\) Button block spacing regression (Block)](<#9-button-block-spacing-regression-block-9-button-block-spacing-regression-block>)
 
-[10\) Header alignment off after logo swap (Template‑part)](<#10)-header-alignment-off-after-logo-swap-(template‑part)>)
+[10\) Header alignment off after logo swap (Template‑part)](<#10-header-alignment-off-after-logo-swap-templatepart-10-header-alignment-off-after-logo-swap-templatepart>)
 
-[11\) Category archive pagination incorrect (Template)](<#11)-category-archive-pagination-incorrect-(template)>)
+[11\) Category archive pagination incorrect (Template)](<#11-category-archive-pagination-incorrect-template-11-category-archive-pagination-incorrect-template>)
 
-[12\) Wetu importer mapping missing fields (TO plugin)](<#12)-wetu-importer-mapping-missing-fields-(to-plugin)>)
+[12\) Wetu importer mapping missing fields (TO plugin)](<#12-wetu-importer-mapping-missing-fields-to-plugin-12-wetu-importer-mapping-missing-fields-to-plugin>)
 
-[13\) Mini‑cart totals mismatch (Woo)](<#13)-mini‑cart-totals-mismatch-(woo)>)
+[13\) Mini‑cart totals mismatch (Woo)](<#13-minicart-totals-mismatch-woo-13-minicart-totals-mismatch-woo>)
 
-[14\) Define DS tokens for new brand (Theme)](<#14)-define-ds-tokens-for-new-brand-(theme)>)
+[14\) Define DS tokens for new brand (Theme)](<#14-define-ds-tokens-for-new-brand-theme-14-define-ds-tokens-for-new-brand-theme>)
 
-[15\) Gate UAT for sign‑off (Phase/Env)](<#15)-gate-uat-for-sign‑off-(phase/env)>)
+[15\) Gate UAT for sign‑off (Phase/Env)](<#15-gate-uat-for-signoff-phaseenv-15-gate-uat-for-signoff-phaseenv>)
 
-[16\) Unknown complexity — requires research (Size)](<#16)-unknown-complexity-—-requires-research-(size)>)
+[16\) Unknown complexity — requires research (Size)](<#16-unknown-complexity--requires-research-size-16-unknown-complexity--requires-research-size>)
 
 ---
 

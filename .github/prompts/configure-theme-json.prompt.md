@@ -2,6 +2,8 @@
 description: "Configure theme.json with design tokens, typography scales, color palettes, and global styles for WordPress block themes"
 mode: "ask"
 license: "GPL-3.0-or-later"
+file_type: prompt
+title: Configure Theme.json Design System
 ---
 
 # Configure Theme.json Design System

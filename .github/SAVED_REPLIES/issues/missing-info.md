@@ -4,6 +4,7 @@ description: "Prompt for missing reproduction steps, environment details, or scr
 category: "Issue"
 labels:
   - status:needs-more-info
+file_type: saved-reply
 ---
 
 # Missing Information Saved Reply

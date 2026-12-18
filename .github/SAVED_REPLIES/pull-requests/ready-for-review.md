@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-review
 references:
-  - "../../CONTRIBUTING.md"
-  - "../../pull_request_template.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../pull_request_template.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Ready for Review Saved Replies

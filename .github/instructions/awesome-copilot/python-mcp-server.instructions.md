@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Instructions for building Model Context Protocol (MCP) servers using the Python SDK"
 applyTo: "**/*.py, **/pyproject.toml, **/requirements.txt"
+title: Python MCP Server Development
 ---
 
 # Python MCP Server Development

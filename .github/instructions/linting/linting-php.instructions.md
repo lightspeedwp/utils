@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.php"]
+applyTo: [ "**/*.php" ]
 description: "Lint PHP files using PHPCS and WordPress coding standards; automate with scripts, CI workflow, and pre-commit hooks."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["php", "phpcs", "lint", "wordpress", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "php", "phpcs", "lint", "wordpress", "automation" ]
+title: Role
 ---
 
 # Role
@@ -18,7 +19,7 @@ You are the PHP code style and standards enforcer for LightSpeed projects. Use P
 - Rulesets: `WordPress`, `WordPress-Docs`, `WordPress-Extra`
 - Config: [`phpcs.xml.dist`](../../phpcs.xml.dist)
 - Editor: [`.editorconfig`](../../.editorconfig)
-- NPM script (if using npm): _not required; use Composer scripts instead_
+- NPM script (if using npm): *not required; use Composer scripts instead*
 - Composer script: `"lint": "phpcs -q"`
 - CI: Linting is enforced via [`.github/workflows/lint.yml`](../../.github/workflows/lint.yml)
 - Pre-commit: Add Husky or local Git hook for PHP linting

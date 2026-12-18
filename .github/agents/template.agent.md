@@ -6,13 +6,13 @@ version: "v1.0"
 last_updated: "2025-11-25"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-owners: ["lightspeedwp/maintainers"]
-tags: ["template", "scaffold", "agent-development"]
+owners: [ "lightspeedwp/maintainers" ]
+tags: [ "template", "scaffold", "agent-development" ]
 category: "development"
 status: "active"
 visibility: "public"
 target: "vscode"
-tools: ["read", "edit", "search"]
+tools: [ "read", "edit", "search" ]
 references:
   - path: ".github/agents/template.agent.js"
     description: "JavaScript implementation template"
@@ -24,6 +24,7 @@ references:
     description: "Agent development guidelines"
 metadata:
   guardrails: "Follow LightSpeed coding standards. Include comprehensive tests. Document all functionality. Validate against schema."
+title: Template Agent Specification
 ---
 
 # Template Agent Specification

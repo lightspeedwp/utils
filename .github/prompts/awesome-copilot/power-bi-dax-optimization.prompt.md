@@ -2,7 +2,9 @@
 mode: "agent"
 description: "Comprehensive Power BI DAX formula optimization prompt for improving performance, readability, and maintainability of DAX calculations."
 model: "gpt-4.1"
-tools: ["microsoft.docs.mcp"]
+tools: [ "microsoft.docs.mcp" ]
+file_type: prompt
+title: Power BI DAX Formula Optimizer
 ---
 
 # Power BI DAX Formula Optimizer

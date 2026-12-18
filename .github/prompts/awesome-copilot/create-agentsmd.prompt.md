@@ -1,6 +1,8 @@
 ---
 description: "Prompt for generating an AGENTS.md file for a repository"
 mode: "agent"
+file_type: prompt
+title: Create high‑quality AGENTS.md file
 ---
 
 # Create high‑quality AGENTS.md file

@@ -5,7 +5,7 @@ version: "v1.0"
 last_updated: "2025-10-24"
 maintainer: "LightSpeed Engineering"
 tags: ["copilot", "ai", "templates", "automation", "development"]
-file_type: "templates"
+file_type: "documentation"
 ---
 
 # 🤖 Copilot Templates Directory
@@ -182,7 +182,7 @@ Copilot templates integrate with:
 
 ---
 
-_This directory enhances development productivity through AI-assisted workflows. See [Custom Instructions](../custom-instructions.md) for organization-wide Copilot configuration._
+*This directory enhances development productivity through AI-assisted workflows. See [Custom Instructions](../custom-instructions.md) for organization-wide Copilot configuration.*
 
 ---
 

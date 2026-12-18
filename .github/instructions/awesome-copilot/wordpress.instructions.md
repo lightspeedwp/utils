@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "wp-content/plugins/**,wp-content/themes/**,**/*.php,**/*.inc,**/*.js,**/*.jsx,**/*.ts,**/*.tsx,**/*.css,**/*.scss,**/*.json"
 description: "Coding, security, and testing rules for WordPress plugins and themes"
+title: WordPress Development — Copilot Instructions
 ---
 
 # WordPress Development — Copilot Instructions

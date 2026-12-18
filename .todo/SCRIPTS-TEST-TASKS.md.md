@@ -2,7 +2,7 @@
 
 - **Description**: update the main scripts/ and tests/ folder and sub-folder README.md files, create missing README.md files. explain how the includes folder is shared to many of the other scripts list which scripts they relate to make it clear how these files help other files. Explain the relationship of .sh scripts to related .bats files in the tests/ folder, list what tests have been created and create stubs for tests are missing.
 
-##### scripts — Automation & Utilities
+## scripts — Automation & Utilities
 
 This directory contains all automation, utility, and maintenance scripts for the LightSpeedWP project. Scripts are grouped by function for modularity, maintainability, and testability.
 
@@ -81,7 +81,7 @@ For .js/.cjs/.mjs: Jest-style test stub.
 For .sh: Bats test stub.
 Output all new starter tests in a single Markdown file (scripts/test_README.md), grouped by script.
 
-##### Starter Tests for Untested Scripts
+### Starter Tests for Untested Scripts
 
 Plan (step-by-step):
 
@@ -152,7 +152,7 @@ File: tests/utility/validate-release.bats
 
 Expand these stubs with real assertions and edge cases as you develop each script.
 
-##### Example Test
+#### Example Test
 
 ---
 
@@ -232,9 +232,9 @@ Run with --dry-run, expect dry-run output.
 Run with --test for a known test, expect correct behaviour.
 Jest Test File Structure Advice:
 
-Current: Jest tests are in /tests/<subfolder>/<file>.test.js.
+Current: Jest tests are in /tests/`<subfolder>`/`<file>`.test.js.
 Jest Convention: Tests should be in **tests** subfolder next to the script, e.g. scripts/utility/**tests**/build-label-alias-map.test.js.
-Action: Move each .test.js from /tests/<subfolder>/ to scripts/<subfolder>/**tests**/ and update imports if needed.
+Action: Move each .test.js from /tests/`<subfolder>`/ to scripts/`<subfolder>`/**tests**/ and update imports if needed.
 
 1. Bats Tests for run-utility-tests.sh
    Place in: scripts/utility/test_run-utility-tests.sh
@@ -297,18 +297,18 @@ setup() {
 1. Jest Test File Structure Advice
    Current:
 
-Jest tests are in /tests/<subfolder>/<file>.test.js.
+Jest tests are in /tests/`<subfolder>`/`<file>`.test.js.
 
 Recommended (Jest convention):
 
-Move each .test.js to the corresponding scripts/<subfolder>/**tests**/ directory.
+Move each .test.js to the corresponding scripts/`<subfolder>`/**tests**/ directory.
 Example:
 From: build-label-alias-map.test.js
 To: scripts/utility/**tests**/build-label-alias-map.test.js
 Steps:
 
-For each JS file in scripts/<subfolder>/\*.js, ensure a **tests** subfolder exists.
-Move the corresponding .test.js from /tests/<subfolder>/ to scripts/<subfolder>/**tests**/.
+For each JS file in scripts/`<subfolder>`/\*.js, ensure a **tests** subfolder exists.
+Move the corresponding .test.js from /tests/`<subfolder>`/ to scripts/`<subfolder>`/**tests**/.
 Update any relative imports in the test files if needed (e.g., require('../../build-label-alias-map')).
 Remove the old test files from tests.
 Benefits:

@@ -2,21 +2,31 @@
 name: "❓ Help / Support"
 about: "Submit your WordPress-related questions or support requests."
 title: "[Help] <Short summary>"
-labels: [question, support, status:needs-triage]
+labels: [ question, support, status:needs-triage ]
 assignees: []
 projects: []
 milestone: ""
-file_type: help
+file_type: documentation
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+description: Thank you for reaching out! This form is for general questions or support requests related to WordPress usage, configuration, or integration with this project.
 ---
 
 <!--

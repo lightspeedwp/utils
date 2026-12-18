@@ -1,3 +1,9 @@
+---
+title: Instruction — Governance
+description: Policies
+applyTo: .github/**
+file_type: instructions
+---
 # Instruction — Governance
 
 **Policies**

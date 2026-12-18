@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*test*.*", "**/__tests__/**"]
+applyTo: [ "**/*test*.*", "**/__tests__/**" ]
 description: "Enforce consistent test style and practices for JS/TS (Jest, Playwright), Python (pytest), shell (Bats), and automate with scripts and CI."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["testing", "jest", "playwright", "pytest", "bats", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "testing", "jest", "playwright", "pytest", "bats", "lint", "automation" ]
+title: Role
 ---
 
 # Role

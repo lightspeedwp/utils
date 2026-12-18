@@ -1,4 +1,5 @@
 ---
+file_type: "documentation"
 title: "LightSpeedWP .github Repository Tasks"
 description: "Comprehensive task list for documentation updates and schema compliance across the LightSpeedWP .github repository"
 version: "v1.0"
@@ -7,13 +8,17 @@ author: "LightSpeedWP Team"
 maintainer: "Ash Shaw"
 tags: ["tasks", "documentation", "schema", "frontmatter", "cross-references"]
 type: "task-list"
-status: "in-progress"
+status: "active"
 progress: "6/13 completed (46%)"
 references:
-  - "docs/FRONTMATTER-SCHEMA.md"
-  - ".github/instructions/agents.instructions.md"
-  - ".github/instructions/linting.instructions.md"
-  - ".github/instructions/tests.instructions.md"
+  - path: "docs/FRONTMATTER-SCHEMA.md"
+    description: "Referenced file"
+  - path: ".github/instructions/agents.instructions.md"
+    description: "Referenced file"
+  - path: ".github/instructions/linting.instructions.md"
+    description: "Referenced file"
+  - path: ".github/instructions/tests.instructions.md"
+    description: "Referenced file"
 ---
 
 ## Overview
@@ -55,7 +60,7 @@ gantt
 
 ## Task List
 
-#### Task 1: Update agents folder documentation
+### Task 1: Update agents folder documentation
 
 - **Status**: ⏳ Pending
 - **Description**: Create comprehensive README for agents folder with links to agents.instructions.md, workflows, and agent trigger documentation. Include mermaid diagrams for agent ecosystem visualization.
@@ -359,7 +364,7 @@ Community health files like CONTRIBUTING.md, CODE_OF_CONDUCT.md
 
 ## Task List
 
-#### Task 1: Update agents folder documentation
+### Task 1: Update agents folder documentation
 
 - **Status**: ✅ Completed
 - **Description**: Create comprehensive README for agents folder with links to agents.instructions.md, workflows, and agent trigger documentation. Include mermaid diagrams for agent ecosystem visualization.

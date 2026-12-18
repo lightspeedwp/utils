@@ -6,10 +6,11 @@ last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 model: GPT-4.1
-tags: ["typescript", "mcp", "server", "sdk", "copilot"]
+tags: [ "typescript", "mcp", "server", "sdk", "copilot" ]
 file_type: "agent"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

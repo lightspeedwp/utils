@@ -1,3 +1,8 @@
+---
+title: "Prompt: Secure a PHP Render Callback"
+description: Given a callback, add sanitization/escaping and capability checks as needed.
+file_type: prompt
+---
 # Prompt: Secure a PHP Render Callback
 
 Given a callback, add sanitization/escaping and capability checks as needed.

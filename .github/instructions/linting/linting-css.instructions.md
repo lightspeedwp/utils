@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.css", "**/*.scss", "**/*.sass"]
+applyTo: [ "**/*.css", "**/*.scss", "**/*.sass" ]
 description: "Lint and format CSS, SCSS, and Sass files using stylelint (with project config), Prettier, and automation scripts."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["css", "stylelint", "prettier", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "css", "stylelint", "prettier", "lint", "automation" ]
+title: Role
 ---
 
 # Role

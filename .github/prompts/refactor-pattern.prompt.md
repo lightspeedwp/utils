@@ -1,3 +1,8 @@
+---
+title: Prompt — Refactor Pattern
+description: "Refactor this pattern to LS standards:"
+file_type: prompt
+---
 # Prompt — Refactor Pattern
 
 Refactor this pattern to LS standards:

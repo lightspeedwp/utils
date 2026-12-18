@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Guidelines for building TanStack Start applications"
 applyTo: "**/*.ts, **/*.tsx, **/*.js, **/*.jsx, **/*.css, **/*.scss, **/*.json"
+title: TanStack Start with Shadcn/ui Development Guide
 ---
 
 # TanStack Start with Shadcn/ui Development Guide

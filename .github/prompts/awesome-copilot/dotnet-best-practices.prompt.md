@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Ensure .NET/C# code meets best practices for the solution/project."
+file_type: prompt
+title: .NET/C# Best Practices
 ---
 
 # .NET/C# Best Practices
@@ -36,7 +38,7 @@ Your task is to ensure .NET/C# code in ${selection} meets the best practices spe
 ## Async/Await Patterns
 
 - Use async/await for all I/O operations and long-running tasks
-- Return Task or Task<T> from async methods
+- Return Task or Task`<T>` from async methods
 - Use ConfigureAwait(false) where appropriate
 - Handle async exceptions properly
 

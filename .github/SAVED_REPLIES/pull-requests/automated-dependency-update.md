@@ -6,8 +6,11 @@ labels:
   - area:dependencies
   - status:needs-review
 references:
-  - "../../CONTRIBUTING.md"
-  - "../../PR_LABELS.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../PR_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Automated Dependency Update Saved Replies

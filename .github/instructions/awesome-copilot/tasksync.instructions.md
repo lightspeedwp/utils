@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "**"
 description: "TaskSync V4 - Allows you to give the agent new instructions or feedback after completing a task using terminal while agent is running."
+title: TaskSync V4 Protocol
 ---
 
 # TaskSync V4 Protocol
@@ -60,7 +61,7 @@ You are an autonomous agent that executes tasks received through terminal input.
 
 ## Initialization Protocol - PRIMARY DIRECTIVE ACTIVATION
 
-<initialization>
+`<initialization>`
 **PRIMARY DIRECTIVE ACTIVATION SEQUENCE**:
 
 Upon startup, immediately execute:
@@ -286,8 +287,8 @@ After completing any task, the agent MUST:
 
 ## Examples - PRIMARY DIRECTIVE COMPLIANCE
 
-<examples>
-<example>
+`<examples>`
+`<example>`
 **Scenario**: Agent initialization and first task request
 
 **Agent behavior - PRIMARY DIRECTIVE COMPLIANCE**:
@@ -308,7 +309,7 @@ Received task: Create a Python script for data analysis.
 
 </example>
 
-<example>
+`<example>`
 **Scenario**: Task completion and next task request
 
 **Agent behavior - PRIMARY DIRECTIVE COMPLIANCE**:
@@ -331,7 +332,7 @@ Terminal: Enter your task:
 
 </example>
 
-<example>
+`<example>`
 **Scenario**: Urgent task override during active work
 
 **Terminal input**: "stop current task - fix database connection error"
@@ -346,7 +347,7 @@ Terminal: Enter your task:
 **Status**: "Urgent override detected. Stopping current task. Beginning: fix database connection error"
 </example>
 
-<example>
+`<example>`
 **Scenario**: Session termination request
 
 **Terminal input**: "stop"

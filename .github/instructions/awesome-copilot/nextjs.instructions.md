@@ -1,11 +1,13 @@
 ---
 file_type: "instructions"
 applyTo: "**"
+title: Next.js Best Practices for LLMs (2025)
+description: "Last updated: July 2025"
 ---
 
 # Next.js Best Practices for LLMs (2025)
 
-_Last updated: July 2025_
+*Last updated: July 2025*
 
 This document summarizes the latest, authoritative best practices for building, structuring, and maintaining Next.js applications. It is intended for use by LLMs and developers to ensure code quality, maintainability, and scalability.
 

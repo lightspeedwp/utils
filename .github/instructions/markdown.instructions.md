@@ -3,6 +3,7 @@ file_type: "instructions"
 description: "Documentation and content creation standards"
 applyTo: "**/*.md"
 license: "GPL-3.0"
+title: 📝 Markdown Instructions
 ---
 
 # 📝 Markdown Instructions
@@ -161,7 +162,7 @@ Note: h1 - h4 items will be automatically added to the Table of Contents.
 
 #### Italics
 
-Wrap text with a single `_` for _Italic_ text:
+Wrap text with a single `_` for *Italic* text:
 
 ```md
 This is _italic text_.
@@ -191,7 +192,7 @@ Wrap the title in square brackets `[title]` immediately followed by the URL in `
 [WordPress](https://wordpress.org/)
 ```
 
-##### Universal Link Guidance
+#### Universal Link Guidance
 
 When linking to files in the same repository, always use `/blob/HEAD/` in the URL instead of a branch name. This ensures links remain valid after merges or branch changes.
 

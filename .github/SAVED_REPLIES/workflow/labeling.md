@@ -7,9 +7,13 @@ labels:
   - area:labeling
   - status:needs-triage
 references:
-  - "../../.github/labeler.yml"
-  - "../../ISSUE_LABELS.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../.github/labeler.yml
+    description: Referenced file
+  - path: ../../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Labeling Automation Saved Reply

@@ -3,6 +3,7 @@ file_type: "instructions"
 description: "Playwright test generation instructions"
 applyTo: "**"
 license: "GPL-3.0"
+title: playwright typescript.instructions
 ---
 
 ## Test Writing Guidelines

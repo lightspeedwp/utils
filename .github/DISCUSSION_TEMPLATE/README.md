@@ -1,4 +1,5 @@
 ---
+file_type: "documentation"
 description: "Standardized discussion templates for community engagement in LightSpeedWP"
 version: "v1.0"
 last_updated: "2025-10-24"
@@ -75,7 +76,7 @@ Discussion templates work with:
 
 ---
 
-_This directory supports the LightSpeedWP community engagement strategy. See [Community Guidelines](../SAVED_REPLIES/community/guidelines.md) for interaction standards._
+*This directory supports the LightSpeedWP community engagement strategy. See [Community Guidelines](../SAVED_REPLIES/community/guidelines.md) for interaction standards.*
 
 ---
 

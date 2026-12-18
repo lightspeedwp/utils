@@ -5,7 +5,9 @@ category: "Pull Request"
 labels:
   - status:needs-qa
 references:
-  - "../../CONTRIBUTING.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Needs QA Saved Replies

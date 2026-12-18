@@ -5,7 +5,7 @@ version: "v1.0"
 last_updated: "2025-11-18"
 author: "LightSpeedWP"
 maintainer: "LightSpeedWP Team"
-file_type: "instructions-index"
+file_type: "documentation"
 tags:
   - instructions
   - lightspeed
@@ -100,6 +100,21 @@ This is the canonical index for all Copilot, agent, and automation instructions 
 - [tools.instructions.md](./tools.instructions.md) — Development tools
 - [wordpress.instructions.md](./wordpress.instructions.md) — WordPress development
 
+### Additional Instructions
+
+- [INSTRUCTION_PRECEDENCE.md](./INSTRUCTION_PRECEDENCE.md) — Documentation of how instruction files are resolved when multiple files have overlapping applyTo patterns.
+- [block-plugin-development.instructions.md](./block-plugin-development.instructions.md) — Comprehensive best practices and guidance for developing WordPress block plugins. This instruction set is designed to be inherited by WordPr
+- [block-theme-development.instructions.md](./block-theme-development.instructions.md) — Comprehensive best practices and guidance for developing WordPress block themes. This instruction set is designed to be inherited by WordPre
+- [copilot-thought-logging.instructions.md](./copilot-thought-logging.instructions.md) — See process Copilot is following where you can edit this to reshape the interaction or save when follow up may be needed
+- [file-management-guidelines.instructions.md](./file-management-guidelines.instructions.md) — Instructions for organizing temporary files, reports, and processing artifacts across the repository
+- [i18n.instructions.md](./i18n.instructions.md) — Best practices for translatable strings, text domains, and localization across LightSpeed projects
+- [javascript-wordpress.instructions.md](./javascript-wordpress.instructions.md) — Modern JavaScript and React development standards for WordPress Gutenberg blocks and applications
+- [release.instructions.md](./release.instructions.md) — Instructions: Release
+- [reporting.instructions.md](./reporting.instructions.md) — Standards for creating, organising, and maintaining reports in the LightSpeedWP .github repository.
+- [review.instructions.md](./review.instructions.md) — Code Review Instructions
+- [wordpress-js-react.instructions.md](./wordpress-js-react.instructions.md) — Comprehensive guidelines for JavaScript/React development in WordPress projects using @wordpress/* packages, ESM modules, and modern tooling
+- [wordpress-security.instructions.md](./wordpress-security.instructions.md) — Security best practices for all WordPress development in LightSpeed projects
+
 ### Documentation Files
 
 - [index.md](./index.md) — Alternative index file
@@ -126,4 +141,4 @@ See [index.md](./index.md) for an alternative view of these instructions.
 
 ---
 
-_Last updated: 2025-11-18_
+*Last updated: 2025-11-18*

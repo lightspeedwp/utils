@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Guidelines for localizing markdown documents"
 applyTo: "**/*.md"
+title: Guidance for Localization
 ---
 
 # Guidance for Localization

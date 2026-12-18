@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Analyze Azure resource health, diagnose issues from logs and telemetry, and create a remediation plan for identified problems."
+file_type: prompt
+title: Azure Resource Health & Issue Diagnosis
 ---
 
 # Azure Resource Health & Issue Diagnosis
@@ -283,11 +285,13 @@ This workflow analyzes a specific Azure resource to assess its health status, di
    ```
 
    ## 📈 Monitoring Recommendations
+
    - **Alerts to Configure**: [List of recommended alerts]
    - **Dashboards to Create**: [Monitoring dashboard suggestions]
    - **Regular Health Checks**: [Recommended frequency and scope]
 
    ## ✅ Validation Steps
+
    - [ ] Verify issue resolution through logs
    - [ ] Confirm performance improvements
    - [ ] Test application functionality
@@ -295,6 +299,7 @@ This workflow analyzes a specific Azure resource to assess its health status, di
    - [ ] Document lessons learned
 
    ## 📝 Prevention Measures
+
    - [Recommendations to prevent similar issues]
    - [Process improvements]
    - [Monitoring enhancements]

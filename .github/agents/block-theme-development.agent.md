@@ -1,4 +1,5 @@
 ---
+name: "block-theme-development"
 file_type: "agent"
 title: "Block Theme Development Index"
 description: "Index of all agents related to WordPress Block Theme development, including FSE themes, theme.json configuration, and block patterns."
@@ -6,9 +7,9 @@ version: "v1.0"
 created_date: "2025-01-22"
 last_updated: "2025-01-22"
 author: "LightSpeed Team"
-mode: "index"
-tags: ["block-themes", "wordpress", "fse", "index"]
-domain: "wordpress"
+mode: "instruction"
+tags: [ "block-themes", "wordpress", "fse", "index" ]
+domain: "wp-core"
 stability: "stable"
 references:
   - path: ".github/agents/block-theme/"

@@ -6,8 +6,11 @@ labels:
   - type:a11y
   - status:needs-design
 references:
-  - "../ISSUE_LABELS.md"
-  - "../ISSUE_TYPES.md"
+  - path: ../ISSUE_LABELS.md
+    description: Referenced file
+  - path: ../ISSUE_TYPES.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Accessibility (A11y) Issue Acknowledgement Saved Replies

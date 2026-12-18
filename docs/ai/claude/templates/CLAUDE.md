@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "CLAUDE.md Template"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Root-level guidance for Claude Code/agents."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "agent"
 ---
 

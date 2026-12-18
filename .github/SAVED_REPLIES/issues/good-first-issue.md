@@ -6,7 +6,9 @@ labels:
   - contrib:good-first-issue
   - status:ready
 references:
-  - "../../CONTRIBUTING.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Good First Issue Saved Replies

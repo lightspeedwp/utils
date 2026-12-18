@@ -1,3 +1,8 @@
+---
+title: Prompt — Scaffold Hero Section Pattern
+description: "Create a file-based block pattern with:"
+file_type: prompt
+---
 # Prompt — Scaffold Hero Section Pattern
 
 Create a file-based block pattern with:

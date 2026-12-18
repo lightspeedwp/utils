@@ -46,7 +46,7 @@ Start here: `docs/copilot-space/INDEX.md`
 
 ---
 
-### AGENTS.md — Universal AI Rules (WordPress)
+## AGENTS.md — Universal AI Rules (WordPress)
 
 - Follow **WordPress Coding Standards** (PHPCS: WordPress, WordPress-Docs, WordPress-Extra).
 - PHP versions: prefer compatibility with current WP supported PHP (adjust per project).

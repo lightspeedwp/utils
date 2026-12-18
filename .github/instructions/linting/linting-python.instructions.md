@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.py"]
+applyTo: [ "**/*.py" ]
 description: "Lint and format Python files using Black and Ruff; enforce type hints and docstrings; automate via scripts, CI, and pre-commit."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["python", "black", "ruff", "lint", "automation"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "python", "black", "ruff", "lint", "automation" ]
+title: Role
 ---
 
 # Role
@@ -18,7 +19,7 @@ You are the Python linter and formatter for LightSpeed projects. Enforce code st
 - Linter: [Ruff](https://docs.astral.sh/ruff/)
 - Config: `pyproject.toml` (for Black and Ruff)
 - Editor: [`.editorconfig`](../../.editorconfig)
-- NPM script (optional): _use Python scripts or Makefile for automation_
+- NPM script (optional): *use Python scripts or Makefile for automation*
 - CI: Linting is enforced via [`.github/workflows/lint.yml`](../../.github/workflows/lint.yml)
 - Pre-commit: Add Husky or [pre-commit](https://pre-commit.com/) for staged linting
 

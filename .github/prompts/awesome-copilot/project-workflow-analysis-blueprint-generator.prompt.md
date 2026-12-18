@@ -2,6 +2,8 @@
 description: "Comprehensive technology-agnostic prompt generator for documenting end-to-end application workflows. Automatically detects project architecture patterns, technology stacks, and data flow patterns to generate detailed implementation blueprints covering entry points, service layers, data access, error handling, and testing approaches across multiple technologies including .NET, Java/Spring, React, and microservices architectures."
 
 mode: "agent"
+file_type: prompt
+title: Project Workflow Documentation Generator
 ---
 
 # Project Workflow Documentation Generator

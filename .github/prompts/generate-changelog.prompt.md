@@ -1,3 +1,8 @@
+---
+title: Generate Changelog — Prompt (Aligned to Parser)
+description: "Sections (exact order):"
+file_type: prompt
+---
 # Generate Changelog — Prompt (Aligned to Parser)
 
 Sections (exact order):

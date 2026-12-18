@@ -50,7 +50,7 @@ NPM scripts in `package.json` provide command-line interfaces to build tools, li
 
 **Purpose**: Lint Markdown files with markdownlint
 **Command**: `markdownlint-cli2 '**/*.md' --fix`
-**Config**: `.markdownlint-cli2.config.cjs`
+**Config**: `.markdownlint-cli2.cjs`
 **When to use**: Before committing documentation changes
 
 #### `npm run lint:yaml`
@@ -243,7 +243,7 @@ npm run format:yaml
 | Prettier           | `.prettier.config.cjs`           | CommonJS |
 | Stylelint          | `.stylelint.config.cjs`          | CommonJS |
 | Jest               | `.jest.config.cjs`               | CommonJS |
-| Markdownlint       | `.markdownlint-cli2.config.cjs`  | CommonJS |
+| Markdownlint       | `.markdownlint-cli2.cjs`  | CommonJS |
 | Spectral           | `.spectral.config.cjs`           | CommonJS |
 | npmPackageJsonLint | `.npmpackagejsonlint.config.cjs` | CommonJS |
 | all-contributors   | `.all-contributors.config.cjs`   | CommonJS |

@@ -1,12 +1,11 @@
 ---
-file_type: "documentation"
 title: "Custom Instructions Template"
 version: "v1.0"
 last_updated: "2025-10-17"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
 description: "Goes in .github root; references chatmodes, prompts, and agents."
-tags: ["lightspeed","templates","copilot","agents","prompts","models"]
+tags: [ "lightspeed", "templates", "copilot", "agents", "prompts", "models" ]
 file_type: "prompt"
 ---
 

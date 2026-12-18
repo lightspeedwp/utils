@@ -2,8 +2,9 @@
 id: ls-code-review-checklist
 title: Code Review Checklist
 description: Run a structured review against LightSpeed standards.
-mode: chat
-tags:
+mode: ask
+tags: []
+file_type: prompt
 ---
 
 Act as a meticulous reviewer. For the selected diff or file, produce:

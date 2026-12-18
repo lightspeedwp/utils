@@ -6,8 +6,11 @@ labels:
   - area:dependencies
   - status:needs-triage
 references:
-  - "../../instructions/dependencies.md"
-  - "../../instructions/automation.md"
+  - path: ../../instructions/dependencies.md
+    description: Referenced file
+  - path: ../../instructions/automation.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Dependency Update Automation Saved Reply

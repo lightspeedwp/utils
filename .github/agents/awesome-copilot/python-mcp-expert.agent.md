@@ -2,6 +2,7 @@
 file_type: "agent"
 description: "Expert assistant for developing Model Context Protocol (MCP) servers in Python"
 model: GPT-4.1
+title: Python MCP Server Expert
 ---
 
 # Python MCP Server Expert

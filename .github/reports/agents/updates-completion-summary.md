@@ -1,8 +1,10 @@
 ---
+file_type: "documentation"
 title: "Agent Updates Completion Summary"
+description: "Summary of the agent specification updates completed across the repository"
 date: "2025-11-24"
 version: "1.0"
-status: "completed"
+status: "active"
 updated_count: 16
 agent_files: 16
 ---
@@ -348,4 +350,4 @@ npm run validate-agents
 
 ---
 
-_This report documents the comprehensive modernization of LightSpeedWP's agent ecosystem. All agents now have standardized frontmatter, explicit tool declarations, and clear governance structures._
+*This report documents the comprehensive modernization of LightSpeedWP's agent ecosystem. All agents now have standardized frontmatter, explicit tool declarations, and clear governance structures.*

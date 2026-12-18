@@ -7,9 +7,13 @@ labels:
   - area:secrets
   - status:needs-triage
 references:
-  - "../../AUTOMATION_GOVERNANCE.md"
-  - "../../CONTRIBUTING.md"
-  - "https://docs.github.com/en/actions/security-guides/encrypted-secrets"
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: https://docs.github.com/en/actions/security-guides/encrypted-secrets
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Permissions/Secrets Issues Saved Reply

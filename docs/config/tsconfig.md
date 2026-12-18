@@ -1,11 +1,11 @@
 ---
-file_type: "tool-config"
+file_type: "documentation"
 title: "TypeScript Configuration"
 description: "TypeScript compiler options and project settings"
 version: "v1.0"
 last_updated: "2025-11-20"
 maintainer: "LightSpeed Team"
-tags: ["typescript", "tsconfig", "compilation", "type-checking"]
+tags: [ "typescript", "tsconfig", "compilation", "type-checking" ]
 ---
 
 # TypeScript Configuration

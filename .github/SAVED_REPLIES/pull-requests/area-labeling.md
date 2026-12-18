@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-triage
 references:
-  - "../../labels.yml"
-  - "../../PR_LABELS.md"
+  - path: ../../labels.yml
+    description: Referenced file
+  - path: ../../PR_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Area/Component Labeling Saved Replies

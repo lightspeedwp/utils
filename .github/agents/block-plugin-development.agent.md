@@ -1,4 +1,5 @@
 ---
+name: "block-plugin-development"
 file_type: "agent"
 title: "Block Plugin Development Index"
 description: "Index of all agents for WordPress Block Plugin development, Gutenberg blocks, and editor extensions."
@@ -6,9 +7,9 @@ version: "v1.0"
 created_date: "2025-12-01"
 last_updated: "2025-12-01"
 author: "LightSpeed Team"
-mode: "index"
-tags: ["block-plugins", "gutenberg", "wordpress", "react", "index"]
-domain: "wordpress"
+mode: "instruction"
+tags: [ "block-plugins", "gutenberg", "wordpress", "react", "index" ]
+domain: "wp-core"
 stability: "stable"
 references:
   - path: ".github/agents/block-plugin/"

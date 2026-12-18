@@ -2,11 +2,11 @@
 title: "Release Scope Parameter Guide"
 version: "v1.0"
 last_updated: "2025-11-17"
-owners: ["lightspeedwp"]
-file_type: "guide"
+owners: [ "lightspeedwp" ]
+file_type: "documentation"
 category: "release-management"
 description: "Comprehensive guide for using the --scope parameter in release automation"
-tags: ["release", "versioning", "semver", "automation"]
+tags: [ "release", "versioning", "semver", "automation" ]
 ---
 
 # Release Scope Parameter Guide

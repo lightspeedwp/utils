@@ -1,5 +1,8 @@
 ---
 _Note: This file follows LightSpeedWP governance, frontmatter, naming, and versioning conventions as described in [docs/VERSIONING.md](VERSIONING.md) and [.github/FRONTMATTER-SCHEMA.md](../.github/FRONTMATTER-SCHEMA.md)._
+file_type: documentation
+title: LightSpeed Architecture
+description: This document outlines the project architecture, major components, data flows, and the automation/agent ecosystem for the LightSpeed stack. It is focused on mod
 ---
 
 # LightSpeed Architecture

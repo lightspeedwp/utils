@@ -1,3 +1,8 @@
+---
+title: README
+description: "-e # Folder Contents"
+file_type: prompt
+---
 -e # Folder Contents
 
 This folder contains scripts and documentation for automation.

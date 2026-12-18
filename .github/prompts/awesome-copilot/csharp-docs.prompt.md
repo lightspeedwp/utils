@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems" ]
 description: "Ensure that C# types are documented with XML comments and follow best practices for documentation."
+file_type: prompt
+title: C# Documentation Best Practices
 ---
 
 # C# Documentation Best Practices
@@ -41,7 +43,7 @@ description: "Ensure that C# types are documented with XML comments and follow b
 
 ## Constructors
 
-- The summary wording should be "Initializes a new instance of the <Class> class [or struct].".
+- The summary wording should be "Initializes a new instance of the `<Class>` class [or struct].".
 
 ## Properties
 

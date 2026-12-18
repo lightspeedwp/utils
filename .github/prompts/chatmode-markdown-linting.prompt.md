@@ -2,8 +2,9 @@
 title: "Chatmode: Markdown Linting Assistant"
 description: "LLM assistant for Markdown linting using markdownlint and GitHub rules"
 version: "1.0.0"
-tags: ["chatmode", "markdown", "linting", "assistant"]
+tags: [ "chatmode", "markdown", "linting", "assistant" ]
 author: "LightSpeedWP"
+file_type: prompt
 ---
 
 # Chatmode: Markdown Linting Assistant

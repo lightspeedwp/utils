@@ -1,6 +1,8 @@
 ---
 mode: "agent"
 description: "Generate a complete MCP server project in Python with tools, resources, and proper configuration"
+file_type: prompt
+title: Generate Python MCP Server
 ---
 
 # Generate Python MCP Server

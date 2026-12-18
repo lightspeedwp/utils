@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:needs-review
 references:
-  - "../../AUTOMATION_GOVERNANCE.md"
-  - "../../PR_LABELS.md"
+  - path: ../../AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: ../../PR_LABELS.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Release Label Guidance Saved Replies

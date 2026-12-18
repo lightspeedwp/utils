@@ -5,10 +5,10 @@
 ## ***Version:*** 1.1 • ***Last updated:*** 17 Oct 2025
 
 [Pull Request Changelog Content](#pull-request-changelog-content)  
-[Semantic Versioning & Release Labeling](#semantic-versioning--release-labeling)  
+[Semantic Versioning & Release Labeling](#semantic-versioning--release-labeling-semantic-versioning--release-labeling)  
 [Automated Release Workflow](#automated-release-workflow)  
 [PR Label Enforcement & Checks](#pr-label-enforcement--checks)  
-[Maintaining Labels & Config](#maintaining-labels-and-config-for-product-repos)  
+[Maintaining Labels & Config](#maintaining-labels--config-for-product-repos)  
 [Differences for Product Development](#differences-for-product-development)
 
 ---

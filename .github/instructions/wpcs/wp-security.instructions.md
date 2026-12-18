@@ -4,8 +4,9 @@ description: "WordPress security best practices - sanitization, escaping, nonces
 applyTo: "**/*.php"
 version: "v1.0"
 last_updated: "2025-11-27"
-owners: ["LightSpeedWP Team"]
-tags: ["security", "wordpress", "sanitization", "escaping"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "security", "wordpress", "sanitization", "escaping" ]
+title: "Instruction: WordPress Security"
 ---
 
 # Instruction: WordPress Security

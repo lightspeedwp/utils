@@ -8,17 +8,17 @@ This document outlines a comprehensive plan to standardise GitHub labels, automa
 
 ---
 
-[1\. Label Governance](#1.-label-governance)
+[1\. Label Governance](#1-label-governance-1-label-governance)
 
-[2\. Project & Milestone Sync](#2.-project-&-milestone-sync)
+[2\. Project & Milestone Sync](#2-project--milestone-sync-2-project--milestone-sync)
 
-[3\. Changelog Automation](#3.-changelog-automation)
+[3\. Changelog Automation](#3-changelog-automation-3-changelog-automation)
 
-[4\. Branching Model & Triggers](#4.-branching-model-&-triggers)
+[4\. Branching Model & Triggers](#4-branching-model--triggers-4-branching-model--triggers)
 
-[5\. Missing Metadata Recovery](#5.-missing-metadata-recovery)
+[5\. Missing Metadata Recovery](#5-missing-metadata-recovery-5-missing-metadata-recovery)
 
-[6\. Implementation Roadmap](#6.-implementation-roadmap)
+[6\. Implementation Roadmap](#6-implementation-roadmap-6-implementation-roadmap)
 
 ---
 

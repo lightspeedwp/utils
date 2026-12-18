@@ -1,3 +1,9 @@
+---
+title: INLINE-MARKDOWN.md
+description: 'filetype: "instructions"'
+applyTo: "**/*.{md,php,js,jsx,ts,tsx,xml,yaml,yml,txt,css}"
+file_type: instructions
+---
 # INLINE-MARKDOWN.md
 
 file_type: "instructions"

@@ -2,14 +2,9 @@
 name: "Hotfix PR"
 about: "Critical fixes for production issues"
 title: "fix: {short summary}"
-labels:
-  [
-    "type:bug",
-    "status:needs-review",
-    "area:hotfix",
-    "priority:critical",
-    "release:hotfix",
-  ]
+labels: [ "type:bug", "status:needs-review", "area:hotfix", "priority:critical", "release:hotfix" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Hotfix Pull Request

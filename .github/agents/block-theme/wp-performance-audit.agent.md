@@ -6,14 +6,15 @@ description: "Analyzes WordPress projects for performance issues and provides ac
 title: "WP Performance Audit Agent"
 version: "1.0.0"
 last_updated: "2025-10-22"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 category: "performance"
-labels: ["ai-ops:agents", "type:performance", "category:performance"]
+labels: [ "ai-ops:agents", "type:performance", "category:performance" ]
 references:
-  - "./wp-performance-audit-agent.js"
+  - path: ./wp-performance-audit-agent.js
+    description: Referenced file
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
 ---
 
 # WP Performance Audit Agent

@@ -151,7 +151,7 @@ in useful diffs and blames.
 }
 ```
 
-#### Declaration order
+### Declaration order
 
 If declarations are to be consistently ordered, it should be in accordance with
 a single, simple principle.

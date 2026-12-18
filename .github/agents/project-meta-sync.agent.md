@@ -2,7 +2,7 @@
 name: "project-meta-sync"
 description: "Syncs GitHub Project board meta fields (Status, Priority, Type) from issue/PR labels and branch names, automating project management and triage workflows."
 target: "github-copilot"
-tools: ["github/*", "read", "search"]
+tools: [ "github/*", "read", "search" ]
 handoffs:
   - label: "Update Project Fields"
     agent: "project-updater"
@@ -16,7 +16,7 @@ file_type: "agent"
 category: "automation"
 status: "active"
 visibility: "public"
-tags: ["lightspeed", "project-management", "automation", "github", "labels"]
+tags: [ "lightspeed", "project-management", "automation", "github", "labels" ]
 language: "en"
 references:
   - path: ".github/agents/project-meta-sync.agent.js"
@@ -25,9 +25,10 @@ references:
     description: "GitHub Actions workflow"
   - path: ".github/automation/labels.yml"
     description: "Canonical label definitions"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 metadata:
   guardrails: "Only update fields based on canonical label mappings. Notify maintainers on mapping conflicts. Support rollback and audit logging. Never remove items from project without warning."
+title: Role
 ---
 
 # Role

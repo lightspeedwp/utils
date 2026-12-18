@@ -7,8 +7,11 @@ labels:
   - area:configuration
   - status:needs-triage
 references:
-  - "../../instructions/environment.md"
-  - "../../instructions/deployment-checklist.md"
+  - path: ../../instructions/environment.md
+    description: Referenced file
+  - path: ../../instructions/deployment-checklist.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Environment Configuration Issues Saved Reply

@@ -2,7 +2,9 @@
 name: "Feature PR"
 about: "New features or enhancements"
 title: "feat: {short summary}"
-labels: ["status:needs-review", "area:feature"]
+labels: [ "status:needs-review", "area:feature" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Feature Pull Request

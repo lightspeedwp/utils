@@ -1,12 +1,12 @@
 ---
-file_type: "instructions"
 title: "Pull Request Creation Instructions"
 description: "Canonical instructions for creating, labeling, and submitting Pull Requests in LightSpeedWP projects. Reference for templates, automation, and labeling strategy."
 version: "1.1"
 last_updated: "2025-10-23"
-owners: ["lightspeedwp/maintainers"]
-tags: ["pull requests", "templates", "frontmatter", "automation", "labels", "branching", "checklists"]
+owners: [ "lightspeedwp/maintainers" ]
+tags: [ "pull requests", "templates", "frontmatter", "automation", "labels", "branching", "checklists" ]
 file_type: "instructions"
+applyTo: .github/**
 ---
 
 # LightSpeedWP Pull Request (PR) Creation Instructions
@@ -78,7 +78,7 @@ See [BRANCHING_STRATEGY.md](../BRANCHING_STRATEGY.md) for full details and enfor
    - For template details, see `.github/PULL_REQUEST_TEMPLATE/*.md` and [docs/frontmatter/pr-templates.md](../../docs/frontmatter/pr-templates.md).
 3. **Fill out all required fields** in the template:
    - **Linked issues:** Use `Closes #123` or similar.
-   - **Description:** Clearly state _what_ changed and _why_.
+   - **Description:** Clearly state *what* changed and *why*.
    - **Changelog section:** [Required for release automation.]
    - **Checklist:** Complete all items (tests, docs, a11y, linked issues, CI, etc.).
 

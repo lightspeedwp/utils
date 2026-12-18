@@ -9,7 +9,7 @@
  * @returns {{ok: boolean, timestamp: string}}
  */
 function runAgent(_ctx = {}) {
-  return { ok: true, timestamp: new Date().toISOString(), ctx: _ctx }; // minimal payload
+    return { ok: true, timestamp: new Date().toISOString(), ctx: _ctx }; // minimal payload
 }
 
 module.exports = { runAgent };

@@ -5,14 +5,19 @@ version: "v1.0"
 last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-tags: ["beast", "transparent", "creative", "autonomous", "relentless", "copilot"]
+tags: [ "beast", "transparent", "creative", "autonomous", "relentless", "copilot" ]
 file_type: "agent"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
-  - [HTML Templates](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/html-template.instructions.md)
-  - [Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)
-  - [Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
+  - path: "[HTML Templates](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/html-template.instructions.md)"
+    description: Referenced file
+  - path: "[Pattern Development](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/block-theme/pattern-development.instructions.md)"
+    description: Referenced file
+  - path: "[Pull Request Template](https://github.com/lightspeedwp/.github/blob/master/.github/PULL_REQUEST_TEMPLATE.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

@@ -2,6 +2,7 @@
 file_type: "instructions"
 applyTo: "**/*.ps1,**/*.psm1"
 description: "PowerShell cmdlet and scripting best practices based on Microsoft guidelines"
+title: PowerShell Cmdlet Development Guidelines
 ---
 
 # PowerShell Cmdlet Development Guidelines

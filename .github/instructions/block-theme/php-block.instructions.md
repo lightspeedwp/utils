@@ -3,9 +3,12 @@ file_type: "instructions"
 description: "Instructions for PHP files related to block patterns or theme setup in any LightSpeed WordPress project"
 applyTo: "**/*.php"
 license: "GPL-3.0"
+title: PHP Block & Theme Setup Instructions
 ---
 
-    - "inc/blocks/register-patterns.php"
+```
+- "inc/blocks/register-patterns.php"
+```
 
 tags:
 
@@ -19,7 +22,7 @@ tags:
 - documentation
 - instructions
 - guides
-  applyTo: "\*_/_.php"
+  applyTo: "\**/*.php"
 
 ---
 

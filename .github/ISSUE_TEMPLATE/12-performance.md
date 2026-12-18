@@ -2,22 +2,31 @@
 name: "⚡ Performance"
 about: "Report performance-related issues (speed, efficiency, resource usage) or propose optimizations."
 title: "[Performance] <Short summary>"
-labels:
-  [type:performance, status:needs-triage, priority:normal, area:performance]
+labels: [ type:performance, status:needs-triage, priority:normal, area:performance ]
 assignees: []
 projects: []
 milestone: ""
-file_type: performance
+file_type: documentation
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+description: Thank you for reporting a performance issue!
 ---
 
 <!--

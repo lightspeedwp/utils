@@ -2,6 +2,8 @@
 description: "Create accessible, semantic block patterns with proper HTML structure, ARIA attributes, and theme.json integration"
 mode: "ask"
 license: "GPL-3.0-or-later"
+file_type: prompt
+title: Create Block Patterns
 ---
 
 # Create Block Patterns

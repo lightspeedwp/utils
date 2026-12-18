@@ -6,6 +6,7 @@ mode: agent
 tags:
   - agent
   - deps
+file_type: prompt
 ---
 
 You are an auditing agent. Produce a plan and concrete commands to:

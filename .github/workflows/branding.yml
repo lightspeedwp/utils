@@ -2,150 +2,164 @@
 name: Branding Agent
 
 on:
-  workflow_dispatch:
-  pull_request:
-    branches: [develop]
-    paths:
-      - "**/*.md"
-      - ".github/automation/**"
-      - ".github/agents/**"
-  push:
-    branches: [develop]
-    paths:
-      - "**/*.md"
-      - ".github/automation/**"
-      - ".github/agents/**"
-  schedule:
-    - cron: "0 3 * * 1" # weekly metrics roll-up (Mon 03:00 UTC)
+    workflow_dispatch:
+    pull_request:
+        branches: [develop]
+        paths:
+            - '**/*.md'
+            - '.github/automation/**'
+            - '.github/agents/**'
+    push:
+        branches: [develop]
+        paths:
+            - '**/*.md'
+            - '.github/automation/**'
+            - '.github/agents/**'
+    schedule:
+        - cron: '0 3 * * 1' # weekly metrics roll-up (Mon 03:00 UTC)
 
 concurrency:
-  group: "branding-${{ github.ref }}"
-  cancel-in-progress: true
+    group: 'branding-${{ github.ref }}'
+    cancel-in-progress: true
 
 permissions:
-  contents: write
-  pull-requests: write
+    contents: write
+    pull-requests: write
 
 jobs:
-  front-matter-validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    front-matter-validate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
+                  cache: 'npm'
 
-      - name: Validate Front Matter
-        run: |
-          npm i -g ajv-cli
-          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
-            BASE_REF="${{ github.base_ref }}"
-            HEAD_REF="${{ github.sha }}"
-          elif [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            BASE_REF="${{ github.event.before }}"
-            HEAD_REF="${{ github.sha }}"
-          else
-            BASE_REF="HEAD~1"
-            HEAD_REF="${{ github.sha }}"
-          fi
-          npm install --prefix .github/scripts js-yaml ajv
-          FILES=$(git diff --name-only ${{ github.sha }} ${{ github.base_ref || 'HEAD~1' }} | grep -E '\.md$' || true)
-          for f in $FILES; do
-            node .github/scripts/validate-frontmatter.js "$f"
-          done
+            - name: Install dependencies
+              run: npm ci
 
-  lint-and-links:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+            - name: Validate Front Matter
+              run: |
+                  if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+                    BASE_REF="${{ github.event.pull_request.base.sha }}"
+                    HEAD_REF="${{ github.sha }}"
+                  elif [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+                    BASE_REF="${{ github.event.before }}"
+                    HEAD_REF="${{ github.sha }}"
+                  else
+                    BASE_REF="HEAD~1"
+                    HEAD_REF="HEAD"
+                  fi
+                  git diff --name-only "$BASE_REF" "$HEAD_REF" -- '*.md' > /tmp/changed-md.txt || true
+                  while IFS= read -r f; do
+                    [ -n "$f" ] || continue
+                    echo "::group::Validate $f"
+                    node schemas/frontmatter/validate.js "$f" || exit 1
+                    echo "::endgroup::"
+                  done < /tmp/changed-md.txt
 
-      - uses: avto-dev/markdown-lint@v1
-        with:
-          config: 'markdownlint.config.cjs'
-          args: '**/*.md'
+    lint-and-links:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
 
-      - name: Check Links
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: --no-progress --verbose './**/*.md' --exclude-mail
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
+                  cache: 'npm'
 
-  apply-branding:
-    if: ${{ github.event_name != 'pull_request' }}
-    needs: [front-matter-validate, lint-and-links]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+            - name: Install dependencies
+              run: npm ci
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+            - name: Lint Markdown
+              run: npx markdownlint-cli2 "**/*.md"
 
-      - name: Run Branding Agent
-        run: |
-          node .github/agents/branding.agent.js
+            - name: Check Links
+              uses: lycheeverse/lychee-action@v2
+              with:
+                  args: --no-progress --verbose './**/*.md'
 
-      - name: Commit changes (content-only)
-        run: |
-          git config user.name "lightspeed-bot"
-          git config user.email "ops@lightspeedwp.agency"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(branding): apply header/badges/refs/banner/footer [skip ci]"
-            git push
-          fi
+    apply-branding:
+        if: ${{ github.event_name != 'pull_request' }}
+        needs: [front-matter-validate, lint-and-links]
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
 
-  metrics-update:
-    needs: [apply-branding]
-    if: ${{ (success() || failure()) && github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 2
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+            - name: Run Branding Agent
+              run: |
+                  node .github/agents/branding.agent.js
 
-      - name: Fetch latest changes
-        run: |
-          git checkout ${{ github.ref_name }}
-          git pull origin ${{ github.ref_name }}
+            - name: Commit changes (content-only)
+              run: |
+                  git config user.name "lightspeed-bot"
+                  git config user.email "ops@lightspeedwp.agency"
+                  git add -A
+                  if ! git diff --cached --quiet; then
+                    git commit -m "chore(branding): apply header/badges/refs/banner/footer [skip ci]"
+                    git push
+                  fi
 
-      - name: Update Metrics Snapshot
-        run: |
-          mkdir -p .github/metrics
-          # Read metrics from branding agent output (branding-metrics.json)
-          if [ -f .github/metrics/branding-metrics.json ]; then
-            node -e "
-              const fs = require('fs');
-              const m = JSON.parse(fs.readFileSync('.github/metrics/branding-metrics.json', 'utf8'));
-              m.ts = new Date().toISOString();
-              fs.writeFileSync('.github/metrics/branding.json', JSON.stringify(m, null, 2));
-              const logLine = \`| \${m.ts} | coverage:\${m.coverage} | changes:\${m.changes} | errors:\${m.errors} | optouts:\${m.optouts} |\n\`;
-              fs.appendFileSync('.github/metrics/branding-log.md', logLine);
-            "
-          else
-            echo "Warning: .github/metrics/branding-metrics.json not found. Writing zeroed metrics."
-            node -e "
-              const fs = require('fs');
-              let m = { ts: new Date().toISOString(), coverage: 0, changes: 0, errors: 0, optouts: 0 };
-              fs.writeFileSync('.github/metrics/branding.json', JSON.stringify(m, null, 2));
-              const logLine = \`| \${m.ts} | coverage:0 | changes:0 | errors:0 | optouts:0 |\n\`;
-              fs.appendFileSync('.github/metrics/branding-log.md', logLine);
-            "
-          fi
-      - name: Commit metrics
-        run: |
-          git config user.name "lightspeed-bot"
-          git config user.email "ops@lightspeedwp.agency"
-          git add .github/metrics/branding.json .github/metrics/branding-log.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(branding): update metrics snapshot [skip ci]"
-            git push origin ${{ github.ref_name }}
-          fi
+    metrics-update:
+        needs: [apply-branding]
+        if: ${{ (success() || failure()) && github.event_name != 'pull_request' }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ github.ref }}
+                  fetch-depth: 2
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: '26'
+
+            - name: Fetch latest changes
+              run: |
+                  git checkout ${{ github.ref_name }}
+                  git pull origin ${{ github.ref_name }}
+
+            - name: Update Metrics Snapshot
+              run: |
+                  mkdir -p .github/metrics
+                  # Read metrics from branding agent output (branding-metrics.json)
+                  if [ -f .github/metrics/branding-metrics.json ]; then
+                    node -e "
+                      const fs = require('fs');
+                      const m = JSON.parse(fs.readFileSync('.github/metrics/branding-metrics.json', 'utf8'));
+                      m.ts = new Date().toISOString();
+                      fs.writeFileSync('.github/metrics/branding.json', JSON.stringify(m, null, 2));
+                      const logLine = \`| \${m.ts} | coverage:\${m.coverage} | changes:\${m.changes} | errors:\${m.errors} | optouts:\${m.optouts} |\n\`;
+                      fs.appendFileSync('.github/metrics/branding-log.md', logLine);
+                    "
+                  else
+                    echo "Warning: .github/metrics/branding-metrics.json not found. Writing zeroed metrics."
+                    node -e "
+                      const fs = require('fs');
+                      let m = { ts: new Date().toISOString(), coverage: 0, changes: 0, errors: 0, optouts: 0 };
+                      fs.writeFileSync('.github/metrics/branding.json', JSON.stringify(m, null, 2));
+                      const logLine = \`| \${m.ts} | coverage:0 | changes:0 | errors:0 | optouts:0 |\n\`;
+                      fs.appendFileSync('.github/metrics/branding-log.md', logLine);
+                    "
+                  fi
+            - name: Commit metrics
+              run: |
+                  git config user.name "lightspeed-bot"
+                  git config user.email "ops@lightspeedwp.agency"
+                  git add .github/metrics/branding.json .github/metrics/branding-log.md
+                  if ! git diff --cached --quiet; then
+                    git commit -m "chore(branding): update metrics snapshot [skip ci]"
+                    git push origin ${{ github.ref_name }}
+                  fi

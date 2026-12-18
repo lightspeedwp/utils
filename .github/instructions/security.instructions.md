@@ -1,3 +1,9 @@
+---
+title: Security Instructions
+description: "- Escape on output (eschtml, escattr, etc.)."
+applyTo: "**"
+file_type: instructions
+---
 # Security Instructions
 
 ## Basics

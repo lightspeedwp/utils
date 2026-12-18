@@ -1,22 +1,10 @@
 ---
 mode: agent
 description: "Generate a language translation for a mkdocs documentation stack."
-tools:
-  [
-    "codebase",
-    "usages",
-    "problems",
-    "changes",
-    "terminalSelection",
-    "terminalLastCommand",
-    "searchResults",
-    "extensions",
-    "edit/editFiles",
-    "search",
-    "runCommands",
-    "runTasks",
-  ]
+tools: [ "codebase", "usages", "problems", "changes", "terminalSelection", "terminalLastCommand", "searchResults", "extensions", "edit/editFiles", "search", "runCommands", "runTasks" ]
 model: Claude Sonnet 4
+file_type: prompt
+title: MkDocs AI Translator
 ---
 
 # MkDocs AI Translator
@@ -73,7 +61,7 @@ Before starting to create **any** new files, create a new git branch using the t
   - Maintain the original filename.
   - Do **not** wrap the translated content in Markdown code blocks.
   - Append this line at the end of the file:  
-    _Translated using GitHub Copilot and GPT-4o._
+    *Translated using GitHub Copilot and GPT-4o.*
   - Save the translated file into the corresponding target language folder.
 
 ---
@@ -113,8 +101,8 @@ Before starting to create **any** new files, create a new git branch using the t
   - Improper heading levels
   - Line length or spacing issues
 - Do not say things like:  
-  _"There are some linting issues, such as…"_
-  _"Would you like me to fix…"_
+  *"There are some linting issues, such as…"*
+  *"Would you like me to fix…"*
 - Never prompt the user about any linting or formatting issues.
 - Do not wait for confirmation before continuing.
 - Do not wrap the translated content or file in Markdown code blocks.

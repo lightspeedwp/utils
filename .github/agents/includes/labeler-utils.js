@@ -10,21 +10,56 @@
  * Usage: Import for labeler rule integration.
  * ============================================================================
  */
-const jsYaml = require("js-yaml");
+import jsYaml from 'js-yaml';
 
 /**
  * Fetch labeler.yml from org repo and parse it.
  * Returns: Object mapping label → rule patterns (file globs, branch, etc.)
  */
 async function fetchLabelerRules(
-  octokit,
-  owner = "lightspeedwp",
-  repo = ".github",
-  path = ".github/labeler.yml",
+    octokit,
+    owner = 'lightspeedwp',
+    repo = '.github',
+    path = '.github/labeler.yml'
 ) {
-  const res = await octokit.rest.repos.getContent({ owner, repo, path });
-  const yamlStr = Buffer.from(res.data.content, "base64").toString();
-  return jsYaml.load(yamlStr);
+    const res = await octokit.rest.repos.getContent({ owner, repo, path });
+    const yamlStr = Buffer.from(res.data.content, 'base64').toString();
+    return jsYaml.load(yamlStr);
+}
+
+/**
+ * Convert a minimatch-style glob into an anchored regular expression.
+ * Supports `**` (any path segments, including none), `*` (within one
+ * segment) and `?` (one character within a segment); everything else is
+ * matched literally.
+ * @param {string} glob - Glob pattern from labeler.yml.
+ * @returns {RegExp} Anchored regular expression.
+ */
+function globToRegExp(glob) {
+    let re = '';
+    for (let i = 0; i < glob.length; i++) {
+        const c = glob[i];
+        if (c === '*') {
+            if (glob[i + 1] === '*') {
+                while (glob[i + 1] === '*') i++;
+                if (glob[i + 1] === '/') {
+                    re += '(?:.*/)?';
+                    i++;
+                } else {
+                    re += '.*';
+                }
+            } else {
+                re += '[^/]*';
+            }
+        } else if (c === '?') {
+            re += '[^/]';
+        } else if ('|\\{}()[]^$+?.'.includes(c)) {
+            re += '\\' + c;
+        } else {
+            re += c;
+        }
+    }
+    return new RegExp('^' + re + '$');
 }
 
 /**
@@ -32,36 +67,33 @@ async function fetchLabelerRules(
  * Returns: Array of label names to apply.
  */
 function applyLabelerRules(labelerRules, changedFiles, branch) {
-  const labels = new Set();
-  for (const [label, ruleObj] of Object.entries(labelerRules)) {
-    if (
-      ruleObj["changed-files"] &&
-      ruleObj["changed-files"]["any-glob-to-any-file"]
-    ) {
-      for (const glob of ruleObj["changed-files"]["any-glob-to-any-file"]) {
-        const regex = new RegExp(
-          glob.replace(/\*\*/g, ".*").replace(/\*/g, "[^/]*"),
-        );
-        if (changedFiles.some((path) => regex.test(path))) {
-          labels.add(label);
+    const labels = new Set();
+    for (const [label, ruleObj] of Object.entries(labelerRules)) {
+        if (
+            ruleObj['changed-files'] &&
+            ruleObj['changed-files']['any-glob-to-any-file']
+        ) {
+            for (const glob of ruleObj['changed-files'][
+                'any-glob-to-any-file'
+            ]) {
+                const regex = globToRegExp(glob);
+                if (changedFiles.some((path) => regex.test(path))) {
+                    labels.add(label);
+                }
+            }
         }
-      }
-    }
-    if (ruleObj["head-branch"]) {
-      for (const branchPattern of ruleObj["head-branch"]) {
-        const regex = new RegExp(
-          branchPattern.replace(/\^/g, "").replace(/\*/g, ".*"),
-        );
-        if (branch && regex.test(branch)) {
-          labels.add(label);
+        if (ruleObj['head-branch']) {
+            for (const branchPattern of ruleObj['head-branch']) {
+                const regex = new RegExp(
+                    branchPattern.replace(/\^/g, '').replace(/\*/g, '.*')
+                );
+                if (branch && regex.test(branch)) {
+                    labels.add(label);
+                }
+            }
         }
-      }
     }
-  }
-  return Array.from(labels);
+    return Array.from(labels);
 }
 
-module.exports = {
-  fetchLabelerRules,
-  applyLabelerRules,
-};
+export { fetchLabelerRules, applyLabelerRules };

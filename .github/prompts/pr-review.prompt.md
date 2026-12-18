@@ -1,3 +1,8 @@
+---
+title: Prompt — PR Review (Patterns)
+description: "Review this diff against LS rules:"
+file_type: prompt
+---
 # Prompt — PR Review (Patterns)
 
 Review this diff against LS rules:

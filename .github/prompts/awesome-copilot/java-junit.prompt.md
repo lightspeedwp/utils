@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems", "search"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems", "search" ]
 description: "Get best practices for JUnit 5 unit testing, including data-driven tests"
+file_type: prompt
+title: JUnit 5+ Best Practices
 ---
 
 # JUnit 5+ Best Practices

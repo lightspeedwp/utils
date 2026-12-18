@@ -6,14 +6,15 @@ description: "Performs security reviews on WordPress codebases to ensure best pr
 title: "WP Security Review Agent"
 version: "1.0.0"
 last_updated: "2025-10-22"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 category: "security"
-labels: ["ai-ops:agents", "type:security", "category:security"]
+labels: [ "ai-ops:agents", "type:security", "category:security" ]
 references:
-  - "./wp-security-review-agent.js"
+  - path: ./wp-security-review-agent.js
+    description: Referenced file
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
 ---
 
 # WP Security Review Agent

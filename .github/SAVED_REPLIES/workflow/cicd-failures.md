@@ -6,8 +6,11 @@ labels:
   - area:ci
   - status:needs-triage
 references:
-  - "../../instructions/automation.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../instructions/automation.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # CI/CD Failures Saved Reply

@@ -2,7 +2,9 @@
 name: "Bugfix PR"
 about: "Fix a defect/regression with clear repro, fix, and verification"
 title: "fix: {short summary}"
-labels: ["type:bug", "status:needs-review", "priority:normal"]
+labels: [ "type:bug", "status:needs-review", "priority:normal" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Bugfix Pull Request

@@ -4,6 +4,7 @@ description: "Response for security concerns, vulnerabilities, or sensitive data
 category: "Technical"
 labels:
   - type:security
+file_type: saved-reply
 ---
 
 # Security Saved Reply

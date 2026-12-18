@@ -2,21 +2,32 @@
 name: "🧠 AI Ops"
 about: "Propose, discuss, or troubleshoot AI/ML operations, workflows, or automation."
 title: "[AI Ops] <Brief summary>"
-labels: [type:ai-ops, status:needs-triage, area:ai]
+labels: [ type:ai-ops, status:needs-triage, area:ai ]
 assignees: []
 projects: []
 milestone: ""
 type: ai-ops
 references:
-  - ../CONTRIBUTING.md
-  - .github/BRANCHING_STRATEGY.md
-  - .github/AUTOMATION_GOVERNANCE.md
-  - .github/PR_LABELS.md
-  - .github/SAVED_REPLIES.md
-  - .github/PROJECT_META.md
-  - .github/labeler.yml
-  - .github/labels.yml
-  - .github/issue-types.yml
+  - path: ../CONTRIBUTING.md
+    description: Referenced file
+  - path: .github/BRANCHING_STRATEGY.md
+    description: Referenced file
+  - path: .github/AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: .github/PR_LABELS.md
+    description: Referenced file
+  - path: .github/SAVED_REPLIES.md
+    description: Referenced file
+  - path: .github/PROJECT_META.md
+    description: Referenced file
+  - path: .github/labeler.yml
+    description: Referenced file
+  - path: .github/labels.yml
+    description: Referenced file
+  - path: .github/issue-types.yml
+    description: Referenced file
+file_type: issue-template
+description: "-   AI workflow/agent described"
 ---
 
 ## AI Ops Summary

@@ -3,12 +3,14 @@ file_type: "instructions"
 title: "Workflow: Planner"
 description: "Standardize PR readiness with checklists and exit criteria automation."
 version: "v1.0"
-apply_to: ".github/workflows/planner.yml, planner agent"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "./workflows.instructions.md"
-  - "../agents/planner.agent.js"
+  - path: ./workflows.instructions.md
+    description: Referenced file
+  - path: ../agents/planner.agent.js
+    description: Referenced file
+applyTo: .github/workflows/planner.yml, planner agent
 ---
 
 # Mission

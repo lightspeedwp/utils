@@ -3,9 +3,9 @@ file_type: "instructions"
 title: "Automation Testing & Includes Strategy"
 description: "Testing and shared utility module strategy for LightSpeedWP automation agents."
 version: "v1.0"
-apply_to: "all repositories"
 last_updated: "2025-10-22"
-owners: ["LightSpeedWP Automation Team"]
+owners: [ "LightSpeedWP Automation Team" ]
+applyTo: "**"
 ---
 
 # Automation Testing & Includes Strategy
@@ -77,5 +77,5 @@ This structure and convention is referenced in:
 
 ---
 
-_Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team_  
+*Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team*  
 [Org Profile](https://github.com/lightspeedwp/.github/tree/main/profile)

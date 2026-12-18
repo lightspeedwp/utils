@@ -2,6 +2,7 @@
 file_type: "instructions"
 description: "Playwright test generation instructions"
 applyTo: "**"
+title: playwright typescript.instructions
 ---
 
 ## Test Writing Guidelines

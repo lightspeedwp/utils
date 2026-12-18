@@ -1,20 +1,15 @@
 ---
-file_type: "instructions"
-applyTo: ['**/*.html', '**/*.htm', '**/*.php']
+applyTo: [ '**/*.html', '**/*.htm', '**/*.php' ]
 description: "Guidelines for HTML template parts and block templates in any LightSpeed WordPress project."
 author: "LightSpeedWP Team. Enforce WordPress HTML standards and semantic markup."
 last_updated: "2025-10-19"
-version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 title: "[Instructions] HTML Coding Standards"
 contributors:
   - name: "Ash Shaw"
     github: "ashleyshaw"
   - name: "LightSpeedWP"
     github: "lightspeedwp"
-version: "1.0.0"
-permalink: "/instructions/html-template"
-license: "MIT"
 tags:
   - html
   - template
@@ -185,7 +180,7 @@ Incorrect:
 <input type="text" name="email" disabled />
 ```
 
-In HTML, attributes do not all have to have values, and attribute values do not always have to be quoted. While all of the examples above are valid HTML, _failing to quote attributes can lead to security vulnerabilities_. Always quote attributes. Omitting the value on boolean attributes is allowed. The values `true` and `false` are not valid on boolean attributes ([HTML5 source](https://www.w3.org/TR/2011/WD-html5-20110405/common-microsyntaxes.html#boolean-attributes)).
+In HTML, attributes do not all have to have values, and attribute values do not always have to be quoted. While all of the examples above are valid HTML, *failing to quote attributes can lead to security vulnerabilities*. Always quote attributes. Omitting the value on boolean attributes is allowed. The values `true` and `false` are not valid on boolean attributes ([HTML5 source](https://www.w3.org/TR/2011/WD-html5-20110405/common-microsyntaxes.html#boolean-attributes)).
 
 Correct:
 

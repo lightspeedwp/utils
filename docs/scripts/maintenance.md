@@ -5,13 +5,19 @@ version: "1.0"
 last_updated: "2025-11-18"
 author: "LightSpeed WP Team"
 category: "scripts"
-tags: ["maintenance", "automation", "labels", "badges", "readmes"]
+tags: [ "maintenance", "automation", "labels", "badges", "readmes" ]
 references:
-  - "./README.md"
-  - "../../scripts/maintenance/README.md"
-  - "../label-automation/README.md"
-  - "../MANAGE-READMES.md"
-  - "../RELEASE-PROCESS.md"
+  - path: ./README.md
+    description: Referenced file
+  - path: ../../scripts/maintenance/README.md
+    description: Referenced file
+  - path: ../label-automation/README.md
+    description: Referenced file
+  - path: ../MANAGE-READMES.md
+    description: Referenced file
+  - path: ../RELEASE-PROCESS.md
+    description: Referenced file
+file_type: documentation
 ---
 
 # Maintenance Scripts

@@ -5,7 +5,7 @@ version: "v1.0"
 last_updated: "2025-11-18"
 author: "LightSpeedWP"
 maintainer: "LightSpeedWP Team"
-file_type: "collections-index"
+file_type: "documentation"
 tags:
   - collections
   - lightspeed
@@ -72,4 +72,4 @@ See [README.collections.md](./README.collections.md) for detailed usage instruct
 
 ---
 
-_Last updated: 2025-11-18_
+*Last updated: 2025-11-18*

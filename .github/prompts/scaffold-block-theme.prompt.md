@@ -1,3 +1,8 @@
+---
+title: scaffold block theme.prompt
+description: Scaffold a WordPress Block Theme with our conventions.
+file_type: prompt
+---
 Scaffold a **WordPress Block Theme** with our conventions.
 
 **Deliver**

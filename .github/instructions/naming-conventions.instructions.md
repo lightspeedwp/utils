@@ -1,12 +1,12 @@
 ---
 file_type: "instructions"
-apply_to: "*.md"
 title: "Naming Conventions for Documentation and Config Files"
 description: |
   Standardizes naming for instruction, agent, prompt, and documentation files.
 last_updated: "2025-10-22"
-owners: ["lightspeedwp/maintainers"]
+owners: [ "lightspeedwp/maintainers" ]
 category: "governance"
+applyTo: "*.md"
 ---
 
 # Naming Conventions

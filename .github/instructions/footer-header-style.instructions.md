@@ -3,9 +3,9 @@ file_type: "instructions"
 title: "Footer & Header Style Guide"
 description: "Standardized and fun footer/header logic for all documentation and README files."
 version: "v1.0"
-apply_to: "All automation agents/scripts that update documentation."
 last_updated: "2025-10-22"
-owners: ["LightSpeedWP Automation Team"]
+owners: [ "LightSpeedWP Automation Team" ]
+applyTo: All automation agents/scripts that update documentation.
 ---
 
 # Fun Footer & Header Logic
@@ -15,11 +15,11 @@ All badge blocks are auto-inserted below the header and formatted consistently.
 
 ## Footer Variants
 
-- _Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team_
-- _Built by 🧱 LightSpeedWP with ☕, 🚀, and open-source spirit!_
-- _Have questions? Ping us on GitHub! 🐙 Made with 💚 by LightSpeedWP_
-- _This page brought to you by the 🦄 Magic Automation Unicorns of LightSpeedWP._
-- _Docs signed by 🤖 Copilot for LightSpeedWP – always fresh!_
+- *Maintained with ❤️ by the 🚀 LightSpeedWP Automation Team*
+- *Built by 🧱 LightSpeedWP with ☕, 🚀, and open-source spirit!*
+- *Have questions? Ping us on GitHub! 🐙 Made with 💚 by LightSpeedWP*
+- *This page brought to you by the 🦄 Magic Automation Unicorns of LightSpeedWP.*
+- *Docs signed by 🤖 Copilot for LightSpeedWP – always fresh!*
 
 ## Header & Badge Guidelines
 

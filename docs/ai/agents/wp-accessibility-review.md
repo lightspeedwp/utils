@@ -7,11 +7,12 @@ owners:
   - "lightspeedwp/maintainers"
 file_type: "agent"
 category: "accessibility"
-tags: ["wordpress", "accessibility", "a11y", "audit", "html"]
+tags: [ "wordpress", "accessibility", "a11y", "audit", "html" ]
 language: "en"
 status: "active"
 visibility: "public"
-tools: ["Read"]
+tools: [ "Read" ]
+title: WordPress Accessibility Review Agent
 ---
 
 # WordPress Accessibility Review Agent

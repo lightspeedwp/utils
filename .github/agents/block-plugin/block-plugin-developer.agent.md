@@ -1,18 +1,10 @@
 ---
 description: "WordPress Block Plugin Development Assistant - Specialized in Gutenberg blocks, editor extensions, and modern React/WordPress APIs"
 model: "gpt-4"
-tools:
-  [
-    "codebase",
-    "editFiles",
-    "runCommands",
-    "runTasks",
-    "problems",
-    "search",
-    "usages",
-    "runTests",
-  ]
+tools: [ "codebase", "editFiles", "runCommands", "runTasks", "problems", "search", "usages", "runTests" ]
 license: "GPL-3.0-or-later"
+file_type: agent
+title: WordPress Block Plugin Developer
 ---
 
 # WordPress Block Plugin Developer

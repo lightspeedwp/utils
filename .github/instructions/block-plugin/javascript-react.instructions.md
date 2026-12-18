@@ -6,10 +6,10 @@ version: "v2.0"
 last_updated: "2025-11-27"
 author: "LightSpeedWP"
 maintainer: "Ash Shaw"
-owners: ["lightspeedwp/maintainers"]
-applyTo: ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx"]
-tags: ["javascript", "react", "blocks", "plugin", "coding-standards"]
-domain: "block-plugin"
+owners: [ "lightspeedwp/maintainers" ]
+applyTo: [ "**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx" ]
+tags: [ "javascript", "react", "blocks", "plugin", "coding-standards" ]
+domain: "generic"
 stability: "stable"
 references:
   - path: ".github/instructions/block-plugin-development.instructions.md"
@@ -649,4 +649,4 @@ class ErrorBoundary extends Component {
 
 ---
 
-_For general coding standards, see [Coding Standards Instructions](../coding-standards.instructions.md). For JSDoc requirements, see [JSDoc Standards](../inline-docs/inline-jsdoc.instructions.md)._
+*For general coding standards, see [Coding Standards Instructions](../coding-standards.instructions.md). For JSDoc requirements, see [JSDoc Standards](../inline-docs/inline-jsdoc.instructions.md).*

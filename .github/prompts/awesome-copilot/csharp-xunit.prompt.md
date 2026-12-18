@@ -1,7 +1,9 @@
 ---
 mode: "agent"
-tools: ["changes", "codebase", "edit/editFiles", "problems", "search"]
+tools: [ "changes", "codebase", "edit/editFiles", "problems", "search" ]
 description: "Get best practices for XUnit unit testing, including data-driven tests"
+file_type: prompt
+title: XUnit Best Practices
 ---
 
 # XUnit Best Practices

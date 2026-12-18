@@ -13,8 +13,8 @@
 [2) Naming conventions](#2-naming-conventions)  
 [3) How we use issues (hierarchy)](#3-how-we-use-issues-hierarchy)  
 [4) Scrumban workflow](#4-scrumban-workflow)  
-[5) Project setup — standard configuration](#5-project-setup--standard-configuration)  
-[6) Governance & migration](#6-governance--migration)  
+[5) Project setup — standard configuration](#5-project-setup--standard-configuration-5-project-setup--standard-configuration)  
+[6) Governance & migration](#6-governance--migration-6-governance--migration)  
 [7) Colour systems (Issue Types and Labels)](#7-colour-systems-issue-types-and-labels)
 
 ---

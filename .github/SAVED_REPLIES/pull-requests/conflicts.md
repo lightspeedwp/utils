@@ -5,8 +5,11 @@ category: "Pull Request"
 labels:
   - status:blocked
 references:
-  - "../../CONTRIBUTING.md"
-  - "../../BRANCHING_STRATEGY.md"
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+  - path: ../../BRANCHING_STRATEGY.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # Merge Conflicts Saved Replies

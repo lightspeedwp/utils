@@ -6,8 +6,11 @@ labels:
   - area:api
   - status:needs-triage
 references:
-  - "../../instructions/api-integration.md"
-  - "../../CONTRIBUTING.md"
+  - path: ../../instructions/api-integration.md
+    description: Referenced file
+  - path: ../../CONTRIBUTING.md
+    description: Referenced file
+file_type: saved-reply
 ---
 
 # API Integration Support Saved Reply

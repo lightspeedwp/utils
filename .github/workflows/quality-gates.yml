@@ -1,66 +1,69 @@
 name: Quality Gates
 on:
-  pull_request:
-    branches: [ develop ]
-  workflow_dispatch:
+    pull_request:
+        branches: [develop]
+    workflow_dispatch:
 
 jobs:
-  gates:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with: { node-version: '20' }
+    gates:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@v7
+            - name: Setup Node
+              uses: actions/setup-node@v7
+              with: { node-version: '26' }
 
-      - name: Install tools
-        run: |
-          npm install --no-save markdownlint-cli ajv ajv-formats yaml
-          pipx install yamllint
-          curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash -s latest $HOME/bin
-          echo "$HOME/bin" >> $GITHUB_PATH
+            - name: Install tools
+              run: |
+                  npm install --no-save markdownlint-cli ajv ajv-formats yaml
+                  pipx install yamllint
+                  mkdir -p "$HOME/bin"
+                  curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash -s latest "$HOME/bin"
+                  echo "$HOME/bin" >> "$GITHUB_PATH"
 
-      - name: Changed files
-        id: changed
-        uses: tj-actions/changed-files@v45
+            - name: Changed files
+              id: changed
+              uses: tj-actions/changed-files@v47
 
-      - name: Changed Markdown files
-        id: changed_md
-        uses: tj-actions/changed-files@v45
-        with:
-          files: '**/*.md'
+            - name: Changed Markdown files
+              id: changed_md
+              uses: tj-actions/changed-files@v47
+              with:
+                  files: '**/*.md'
 
-      - name: yamllint
-        if: contains(steps.changed.outputs.all_modified_files, '.yml') || contains(steps.changed.outputs.all_modified_files, '.yaml')
-        run: yamllint .
+            - name: yamllint
+              if: contains(steps.changed.outputs.all_modified_files, '.yml') || contains(steps.changed.outputs.all_modified_files, '.yaml')
+              run: yamllint .
 
-      - name: markdownlint
-        if: steps.changed_md.outputs.any_modified == 'true'
-        run: npx markdownlint '**/*.md' --config .markdownlint.jsonc
+            - name: markdownlint
+              if: steps.changed_md.outputs.any_modified == 'true'
+              run: npx markdownlint '**/*.md' --ignore '**/node_modules/**' --config .markdownlint.jsonc
 
-      - name: actionlint
-        run: actionlint
+            - name: actionlint
+              # Archived workflows are kept for reference only; GitHub ignores
+              # nested workflow files, so lint only the active ones.
+              run: actionlint .github/workflows/*.yml
 
-      - name: Build canonicals JSON
-        run: node scripts/canonical-to-json.js
+            - name: Build canonicals JSON
+              run: node scripts/canonical-to-json.js
 
-      - name: Validate front-matter
-        run: node scripts/validate-frontmatter.js
+            - name: Validate front-matter
+              run: node scripts/validate-frontmatter.js
 
-      - name: Validate version
-        run: node scripts/validate-version.js
+            - name: Validate version
+              run: node scripts/validate-version.cjs
 
-      - name: Validate changelog
-        run: node scripts/validate-changelog.js
+            - name: Validate changelog
+              run: node scripts/validate-changelog.cjs
 
-      - name: Summary
-        if: always()
-        run: |
-          cat <<'MD' >> $GITHUB_STEP_SUMMARY
-          ### Quality Gates — develop
-          - Lints & schema validators ran on changed files
-          - Review failures above; fix and re-run
-          - Owners: Workflows (primary), Docs (front-matter)
-          MD
+            - name: Summary
+              if: always()
+              run: |
+                  cat <<'MD' >> "$GITHUB_STEP_SUMMARY"
+                  ### Quality Gates — develop
+                  - Lints & schema validators ran on changed files
+                  - Review failures above; fix and re-run
+                  - Owners: Workflows (primary), Docs (front-matter)
+                  MD

@@ -1,3 +1,8 @@
+---
+title: "Prompt: Convert Comments to Docs"
+description: "Turn these code comments into a concise /docs page section:"
+file_type: prompt
+---
 # Prompt: Convert Comments to Docs
 
 Turn these code comments into a concise `/docs` page section:

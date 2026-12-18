@@ -3,17 +3,17 @@ on:
   push:
     branches: [develop]
     paths:
-      - 'docs/**'
-      - '**/README.md'
+      - "docs/**"
+      - "**/README.md"
 jobs:
   readmes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Update readmes/front-matter
         run: |
           # Placeholder: This step will run the manage-readmes agent when implemented (see G-3).
-          if [ -f .github/agents/manage-readmes.agent.js ]; then
+          if [ -f .github/agents/manage-readmes.agent.js ] && [ -f scripts/includes/manage-readmes.js ]; then
             node .github/agents/manage-readmes.agent.js --verify
           else
             echo "manage-readmes.agent.js not found. Skipping this step (pending G-3 implementation)."

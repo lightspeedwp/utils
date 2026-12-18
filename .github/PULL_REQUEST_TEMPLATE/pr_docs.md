@@ -2,8 +2,9 @@
 name: "Docs-only PR"
 about: "Documentation updates: READMEs, guides, contributor docs"
 title: "docs: {short summary}"
-labels:
-  ["type:documentation", "status:needs-review", "lang:md", "area:documentation"]
+labels: [ "type:documentation", "status:needs-review", "lang:md", "area:documentation" ]
+file_type: pr-template
+description: "> This repository enforces changelog, release, and label automation for all PRs and issues."
 ---
 
 # Documentation Pull Request

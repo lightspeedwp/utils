@@ -2,18 +2,25 @@
 name: "🧹 Maintenance"
 about: "Propose routine hygiene, dependency bumps, CI updates, or other maintenance tasks"
 title: "[Maintenance] <Brief summary of the maintenance or chore>"
-labels: [type:chore, area:maintenance, status:needs-triage]
+labels: [ type:chore, area:maintenance, status:needs-triage ]
 assignees: []
 projects: []
 milestone: ""
-file_type: maintenance
+file_type: documentation
 references:
-  - CONTRIBUTING.md
-  - ISSUE_TYPES.md
-  - PR_LABELS.md
-  - AUTOMATION_GOVERNANCE.md
-  - LightSpeed General Instructions
-  - Coding Standards
+  - path: CONTRIBUTING.md
+    description: Referenced file
+  - path: ISSUE_TYPES.md
+    description: Referenced file
+  - path: PR_LABELS.md
+    description: Referenced file
+  - path: AUTOMATION_GOVERNANCE.md
+    description: Referenced file
+  - path: LightSpeed General Instructions
+    description: Referenced file
+  - path: Coding Standards
+    description: Referenced file
+description: "-   Task is clearly defined and actionable"
 ---
 
 ## Maintenance / Chore Summary

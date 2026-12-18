@@ -5,11 +5,13 @@ version: "v1.0"
 last_updated: "2025-10-21"
 author: "LightSpeed"
 maintainer: "Ash Shaw"
-tags: ["research", "analysis", "documentation", "copilot"]
+tags: [ "research", "analysis", "documentation", "copilot" ]
 file_type: "agent"
 references:
-  - [LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)
-  - [Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)
+  - path: "[LightSpeed](https://github.com/lightspeedwp/.github/blob/master/.github/custom-instructions.md)"
+    description: Referenced file
+  - path: "[Coding Standards](https://github.com/lightspeedwp/.github/blob/master/.github/instructions/coding-standards.instructions.md)"
+    description: Referenced file
 ---
 
 > **LightSpeed Note:**  

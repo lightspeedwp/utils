@@ -3,13 +3,16 @@ file_type: "instructions"
 title: "Workflow: Release"
 description: "Automate releases, versioning, changelog verification, and release publishing."
 version: "v1.0"
-apply_to: ".github/workflows/release.yml, release agent"
 last_updated: "2025-10-22"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
 references:
-  - "./workflows.instructions.md"
-  - "../agents/release.agent.js"
-  - "https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages"
+  - path: ./workflows.instructions.md
+    description: Referenced file
+  - path: ../agents/release.agent.js
+    description: Referenced file
+  - path: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+    description: Referenced file
+applyTo: .github/workflows/release.yml, release agent
 ---
 
 # Mission

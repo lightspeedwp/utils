@@ -1,3 +1,9 @@
+---
+title: Block Theme Instructions
+description: This document provides best practices and technical guidance for developing WordPress block themes, including theme.json usage, template structure, and validati
+applyTo: "**"
+file_type: instructions
+---
 # Block Theme Instructions
 
 ## Overview

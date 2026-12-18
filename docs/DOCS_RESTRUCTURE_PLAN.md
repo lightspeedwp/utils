@@ -3,9 +3,10 @@ title: "Documentation Restructure Plan"
 version: "1.0"
 date: "2025-11-18"
 author: "LightSpeed WP Team"
-status: "completed"
+status: "active"
 description: "Comprehensive plan for restructuring and updating the /docs/ folder"
-tags: ["documentation", "restructure", "audit", "completed"]
+tags: [ "documentation", "restructure", "audit", "completed" ]
+file_type: documentation
 ---
 
 # Documentation Restructure Plan

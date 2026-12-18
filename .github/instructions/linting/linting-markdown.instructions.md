@@ -1,11 +1,12 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.md"]
+applyTo: [ "**/*.md" ]
 description: "Lint Markdown files for style and readability using markdownlint, Prettier, and automation scripts."
 last_updated: "2025-10-23"
 version: "v2.0"
-owners: ["LightSpeedWP Team"]
-tags: ["markdown", "lint", "docs", "markdownlint", "prettier"]
+owners: [ "LightSpeedWP Team" ]
+tags: [ "markdown", "lint", "docs", "markdownlint", "prettier" ]
+title: Role
 ---
 
 # Role

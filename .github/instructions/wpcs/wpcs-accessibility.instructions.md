@@ -1,10 +1,11 @@
 ---
 file_type: "instructions"
-applyTo: ["**/*.css", "**/*.scss", "**/*.sass"]
+applyTo: [ "**/*.css", "**/*.scss", "**/*.sass" ]
 description: "Enforce conforming to the Web Content Accessibility Guidelines (WCAG), version 2.2, at level AA."
 last_updated: "2025-10-19"
 version: "v1.0"
-owners: ["LightSpeed Engineering"]
+owners: [ "LightSpeed Engineering" ]
+title: WordPress Accessibility Coding Standards
 ---
 
 # WordPress Accessibility Coding Standards
